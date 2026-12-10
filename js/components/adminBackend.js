@@ -28,68 +28,128 @@ const PIN_STORAGE_KEY = 'firstaid_admin_pin_v1';
 const PIN_UNLOCKED_SESSION_KEY = 'firstaid_admin_pin_unlocked';
 const DEFAULT_PIN = '1190';
 
-/** 可由後台控管的主要大單元順序與顯示名稱 */
-const CONTROLLABLE_UNITS = [
-  { id: 'section-instructor', label: '講師簡介｜授課講師與專業資歷' },
-  { id: 'section-metronome', label: '互動教具｜CPR 110 BPM 按壓節拍器' },
-  { id: 'section-cpr', label: '單元一｜心肺復甦術 (成人 CPR + AED → 小兒 CPR)' },
-  { id: 'section-choking', label: '單元二｜異物哽塞排除法 (成人 → 肥胖／孕婦 → 小兒)' },
-  { id: 'section-bleeding', label: '單元三｜止血與包紮' },
-  { id: 'section-quiz', label: '隨堂演練｜急救情境小測驗' },
-  { id: 'section-pioneer-app', label: '全民守護｜急救先鋒 App' },
-  { id: 'section-feedback', label: '課後交流｜課後回饋留言板' }
+/** 可由後台控管的大單元與細項子區塊結構清單（Phase 6 完整拆頁對齊） */
+export const UNIT_SCHEMA = [
+  {
+    id: 'section-instructor',
+    label: '講師簡介｜授課講師與專業資歷',
+    subSlides: []
+  },
+  {
+    id: 'section-metronome',
+    label: '互動教具｜CPR 110 BPM 按壓節拍器',
+    subSlides: []
+  },
+  {
+    id: 'section-cpr',
+    label: '單元一｜心肺復甦術 (12 頁：成人 CPR+AED → 小兒／嬰兒)',
+    subSlides: [
+      { id: 'cpr-golden', title: 'CPR｜黃金 4 分鐘與缺氧時序' },
+      { id: 'cpr-chain', title: 'CPR｜OHCA 生命之鏈 6 環節' },
+      { id: 'cpr-myths', title: 'CPR｜四大心理障礙與法律免責' },
+      { id: 'cpr-steps', title: 'CPR｜成人民眾版叫叫壓電流程' },
+      { id: 'cpr-breathing-dacpr', title: 'CPR｜瀕死式呼吸辨識與 DA-CPR' },
+      { id: 'cpr-quality', title: 'CPR｜高品質壓胸 4 口訣與姿勢' },
+      { id: 'cpr-aed', title: 'CPR｜AED 操作、貼片位置與停止時機' },
+      { id: 'cpr-video-aed', title: 'CPR｜官方影片：民眾版 CPR+AED 教學' },
+      { id: 'cpr-video-dacpr', title: 'CPR｜官方影片：消防署 DA-CPR 指導' },
+      { id: 'cpr-child', title: 'CPR｜兒童心肺復甦術（1 歲至青春期）' },
+      { id: 'cpr-infant', title: 'CPR｜嬰兒心肺復甦術（未滿 1 歲・雙拇指）' },
+      { id: 'cpr-pediatric-summary', title: 'CPR｜成人・兒童・嬰兒速查比較表' }
+    ]
+  },
+  {
+    id: 'section-choking',
+    label: '單元二｜異物哽塞排除法 (9 頁：成人 → 肥胖／孕婦 → 小兒／嬰兒)',
+    subSlides: [
+      { id: 'choking-signs', title: '哽塞｜輕度與重度辨識（2026 公版）' },
+      { id: 'choking-adult-back', title: '哽塞｜成人重度處置：先背擊 5 次' },
+      { id: 'choking-adult-abd', title: '哽塞｜成人重度處置：再腹推 5 次' },
+      { id: 'choking-unconscious', title: '哽塞｜成人患者意識喪失處置流程' },
+      { id: 'choking-special', title: '哽塞｜肥胖者與孕婦特殊處置（胸推）' },
+      { id: 'choking-child', title: '哽塞｜兒童異物哽塞處置（1 歲以上）' },
+      { id: 'choking-infant-back', title: '哽塞｜嬰兒異物哽塞：拍背 5 次' },
+      { id: 'choking-infant-chest', title: '哽塞｜嬰兒異物哽塞：壓胸 5 次' },
+      { id: 'choking-video', title: '哽塞｜官方與本機離線教學影片' }
+    ]
+  },
+  {
+    id: 'section-bleeding',
+    label: '單元三｜止血與包紮 (8 頁：各自獨立成頁)',
+    subSlides: [
+      { id: 'bleeding-golden', title: '止血｜黃金 2-6 分鐘與自身防護' },
+      { id: 'bleeding-signs', title: '止血｜消防署「噴、濕、斷」大出血辨識' },
+      { id: 'bleeding-types', title: '止血｜動脈・靜脈・微血管出血比較' },
+      { id: 'bleeding-venous', title: '止血｜靜脈出血與直接加壓止血' },
+      { id: 'bleeding-tourniquet', title: '止血｜四肢大出血止血帶 4 步驟' },
+      { id: 'bleeding-tourniquet-evidence', title: '止血｜止血帶迷思破解與實證安全' },
+      { id: 'bleeding-torso', title: '止血｜軀幹／交界處傷口填塞與包紮' },
+      { id: 'bleeding-video', title: '止血｜官方止血教學影片' }
+    ]
+  },
+  {
+    id: 'section-quiz',
+    label: '隨堂演練｜急救情境小測驗',
+    subSlides: [
+      { id: 'quiz-main', title: '測驗｜課堂互動情境選擇題（8 題）' }
+    ]
+  },
+  {
+    id: 'section-pioneer-app',
+    label: '全民守護｜急救先鋒 App (5 頁)',
+    subSlides: [
+      { id: 'pioneer-hero', title: '急救先鋒｜黃金 4 分鐘與四大安心保障' },
+      { id: 'pioneer-workflow', title: '急救先鋒｜119 派遣推播與搶救動線' },
+      { id: 'pioneer-steps', title: '急救先鋒｜三步驟加入與現場掃碼下載' },
+      { id: 'pioneer-video-full', title: '急救先鋒｜官方影片：完整介紹版' },
+      { id: 'pioneer-video-story', title: '急救先鋒｜官方影片：真實救援故事' }
+    ]
+  },
+  {
+    id: 'section-feedback',
+    label: '課後交流｜課後回饋留言板 (2 頁)',
+    subSlides: [
+      { id: 'feedback-form', title: '課後回饋｜學員心得與提問表單' },
+      { id: 'feedback-wall', title: '課後回饋｜學員回饋與 Q&A 留言牆' }
+    ]
+  }
 ];
 
-/** 三大急救單元標準子區塊清單與順序（對齊 Pane 3 成人 → 特殊 → 小兒順序） */
-const KNOWN_SUBSLIDES_CATALOG = {
-  'section-cpr': [
-    { id: 'cpr-golden', title: 'CPR｜黃金 4 分鐘與 OHCA 生命之鏈' },
-    { id: 'cpr-myths', title: 'CPR｜四大心理障礙與法律免責' },
-    { id: 'cpr-steps', title: 'CPR｜叫叫壓電、瀕死式呼吸與 DA-CPR' },
-    { id: 'cpr-aed', title: 'CPR｜高品質口訣、AED 人體貼片與停止時機' },
-    { id: 'cpr-video', title: 'CPR｜官方教學影片複習' },
-    { id: 'cpr-pediatric', title: 'CPR｜小兒與嬰兒心肺復甦術（獨立章節）' }
-  ],
-  'section-choking': [
-    { id: 'choking-signs', title: '哽塞｜輕度與重度辨識（2026 公版）' },
-    { id: 'choking-adult', title: '哽塞｜成人異物哽塞排除（背擊＋腹推）' },
-    { id: 'choking-unconscious', title: '哽塞｜患者意識喪失處置流程' },
-    { id: 'choking-special', title: '哽塞｜肥胖者與孕婦特殊處置（胸推）' },
-    { id: 'choking-pediatric', title: '哽塞｜小兒與嬰兒異物哽塞（拍背壓胸）' },
-    { id: 'choking-video', title: '哽塞｜官方與本機離線教學影片' }
-  ],
-  'section-bleeding': [
-    { id: 'bleeding-golden', title: '止血｜黃金 2-6 分鐘與自身防護' },
-    { id: 'bleeding-signs', title: '止血｜消防署「噴、濕、斷」大出血辨識與壓差原理' },
-    { id: 'bleeding-actions', title: '止血｜靜脈加壓、止血帶 4 步驟與軀幹包紮' },
-    { id: 'bleeding-video', title: '止血｜官方止血教學影片複習' }
-  ]
-};
+const CONTROLLABLE_UNITS = UNIT_SCHEMA.map(({ id, label }) => ({ id, label }));
+const KNOWN_SUBSLIDES_CATALOG = Object.fromEntries(
+  UNIT_SCHEMA.filter((u) => u.subSlides.length > 0).map((u) => [u.id, u.subSlides])
+);
 
 /** 4 種一鍵教案預設 */
 const COURSE_PRESETS = [
   {
     id: 'full',
     title: '完整 2 小時全套',
-    desc: '顯示全部單元與子投影片（成人→小兒 CPR、成人→肥胖孕婦→小兒哽塞、止血、測驗與急救先鋒）',
+    desc: '顯示全部拆細單元與子投影片（CPR 12 頁、哽塞 9 頁、止血 8 頁、測驗、急救先鋒 5 頁與回饋）',
     hiddenIds: []
   },
   {
     id: 'cpr60',
     title: '60 分鐘成人 CPR 精華',
-    desc: '聚焦成人 CPR+AED、110 BPM 節拍器、隨堂測驗與急救先鋒；預設遮蔽小兒 CPR（cpr-pediatric）、哽塞與止血',
-    hiddenIds: ['cpr-pediatric', 'section-choking', 'section-bleeding']
+    desc: '聚焦成人 CPR+AED、110 BPM 節拍器、測驗與急救先鋒；預設遮蔽小兒 3 頁（cpr-child／cpr-infant／cpr-pediatric-summary）、哽塞與止血',
+    hiddenIds: [
+      'cpr-child',
+      'cpr-infant',
+      'cpr-pediatric-summary',
+      'section-choking',
+      'section-bleeding'
+    ]
   },
   {
     id: 'nanny',
     title: '保母親子專場',
-    desc: '聚焦 CPR（含獨立小兒 CPR）與異物哽塞（含肥胖／孕婦與小兒嬰兒拍背壓胸），遮蔽大出血止血',
+    desc: '聚焦 CPR（含兒童／嬰兒與速查表）與異物哽塞（含肥胖／孕婦與小兒嬰兒拍背壓胸），遮蔽大出血止血',
     hiddenIds: ['section-bleeding']
   },
   {
     id: 'bleeding',
     title: '韌性台灣止血專場',
-    desc: '聚焦大出血止血包紮、隨堂測驗與急救先鋒，遮蔽節拍器、CPR 與異物哽塞',
+    desc: '聚焦大出血止血包紮（8 頁完整拆解）、隨堂測驗與急救先鋒，遮蔽節拍器、CPR 與異物哽塞',
     hiddenIds: ['section-metronome', 'section-cpr', 'section-choking']
   }
 ];

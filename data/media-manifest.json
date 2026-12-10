@@ -4,7 +4,7 @@
   "language": "zh-TW",
   "sourcePolicy": "僅收錄臺北市政府消防局／臺北e大、內政部消防署與臺北市課程講師教材之乾淨無血腥教學示意圖，並依 AHA 2025/2026 最新臨床指引補齊 3 張高對比訂製教學圖解。",
   "description": "從四份臺北市與內政部消防署相關急救宣導 PPTX 精選萃取之 12 張乾淨教學示意圖，加上 Phase 3 新增之 3 張臨床指引訂製圖解（共 15 張），以及本機離線示範影片資產索引。",
-  "totalImages": 15,
+  "totalImages": 16,
   "items": [
     {
       "id": "cpr-chain",
@@ -360,6 +360,30 @@
       "width": 935,
       "height": 421,
       "bytes": 170286,
+      "nonGoryVerified": true
+    },
+    {
+      "id": "choking-infant-chest",
+      "filename": "choking-infant-chest.png",
+      "unit": "choking",
+      "category": "嬰兒異物哽塞單掌壓胸",
+      "tags": [
+        "choking",
+        "infant-choking",
+        "chest-thrust",
+        "嬰兒哽塞",
+        "單手掌根壓胸"
+      ],
+      "title": "一歲以下嬰兒異物哽塞「單手掌根壓胸 5 次」示範圖（2025/2026 最新指引）",
+      "caption": "清醒嬰兒異物哽塞採單臂托穩頭頸仰臥（頭低腳高），以另一手「單手掌根」按壓兩乳頭連線正下方胸骨 5 次（已取消雙手指法），並目視檢查口腔有無可見異物。",
+      "alt": "未滿一歲嬰兒頭低腳高仰臥前臂、以單手掌根按壓胸骨五次之衛教插畫",
+      "sourceDeck": "2025/2026 AHA 最新指引 × 臺北市政府消防局宣導重點",
+      "sourceSlide": null,
+      "credit": "教材網依 2025/2026 AHA 最新嬰兒異物哽塞指引繪製",
+      "path": "assets/slides/choking-infant-chest.png",
+      "width": 1440,
+      "height": 810,
+      "bytes": 257060,
       "nonGoryVerified": true
     }
   ],

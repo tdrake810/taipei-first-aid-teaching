@@ -1,14 +1,19 @@
 /**
- * 單元一：民眾版心肺復甦術（CPR）與 AED 電擊去顫
- * 教學順序：成人完整流程（黃金 4 分鐘 → 四大迷思 → 叫叫壓電/腹部評估呼吸/DA-CPR → 高品質壓胸/AED/停止時機 → 官方影片）
- * 最後獨立呈現：小兒與嬰兒 CPR（最新 2025/2026 指引取消雙手指法，改雙拇指環抱／單手掌根＋兒童 AED 前後貼法）
+ * 單元一：民眾版心肺復甦術（CPR）與 AED 電擊去顫（12 張清爽單焦點投影片）
+ * 順序：① cpr-golden → ② cpr-chain → ③ cpr-myths → ④ cpr-steps → ⑤ cpr-breathing-dacpr
+ * → ⑥ cpr-quality → ⑦ cpr-aed → ⑧ cpr-video-aed → ⑨ cpr-video-dacpr
+ * → ⑩ cpr-child → ⑪ cpr-infant → ⑫ cpr-pediatric-summary
  * 遵循 CONTRACT.md 介面契約：導出 mountCprModule(containerEl, context)
  */
 
 const DEFAULT_CPR_DATA = {
   unitTitle: '單元一：民眾版心肺復甦術（CPR）與 AED 電擊去顫',
-  unitSubtitle: '黃金 4 分鐘內能救他的人，只有身邊的你——先學好成人民眾版流程，最後獨立補充小兒與嬰兒差異',
-  sources: ['臺北市政府消防局 2026 基本救命術公版教材', '內政部消防署 DA-CPR 線上指導教材', '2025/2026 最新民眾版嬰幼兒急救指引'],
+  unitSubtitle: '黃金 4 分鐘內能救他的人，只有身邊的你——先完整學會成人民眾版流程，最後獨立補充兒童與嬰兒差異',
+  sources: [
+    '臺北市政府消防局 2026 基本救命術公版教材',
+    '內政部消防署 DA-CPR 線上指導教材',
+    '2025/2026 最新民眾版嬰幼兒急救指引'
+  ],
   purpose: {
     enName: 'Cardiopulmonary Resuscitation',
     summary:
@@ -97,7 +102,7 @@ const DEFAULT_CPR_DATA = {
     },
     {
       code: '壓',
-      title: '檢查正常呼吸 → 立即持續胸外按壓',
+      title: '手放腹部檢查呼吸 → 立即持續胸外按壓',
       detail: '將手放在患者「腹部（肚子）」感受起伏，並同時觀察胸腹有無正常規律起伏；若無呼吸或呈「瀕死式呼吸」，立即移至硬平面（不墊枕頭；搬不動就先拿掉枕頭直接壓）開始持續胸外按壓。'
     },
     {
@@ -107,7 +112,7 @@ const DEFAULT_CPR_DATA = {
     }
   ],
   agonalBreathing: {
-    title: '高度警覺：辨識「瀕死式呼吸」（Agonal Breathing）',
+    title: '辨識「瀕死式呼吸」（Agonal Breathing）',
     stat: '約 40% 心臟驟停患者第一時間會出現瀕死式呼吸',
     checkTip: '將手放在患者「腹部（肚子）」感受上下起伏，並同時觀察胸腹是否有正常規律起伏。',
     signs: [
@@ -119,7 +124,7 @@ const DEFAULT_CPR_DATA = {
     action: '只要「不確定有沒有呼吸」或屬於慢的不正常呼吸，一律視同沒有正常呼吸，立刻開始壓胸！'
   },
   daCpr: {
-    title: 'DA-CPR：119 線上指導急救（你不是一個人在救人）',
+    title: 'DA-CPR：119 線上指導急救',
     points: [
       '叫患者沒有反應時，立即用「自己的手機」撥打 119（完全免費），省去從市話來回評估與回撥的寶貴時間。',
       '接通後立刻點選螢幕喇叭圖示「開啟擴音」，將手機放於患者身旁，一邊聽 119 執勤員口令一邊雙手壓胸。',
@@ -134,7 +139,7 @@ const DEFAULT_CPR_DATA = {
         label: '快快壓',
         metric: '100–120 次／分',
         sub: '約每秒 2 下（建議 110 BPM）',
-        desc: '保持每分鐘 100–120 次（每秒約 2 下）穩定按壓節拍，建議直接開啟本頁 110 BPM 節拍器反覆練習節奏。'
+        desc: '保持每分鐘 100–120 次穩定按壓節拍，建議直接開啟本頁 110 BPM 節拍器反覆練習節奏。'
       },
       {
         label: '用力壓',
@@ -161,7 +166,7 @@ const DEFAULT_CPR_DATA = {
     {
       key: '貼',
       title: '貼妥電擊貼片',
-      desc: '右上貼片貼於「右胸前鎖骨下方」；左下貼片貼於「左乳房外側，貼片中線須對齊左腋中線（左腋窩正下方側邊）」。現場快答：胸口潮濕先擦乾、避開明顯隆起之心律調節器與藥貼、女性不需移除內衣（微調位置服貼皮膚即可）。'
+      desc: '右上貼片貼於「右胸前鎖骨下方」；左下貼片貼於「左乳房外側，貼片中線對齊左腋中線（左腋窩正下方側邊）」。快答：胸口潮濕先擦乾、避開明顯隆起之心律調節器與藥貼、女性免脫內衣微調即可。'
     },
     { key: '插', title: '確認插頭插入', desc: '確認貼片導線插頭已穩固插入主機插孔（部分機型為預先接妥）。' },
     {
@@ -172,16 +177,16 @@ const DEFAULT_CPR_DATA = {
   ],
   stopConditions: [
     {
-      title: '病人已恢復自然呼吸與循環',
-      desc: '壓胸時若患者出現痛苦表情或手部推擋才暫停檢查；必須確認胸腹有正常規律起伏與自然呼吸才算恢復。'
+      title: '恢復自然呼吸與循環',
+      desc: '壓胸時若患者出現痛苦表情或手部推擋才暫停檢查；確認胸腹有正常規律起伏才算恢復。'
     },
     {
-      title: '119 救護人員到場接手',
+      title: '119 救護人員接手',
       desc: '持續壓胸直到 119 救護人員抵達現場接棒交接為止。'
     },
     {
-      title: '施救者已筋疲力盡',
-      desc: '若現場僅單人施救且體力完全耗盡無法繼續（多人時應每 2 分鐘輪流按壓）。'
+      title: '施救者筋疲力盡',
+      desc: '單人施救且體力完全耗盡無法繼續（多人現場時應每 2 分鐘輪流按壓）。'
     }
   ],
   pediatricSection: {
@@ -189,10 +194,11 @@ const DEFAULT_CPR_DATA = {
       title: '兒童 CPR（1 歲至青春期）',
       badge: '單手或雙手掌根',
       points: [
-        '評估呼吸與求救：將手放在兒童腹部（肚子）感受起伏並觀察胸腹；無正常呼吸時，直接用自己手機撥打 119 並開啟擴音。',
+        '確認意識與呼吸：呼喚並輕拍肩膀，將手放在兒童腹部（肚子）感受起伏並同時觀察胸腹。',
+        '手機開擴音打 119：無正常呼吸立即用自己手機撥打 119 並開啟擴音，一邊聽線上指導一邊壓胸。',
         '按壓位置：兩乳頭連線正中間之胸骨。',
         '按壓手法：依兒童體型以「單手掌根」或「雙手交疊掌根」垂直下壓。',
-        '按壓深度與速率：約胸廓厚度 1/3（約 5 公分），每分鐘 100–120 次（每秒約 2 下）。'
+        '按壓深度與速率：約胸廓厚度 1/3（約 5 公分），每分鐘 100–120 次（每秒約 2 下）、每次完全回彈。'
       ]
     },
     infant: {
@@ -200,7 +206,7 @@ const DEFAULT_CPR_DATA = {
       badge: '已取消雙手指法',
       points: [
         '確認意識與呼吸：輕拍嬰兒腳掌（足底）並大聲呼喚，切勿劇烈搖晃；將手放在嬰兒腹部（肚子）感受起伏並觀察胸腹。',
-        '手機開擴音打 119：確認無正常呼吸時，直接用自己手機撥打 119 並開啟擴音（不必離開嬰兒身旁），一邊聽 119 線上指導一邊壓胸。',
+        '手機開擴音打 119：無正常呼吸時直接用自己手機撥打 119 並開啟擴音（不必離開嬰兒身旁），聽從線上指導立即壓胸。',
         '按壓位置：兩乳頭連線中點「正下方」胸骨（避開胸骨最下緣）。',
         '最新 AHA 按壓手法：首選「雙拇指環抱胸廓法」；若單人無法環抱胸廓，改用「單手掌根按壓法」（已正式取消雙手指／兩指法）。',
         '按壓深度與速率：約胸廓厚度 1/3（約 4 公分），每分鐘 100–120 次、每次完全回彈。'
@@ -208,45 +214,45 @@ const DEFAULT_CPR_DATA = {
     },
     aedRule: {
       title: '兒童與嬰兒 AED「前後貼法」要訣',
-      desc: '優先使用兒科貼片或兒童能量衰減鑰匙；若現場僅有一般成人貼片，兒童／嬰兒胸口面積較小、貼片絕不可互相重疊，請改採「前胸正中央 ＋ 後背兩肩胛骨之間」的前後貼法（可對照上方 AED 人體貼片右圖示意），並依語音指示操作。'
+      desc: '優先使用兒科貼片或兒童能量衰減鑰匙；若現場僅有一般成人貼片，兒童／嬰兒胸口面積較小、貼片絕不可互相重疊，請改採「前胸正中央 ＋ 後背兩肩胛骨之間」的前後貼法（可對照 AED 人體貼片右圖示意），並全程遵照語音指示操作。'
     }
   },
   slides: {
     chain: {
       src: 'assets/slides/cpr-chain.png',
-      title: 'OHCA 生命之鏈與黃金 4 分鐘',
+      title: 'OHCA 生命之鏈 6 環',
       caption: '前 3 環靠現場民眾執行（叫 119、高品質 CPR、AED 電擊），決定存活關鍵。'
     },
     steps: {
       src: 'assets/slides/cpr-steps.png',
-      title: '成人民眾版「叫叫壓電」急救流程圖',
+      title: '成人民眾版「叫叫壓電」流程',
       caption: '確認環境安全 → 叫（反應）→ 叫（119 開擴音＋取 AED）→ 壓（手放腹部評估呼吸後壓胸）→ 電（AED）。'
     },
     posture: {
       src: 'assets/slides/cpr-posture.png',
-      title: '成人高品質胸外按壓姿勢與位置示範',
+      title: '成人高品質胸外按壓姿勢與位置',
       caption: '兩乳頭連線中點、手肘打直、雙肩與手掌呈倒三角形垂直下壓 5–6 公分，每分鐘 100–120 次。'
     },
     aedHuman: {
       src: 'assets/slides/aed-pads-human.png',
-      title: 'AED 人體電擊貼片位置（左：成人／右：兒童前後貼法）',
-      caption: '左圖成人：右上貼右胸前鎖骨下、左下貼左乳外側對齊左腋中線（左腋窩正下方側邊），胸口潮濕先擦乾並避開心律調節器與藥貼；右圖兒童／嬰兒：胸口較小時改採前胸正中央＋後背兩肩胛骨間的前後貼法。'
+      title: 'AED 人體電擊貼片（左：成人／右：兒童前後貼法）',
+      caption: '左圖成人：右上鎖骨下、左下左乳外側對齊左腋中線（左腋窩正下方側邊），潮濕先擦乾並避開心律調節器與藥貼；右圖兒童：前胸正中央＋後背兩肩胛骨間。'
     },
     pediatric: {
       src: 'assets/slides/cpr-pediatric.png',
-      title: '兒童 CPR 按壓位置與姿勢示範',
-      caption: '兒童（1 歲以上）按壓兩乳頭連線中間，以單手或雙手掌根下壓約胸廓 1/3（約 5 公分）。'
+      title: '兒童 CPR 按壓位置與姿勢（1 歲至青春期）',
+      caption: '兒童按壓兩乳頭連線中間，以單手或雙手掌根垂直下壓約胸廓厚度 1/3（約 5 公分）。'
     },
     infant2Thumb: {
       src: 'assets/slides/cpr-infant-2thumb.png',
-      title: '2025/2026 最新指引：嬰兒雙拇指環抱胸廓法（首選）',
-      caption: '最新指引已取消雙手指（兩指）按壓！嬰兒請改用「雙拇指環抱胸廓法」或「單手掌根按壓法」按壓兩乳頭連線正下方胸骨約 4 公分。'
+      title: '最新指引：嬰兒雙拇指環抱胸廓法（首選）',
+      caption: '最新 2025/2026 AHA 指引已取消雙手指法！嬰兒請改採「雙拇指環抱胸廓法」或「單手掌根按壓法」按壓兩乳頭連線正下方胸骨約 4 公分。'
     }
   },
   video: {
     id: 'cpr-official-video',
-    title: '民眾版 CPR＋AED 官方教學影片（臺北市 2026 公版第 27 頁指定）',
-    description: '臺北市 2026 基本救命術公版教材第 27 頁 QR Code 指定課後複習影片（衛生福利部官方示範），完整涵蓋叫叫壓電步驟、胸外按壓姿勢與 AED 操作要領。',
+    title: '民眾版 CPR＋AED 官方教學影片（衛生福利部／臺北市 2026 公版第 27 頁指定）',
+    description: '臺北市 2026 基本救命術公版教材第 27 頁 QR Code 指定課後複習影片，完整示範叫叫壓電步驟、胸外按壓姿勢與 AED 操作要領。',
     sourceLabel: '臺北市 2026 公版教材第 27 頁指定（衛生福利部官方頻道）',
     youtubeId: 'CKqW5FScAD8',
     youtubeUrl: 'https://www.youtube.com/watch?v=CKqW5FScAD8',
@@ -380,8 +386,8 @@ function renderFallbackVideoPlayer(video, esc) {
         <span class="fa-badge fa-badge--info">${esc(video.sourceLabel || '官方教學影片')}</span>
         <h4 class="fa-video-title">${esc(video.title)}</h4>
       </div>
-      <a class="fa-btn fa-btn--outline" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">
-        另開 YouTube 觀看 ↗
+      <a class="fa-btn fa-btn--primary" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">
+        ↗ 在 YouTube 開啟官方影片
       </a>
     </div>
     ${video.description ? `<p class="fa-video-desc">${esc(video.description)}</p>` : ''}
@@ -475,8 +481,8 @@ export function mountCprModule(containerEl, context = {}) {
 
   containerEl.innerHTML = `
     <div class="fa-unit fa-unit--cpr">
-      <!-- ① 成人黃金 4 分鐘與 OHCA 生命之鏈 -->
-      <section class="fa-block slide-section" data-slide-id="cpr-golden" data-slide-title="CPR｜成人黃金 4 分鐘與 OHCA 生命之鏈" aria-labelledby="cpr-heading-1">
+      <!-- ① 黃金 4 分鐘關鍵時間窗 -->
+      <section class="fa-block slide-section" data-slide-id="cpr-golden" data-slide-title="CPR｜黃金 4 分鐘關鍵時間窗" aria-labelledby="cpr-heading-1">
         <header class="fa-unit-header">
           <div class="fa-unit-eyebrow">UNIT 01 · 民眾版心肺復甦術與電擊去顫（成人篇）</div>
           <h2 id="cpr-heading-1" class="fa-unit-title">${esc(data.unitTitle)}</h2>
@@ -485,19 +491,23 @@ export function mountCprModule(containerEl, context = {}) {
             ${data.sources.map((s) => `<span class="fa-chip">教材依據：${esc(s)}</span>`).join('')}
           </div>
           <div class="fa-unit-quick-jump fa-mt-sm">
-            <a class="fa-btn fa-btn--outline fa-btn--compact" href="#cpr-pediatric-anchor">
+            <a class="fa-btn fa-btn--outline fa-btn--compact" href="#cpr-child-anchor">
               👶 家長／保母複習：跳至小兒篇 ↓
             </a>
           </div>
         </header>
+
+        <div class="fa-block-header">
+          <span class="fa-kicker">黃金時間窗・你就是關鍵</span>
+          <h3 class="fa-block-title">黃金 4 分鐘 vs 救護車抵達時間</h3>
+        </div>
 
         <div class="fa-callout fa-callout--secondary">
           <strong>什麼是 CPR（${esc(data.purpose.enName)}）？</strong>
           <p>${esc(data.purpose.summary)}</p>
         </div>
 
-        <h3 class="fa-subheading fa-mt-md">黃金 4 分鐘 vs 救護車抵達時間</h3>
-        <div class="fa-grid fa-grid--3">
+        <div class="fa-grid fa-grid--3 fa-mt-md">
           ${data.goldenTimeline
             .map(
               (item) => `
@@ -511,45 +521,51 @@ export function mountCprModule(containerEl, context = {}) {
             )
             .join('')}
         </div>
+      </section>
 
-        <div class="fa-chain-box">
+      <!-- ② OHCA 生命之鏈 6 環＋超大 cpr-chain.png -->
+      <section class="fa-block slide-section" data-slide-id="cpr-chain" data-slide-title="CPR｜OHCA 生命之鏈 6 環" aria-labelledby="cpr-heading-2">
+        <div class="fa-block-header">
           <div class="fa-chain-head">
-            <h3 class="fa-subheading">OHCA 院外心跳停止「生命之鏈 6 環」</h3>
+            <div>
+              <span class="fa-kicker">環環相扣的救命行動</span>
+              <h3 id="cpr-heading-2" class="fa-block-title">OHCA 院外心跳停止「生命之鏈 6 環」</h3>
+            </div>
             <span class="fa-badge fa-badge--danger">前 3 環靠現場民眾執行</span>
           </div>
+        </div>
 
-          <div class="fa-media-split">
-            <div class="fa-media-split-text">
-              <ol class="fa-chain-list">
-                ${data.chainOfSurvival
-                  .map(
-                    (link) => `
-                  <li class="fa-chain-item ${link.bystander ? 'fa-chain-item--bystander' : 'fa-chain-item--ems'}">
-                    <span class="fa-chain-num" aria-hidden="true">${link.step}</span>
-                    <div class="fa-chain-body">
-                      <span class="fa-chain-role">${link.bystander ? '民眾關鍵環節' : '119 與醫院接手'}</span>
-                      <strong class="fa-chain-title">${esc(link.title)}</strong>
-                      <p class="fa-chain-detail">${esc(link.detail)}</p>
-                    </div>
-                  </li>
-                `
-                  )
-                  .join('')}
-              </ol>
-            </div>
-            <div class="fa-media-split-visual">
-              ${renderSplitFigure(data.slides.chain, esc, '公版圖解')}
-            </div>
+        <div class="fa-media-split">
+          <div class="fa-media-split-text">
+            <ol class="fa-chain-list">
+              ${data.chainOfSurvival
+                .map(
+                  (link) => `
+                <li class="fa-chain-item ${link.bystander ? 'fa-chain-item--bystander' : 'fa-chain-item--ems'}">
+                  <span class="fa-chain-num" aria-hidden="true">${link.step}</span>
+                  <div class="fa-chain-body">
+                    <span class="fa-chain-role">${link.bystander ? '民眾關鍵環節' : '119 與醫院接手'}</span>
+                    <strong class="fa-chain-title">${esc(link.title)}</strong>
+                    <p class="fa-chain-detail">${esc(link.detail)}</p>
+                  </div>
+                </li>
+              `
+                )
+                .join('')}
+            </ol>
+          </div>
+          <div class="fa-media-split-visual">
+            ${renderSplitFigure(data.slides.chain, esc, '生命之鏈圖解')}
           </div>
         </div>
       </section>
 
-      <!-- ② 四大心理障礙與法律免責 -->
-      <section class="fa-block slide-section" data-slide-id="cpr-myths" data-slide-title="CPR｜四大心理障礙與法律免責" aria-labelledby="cpr-heading-2">
+      <!-- ③ 四大心理障礙與緊急醫療救護法第 14-2 條免責 -->
+      <section class="fa-block slide-section" data-slide-id="cpr-myths" data-slide-title="CPR｜四大心理障礙與法律免責" aria-labelledby="cpr-heading-3">
         <div class="fa-block-header">
           <span class="fa-kicker">破除恐懼・放心伸出援手</span>
-          <h3 id="cpr-heading-2" class="fa-block-title">為什麼很多人學過 CPR，遇到現場卻還是不敢壓？</h3>
-          <p class="fa-block-lead">一次破解四大心理顧慮，法律與科學都是你安心救人的後盾。</p>
+          <h3 id="cpr-heading-3" class="fa-block-title">為什麼很多人學過 CPR 還是不敢壓？四大迷思破解</h3>
+          <p class="fa-block-lead">一次破解四大心理顧慮，《緊急醫療救護法》第 14-2 條與科學實證都是你安心救人的後盾。</p>
         </div>
 
         <div class="fa-grid fa-grid--2">
@@ -573,11 +589,11 @@ export function mountCprModule(containerEl, context = {}) {
         </div>
       </section>
 
-      <!-- ③ 成人民眾版叫叫壓電＋腹部評估呼吸＋瀕死式呼吸＋DA-CPR -->
-      <section class="fa-block slide-section" data-slide-id="cpr-steps" data-slide-title="CPR｜成人民眾版叫叫壓電、瀕死式呼吸與 DA-CPR" aria-labelledby="cpr-heading-3">
+      <!-- ④ 成人民眾版叫叫壓電步驟＋超大 cpr-steps.png -->
+      <section class="fa-block slide-section" data-slide-id="cpr-steps" data-slide-title="CPR｜成人民眾版叫叫壓電步驟" aria-labelledby="cpr-heading-4">
         <div class="fa-block-header">
           <span class="fa-kicker">成人民眾版標準行動流程</span>
-          <h3 id="cpr-heading-3" class="fa-block-title">成人心肺復甦術口訣：「確認環境安全・叫・叫・壓・電」</h3>
+          <h3 id="cpr-heading-4" class="fa-block-title">成人心肺復甦術口訣：「確認安全・叫・叫・壓・電」</h3>
         </div>
 
         <div class="fa-media-split">
@@ -602,11 +618,19 @@ export function mountCprModule(containerEl, context = {}) {
             </ol>
           </div>
           <div class="fa-media-split-visual">
-            ${renderSplitFigure(data.slides.steps, esc, '成人流程圖解')}
+            ${renderSplitFigure(data.slides.steps, esc, '叫叫壓電流程')}
           </div>
         </div>
+      </section>
 
-        <div class="fa-grid fa-grid--2 fa-mt-lg">
+      <!-- ⑤ 手放腹部評估呼吸／瀕死式呼吸＋DA-CPR 119 線上指導開擴音 -->
+      <section class="fa-block slide-section" data-slide-id="cpr-breathing-dacpr" data-slide-title="CPR｜腹部評估呼吸、瀕死式呼吸與 DA-CPR" aria-labelledby="cpr-heading-5">
+        <div class="fa-block-header">
+          <span class="fa-kicker">判斷呼吸與 119 即時後援</span>
+          <h3 id="cpr-heading-5" class="fa-block-title">手放腹部評估呼吸、瀕死式呼吸與 DA-CPR 線上指導</h3>
+        </div>
+
+        <div class="fa-grid fa-grid--2">
           <article class="fa-alert-panel fa-alert-panel--danger">
             <span class="fa-badge fa-badge--danger">最常見誤判陷阱</span>
             <h4 class="fa-panel-title">${esc(data.agonalBreathing.title)}</h4>
@@ -635,11 +659,11 @@ export function mountCprModule(containerEl, context = {}) {
         </div>
       </section>
 
-      <!-- ④ 成人高品質純節拍按壓＋AED 開貼插電與人體貼片圖＋停止時機 -->
-      <section class="fa-block slide-section" data-slide-id="cpr-aed" data-slide-title="CPR｜成人高品質按壓、AED 人體貼片與停止時機" aria-labelledby="cpr-heading-4">
+      <!-- ⑥ 成人高品質 CPR 四大口訣＋超大 cpr-posture.png -->
+      <section class="fa-block slide-section" data-slide-id="cpr-quality" data-slide-title="CPR｜成人高品質 CPR 四大口訣與姿勢" aria-labelledby="cpr-heading-6">
         <div class="fa-block-header">
-          <span class="fa-kicker">成人技術核心標準</span>
-          <h3 id="cpr-heading-4" class="fa-block-title">成人高品質 CPR 四大口訣與 AED「開・貼・插・電」</h3>
+          <span class="fa-kicker">成人按壓技術標準</span>
+          <h3 id="cpr-heading-6" class="fa-block-title">成人高品質 CPR 四大口訣與按壓姿勢</h3>
         </div>
 
         <div class="fa-chant-banner" role="note">
@@ -669,10 +693,17 @@ export function mountCprModule(containerEl, context = {}) {
             ${renderSplitFigure(data.slides.posture, esc, '成人按壓姿勢')}
           </div>
         </div>
+      </section>
 
-        <div class="fa-media-split fa-mt-lg">
+      <!-- ⑦ AED 開貼插電＋超大 aed-pads-human.png＋停止 CPR 時機 -->
+      <section class="fa-block slide-section" data-slide-id="cpr-aed" data-slide-title="CPR｜AED 開貼插電與停止時機" aria-labelledby="cpr-heading-7">
+        <div class="fa-block-header">
+          <span class="fa-kicker">電擊去顫與停止條件</span>
+          <h3 id="cpr-heading-7" class="fa-block-title">AED「開・貼・插・電」人體貼片與停止 CPR 時機</h3>
+        </div>
+
+        <div class="fa-media-split">
           <div class="fa-media-split-text">
-            <h4 class="fa-subheading">AED 自動體外心臟電擊去顫器「開・貼・插・電」</h4>
             <div class="fa-aed-grid">
               ${data.aedSteps
                 .map(
@@ -680,7 +711,7 @@ export function mountCprModule(containerEl, context = {}) {
                 <article class="fa-aed-card">
                   <span class="fa-aed-key">${esc(a.key)}</span>
                   <div>
-                    <h5 class="fa-aed-title">${esc(a.title)}</h5>
+                    <h4 class="fa-aed-title">${esc(a.title)}</h4>
                     <p class="fa-aed-desc">${esc(a.desc)}</p>
                   </div>
                 </article>
@@ -688,92 +719,115 @@ export function mountCprModule(containerEl, context = {}) {
                 )
                 .join('')}
             </div>
+
+            <div class="fa-stop-box fa-mt-md">
+              <h4 class="fa-subheading">何時才可以停止 CPR？</h4>
+              <div class="fa-grid fa-grid--3">
+                ${data.stopConditions
+                  .map(
+                    (item, idx) => `
+                  <article class="fa-mini-card">
+                    <span class="fa-mini-num">條件 ${idx + 1}</span>
+                    <h5>${esc(item.title)}</h5>
+                    <p>${esc(item.desc)}</p>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
           </div>
           <div class="fa-media-split-visual">
             ${renderSplitFigure(data.slides.aedHuman, esc, 'AED 人體貼片')}
           </div>
         </div>
+      </section>
 
-        <div class="fa-stop-box fa-mt-lg">
-          <h4 class="fa-subheading">何時才可以停止 CPR？</h4>
-          <div class="fa-grid fa-grid--3">
-            ${data.stopConditions
-              .map(
-                (item, idx) => `
-              <article class="fa-mini-card">
-                <span class="fa-mini-num">條件 ${idx + 1}</span>
-                <h5>${esc(item.title)}</h5>
-                <p>${esc(item.desc)}</p>
-              </article>
-            `
-              )
-              .join('')}
+      <!-- ⑧ 專屬影片頁：民眾版 CPR+AED（CKqW5FScAD8） -->
+      <section class="fa-block slide-section slide-section--video" data-slide-id="cpr-video-aed" data-slide-title="CPR｜官方影片：民眾版 CPR+AED" aria-labelledby="cpr-heading-8">
+        <div class="fa-block-header">
+          <span class="fa-kicker">臺北市 2026 公版第 27 頁指定官方影片</span>
+          <h3 id="cpr-heading-8" class="fa-block-title">官方教學影片：民眾版 CPR＋AED 示範</h3>
+        </div>
+        <div class="fa-video-slot fa-video-slot--full" data-video-slot="cpr"></div>
+      </section>
+
+      <!-- ⑨ 專屬影片頁：內政部消防署 DA-CPR（QdFlxrXaaxQ） -->
+      <section class="fa-block slide-section slide-section--video" data-slide-id="cpr-video-dacpr" data-slide-title="CPR｜官方影片：內政部消防署 DA-CPR" aria-labelledby="cpr-heading-9">
+        <div class="fa-block-header">
+          <span class="fa-kicker">內政部消防署官方宣導影片</span>
+          <h3 id="cpr-heading-9" class="fa-block-title">官方宣導影片：119 線上指導 DA-CPR</h3>
+        </div>
+        <div class="fa-video-slot fa-video-slot--full" data-video-slot="cpr-dacpr"></div>
+      </section>
+
+      <!-- ⑩ 獨立小兒篇①：1 歲至青春期兒童 CPR＋超大 cpr-pediatric.png -->
+      <section id="cpr-child-anchor" class="fa-block slide-section" data-slide-id="cpr-child" data-slide-title="CPR｜小兒篇①：兒童 CPR（1 歲至青春期）" aria-labelledby="cpr-heading-10">
+        <div class="fa-block-header">
+          <span class="fa-kicker">獨立小兒與嬰兒篇 ①・1 歲至青春期</span>
+          <h3 id="cpr-heading-10" class="fa-block-title">兒童 CPR：單手或雙手掌根按壓</h3>
+          <p class="fa-block-lead">熟悉成人流程後，針對 1 歲以上兒童依體型選擇單手或雙手掌根按壓兩乳頭連線中間。</p>
+        </div>
+
+        <div class="fa-media-split">
+          <div class="fa-media-split-text">
+            <article class="fa-mini-card">
+              <div class="fa-age-head">
+                <h4>${esc(data.pediatricSection.child.title)}</h4>
+                <span class="fa-badge fa-badge--info">${esc(data.pediatricSection.child.badge)}</span>
+              </div>
+              <ul class="fa-check-list fa-mt-sm">
+                ${data.pediatricSection.child.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+              </ul>
+            </article>
+          </div>
+          <div class="fa-media-split-visual">
+            ${renderSplitFigure(data.slides.pediatric, esc, '兒童按壓示範')}
           </div>
         </div>
       </section>
 
-      <!-- ⑤ 成人 CPR+AED 與消防署 DA-CPR 官方影片 -->
-      <section class="fa-block slide-section" data-slide-id="cpr-video" data-slide-title="CPR｜成人 CPR+AED 與消防署 DA-CPR 官方影片" aria-labelledby="cpr-heading-5">
+      <!-- ⑪ 獨立小兒篇②：未滿 1 歲嬰兒 CPR（取消雙手指法）＋超大 cpr-infant-2thumb.png -->
+      <section class="fa-block slide-section" data-slide-id="cpr-infant" data-slide-title="CPR｜小兒篇②：嬰兒 CPR（最新雙拇指環抱法）" aria-labelledby="cpr-heading-11">
         <div class="fa-block-header">
-          <span class="fa-kicker">成人篇影音示範（臺北市 2026 公版 × 內政部消防署）</span>
-          <h3 id="cpr-heading-5" class="fa-block-title">官方 CPR＋AED 與 DA-CPR 教學影片</h3>
-          <p class="fa-block-lead">下方兩支官方影片皆可直接內嵌播放，亦可點擊各播放器下方紅色按鈕另開 YouTube 觀看。</p>
-        </div>
-
-        <div class="fa-video-dual-grid fa-mt-md">
-          <div class="fa-video-slot" data-video-slot="cpr"></div>
-          <div class="fa-video-slot" data-video-slot="cpr-dacpr"></div>
-        </div>
-      </section>
-
-      <!-- ⑥ 獨立延伸章節：小兒與嬰兒 CPR（成人教學結束後呈現） -->
-      <section id="cpr-pediatric-anchor" class="fa-block slide-section" data-slide-id="cpr-pediatric" data-slide-title="CPR｜小兒與嬰兒 CPR（最新 AHA 指引）" aria-labelledby="cpr-heading-6">
-        <div class="fa-block-header">
-          <span class="fa-kicker">獨立延伸單元・小兒與嬰兒民眾版 CPR（2025/2026 最新指引）</span>
-          <h3 id="cpr-heading-6" class="fa-block-title">小兒與嬰兒 CPR（最新 AHA 指引）</h3>
-          <p class="fa-block-lead">熟悉成人流程後，只需掌握兒童單雙手按壓、嬰兒雙拇指環抱／單手掌根與 AED 前後貼法差異即可。</p>
+          <span class="fa-kicker">獨立小兒與嬰兒篇 ②・2025/2026 AHA 最新指引</span>
+          <h3 id="cpr-heading-11" class="fa-block-title">未滿 1 歲嬰兒 CPR：雙拇指環抱／單手掌根</h3>
         </div>
 
         <div class="fa-callout fa-callout--danger">
-          <strong>2025/2026 AHA 最新指引重大更新：嬰兒已正式取消「雙手指（兩指）法」！</strong>
-          <p>未滿 1 歲嬰兒壓胸請全面改採<strong>「雙拇指環抱胸廓法（首選）」</strong>，若無法環抱時則改用<strong>「單手掌根按壓法」</strong>，深度約胸廓前後徑 1/3（約 4 公分），速率維持每分鐘 100–120 次。</p>
+          <strong>最新指引重大更新：已正式取消「雙手指（兩指）法」！</strong>
+          <p>嬰兒平躺壓胸請全面改採<strong>「雙拇指環抱胸廓法（首選）」</strong>，或於無法環抱時改用<strong>「單手掌根按壓法」</strong>。</p>
         </div>
 
         <div class="fa-media-split fa-mt-md">
           <div class="fa-media-split-text">
-            <div class="fa-grid fa-grid--1">
-              <article class="fa-mini-card">
-                <div class="fa-age-head">
-                  <h4>${esc(data.pediatricSection.child.title)}</h4>
-                  <span class="fa-badge fa-badge--info">${esc(data.pediatricSection.child.badge)}</span>
-                </div>
-                <ul class="fa-check-list fa-mt-sm">
-                  ${data.pediatricSection.child.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
-                </ul>
-              </article>
-
-              <article class="fa-mini-card fa-mini-card--danger">
-                <div class="fa-age-head">
-                  <h4>${esc(data.pediatricSection.infant.title)}</h4>
-                  <span class="fa-badge fa-badge--danger">${esc(data.pediatricSection.infant.badge)}</span>
-                </div>
-                <ul class="fa-check-list fa-mt-sm">
-                  ${data.pediatricSection.infant.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
-                </ul>
-              </article>
-
-              <article class="fa-callout fa-callout--secondary">
-                <strong>${esc(data.pediatricSection.aedRule.title)}</strong>
-                <p>${esc(data.pediatricSection.aedRule.desc)}</p>
-              </article>
-            </div>
+            <article class="fa-mini-card fa-mini-card--danger">
+              <div class="fa-age-head">
+                <h4>${esc(data.pediatricSection.infant.title)}</h4>
+                <span class="fa-badge fa-badge--danger">${esc(data.pediatricSection.infant.badge)}</span>
+              </div>
+              <ul class="fa-check-list fa-mt-sm">
+                ${data.pediatricSection.infant.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+              </ul>
+            </article>
           </div>
-
-          <div class="fa-media-split-visual fa-visual-stack">
-            ${renderSplitFigure(data.slides.pediatric, esc, '兒童按壓示範')}
+          <div class="fa-media-split-visual">
             ${renderSplitFigure(data.slides.infant2Thumb, esc, '最新嬰兒雙拇指法')}
           </div>
         </div>
+      </section>
+
+      <!-- ⑫ 獨立小兒篇③：兒童 AED 前後貼法＋成人／兒童／嬰兒核心速查表 -->
+      <section class="fa-block slide-section" data-slide-id="cpr-pediatric-summary" data-slide-title="CPR｜小兒篇③：兒童 AED 前後貼法與全齡速查表" aria-labelledby="cpr-heading-12">
+        <div class="fa-block-header">
+          <span class="fa-kicker">獨立小兒與嬰兒篇 ③・全齡重點總覽</span>
+          <h3 id="cpr-heading-12" class="fa-block-title">兒童 AED 前後貼法與全齡 CPR 速查表</h3>
+        </div>
+
+        <article class="fa-callout fa-callout--secondary">
+          <strong>${esc(data.pediatricSection.aedRule.title)}</strong>
+          <p>${esc(data.pediatricSection.aedRule.desc)}</p>
+        </article>
 
         <div class="fa-table-wrap fa-mt-md">
           <table class="fa-table">
@@ -791,6 +845,12 @@ export function mountCprModule(containerEl, context = {}) {
             </thead>
             <tbody>
               <tr>
+                <th scope="row">確認意識</th>
+                <td>呼喚＋輕拍雙肩</td>
+                <td>呼喚＋輕拍雙肩</td>
+                <td>呼喚＋<strong>輕拍腳掌（足底）</strong></td>
+              </tr>
+              <tr>
                 <th scope="row">按壓位置</th>
                 <td>兩乳頭連線中點（胸骨）</td>
                 <td><strong>兩乳頭連線中間</strong></td>
@@ -805,8 +865,8 @@ export function mountCprModule(containerEl, context = {}) {
               <tr>
                 <th scope="row">深度與速率</th>
                 <td>5–6 公分｜100–120 次／分</td>
-                <td>約胸廓 1/3（約 5 公分）｜100–120 次／分</td>
-                <td>約胸廓 1/3（約 4 公分）｜100–120 次／分</td>
+                <td>胸廓厚度 1/3（約 5 公分）｜100–120 次／分</td>
+                <td>胸廓厚度 1/3（約 4 公分）｜100–120 次／分</td>
               </tr>
               <tr>
                 <th scope="row">AED 貼片</th>

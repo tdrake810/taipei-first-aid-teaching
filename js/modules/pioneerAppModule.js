@@ -92,16 +92,20 @@ const DEFAULT_PIONEER_DATA = {
   videos: [
     {
       id: 'full',
-      tabLabel: '官方完整介紹版',
-      title: '內政部消防署《急救先鋒》App 完整介紹',
+      slideId: 'pioneer-video-full',
+      slideTitle: '影片｜消防署《急救先鋒 APP》完整介紹',
+      eyebrow: '內政部消防署官方影片（1 / 2）',
+      title: '內政部消防署《急救先鋒 APP》使用介紹（完整版）',
       youtubeId: 'JUp6JPd5V5U',
-      duration: '完整版',
+      duration: '完整介紹版',
       sourceAgency: '內政部消防署',
       description: '完整認識內政部消防署《急救先鋒》如何與 119 派遣系統連動，以及志願者從收到推播到抵達現場協作 CPR 與 AED 的實際流程。',
     },
     {
-      id: 'short',
-      tabLabel: '官方情境宣導版',
+      id: 'story',
+      slideId: 'pioneer-video-story',
+      slideTitle: '影片｜消防署《急救時刻先鋒救援！》',
+      eyebrow: '內政部消防署官方影片（2 / 2）',
       title: '內政部消防署《急救時刻先鋒救援！跟著馬力歐前往拯救世界吧！》',
       youtubeId: 'kO9N330b0i8',
       duration: '公版教材指定',
@@ -726,11 +730,11 @@ export function mountPioneerAppModule(containerEl, context = {}) {
 
   containerEl.innerHTML = `
     <div class="pa-module">
-      <!-- 區塊一：急救先鋒運作原理與四大安心保障 -->
+      <!-- 投影片 ①：pioneer-hero（黃金 4 分鐘首屏＋三大核心數據＋官方通用 QR Code 與手機一鍵下載） -->
       <article
-        class="pa-section slide-section"
+        class="pa-section pa-section--hero slide-section"
         data-slide-id="pioneer-hero"
-        data-slide-title="急救先鋒 App：黃金 4 分鐘與四大安心保障"
+        data-slide-title="急救先鋒 App｜黃金 4 分鐘與快速下載"
       >
         <header class="pa-hero">
           <div class="pa-hero-layout">
@@ -780,8 +784,8 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               </div>
               <div class="pa-hero-qr-meta">
                 <strong>手機立即掃碼免費下載</strong>
-                <span>iOS / Android 一碼通用（點擊可放大投影）</span>
-                <button type="button" class="pa-btn pa-btn--primary pa-btn--sm" data-pa-open-qr="both">
+                <span class="pa-hero-qr-hint">iOS / Android 一碼通用（點擊可放大投影）</span>
+                <button type="button" class="pa-btn pa-btn--primary pa-btn--sm pa-zoom-trigger-btn" data-pa-open-qr="both">
                   全螢幕雙平台掃碼
                 </button>
               </div>
@@ -801,13 +805,21 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               .join('')}
           </div>
         </header>
+      </article>
 
+      <!-- 投影片 ②：pioneer-workflow（119 同步動員 4 步驟＋四大安心保障，獨立寬敞一頁） -->
+      <article
+        class="pa-section pa-section--workflow slide-section"
+        data-slide-id="pioneer-workflow"
+        data-slide-title="急救先鋒 App｜119 動員 4 步驟與四大安心保障"
+      >
         <!-- 運作原理 -->
         <div class="pa-block">
           <div class="pa-block-head">
-            <h3 class="pa-block-title">運作原理：119 如何同步動員社區救援力？</h3>
+            <span class="pa-eyebrow">黃金 4 分鐘運作原理</span>
+            <h3 class="pa-block-title">119 同步動員社區救援力：4 步驟搶命接力</h3>
             <p class="pa-block-desc">
-              救護車抵達現場平均需要 6 至 8 分鐘；透過《急救先鋒》於報案當下同步推播，讓周遭 500 公尺內已受訓的民眾成為最關鍵的「第一線反應員」。
+              救護車抵達現場平均需要 6 至 8 分鐘；透過《急救先鋒》於報案當下同步推播周遭 500 公尺內志願者，讓您成為最關鍵的第一線反應員。
             </p>
           </div>
           <ol class="pa-workflow-grid">
@@ -830,7 +842,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
           <div class="pa-block-head">
             <h3 class="pa-block-title">四大安心保障：放心下載、無壓力救人</h3>
             <p class="pa-block-desc">
-              很多學員會擔心隱私、沒空接案或法律責任——《急救先鋒》與我國法規皆已為熱心民眾做好完整保護。
+              擔心隱私、沒空接案或法律責任嗎？《急救先鋒》與我國法規皆已為熱心民眾做好完整保護。
             </p>
           </div>
           <div class="pa-reassurance-grid">
@@ -852,11 +864,11 @@ export function mountPioneerAppModule(containerEl, context = {}) {
         </div>
       </article>
 
-      <!-- 區塊二：三步驟加入指南與現場掃碼下載 -->
+      <!-- 投影片 ③：pioneer-steps（三步驟加入指南＋雙平台大張 QR Code 與全螢幕掃碼鈕） -->
       <article
-        class="pa-section slide-section"
+        class="pa-section pa-section--steps slide-section"
         data-slide-id="pioneer-steps"
-        data-slide-title="三步驟加入急救先鋒＋現場掃碼下載"
+        data-slide-title="急救先鋒 App｜三步驟加入與雙平台掃碼下載"
       >
         <div class="pa-block-head pa-block-head--row">
           <div>
@@ -915,7 +927,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                 </a>
                 <button
                   type="button"
-                  class="pa-btn pa-btn--outline"
+                  class="pa-btn pa-btn--outline pa-zoom-trigger-btn"
                   data-pa-open-qr="ios"
                 >
                   單獨放大 iOS QR
@@ -947,7 +959,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                 </a>
                 <button
                   type="button"
-                  class="pa-btn pa-btn--outline"
+                  class="pa-btn pa-btn--outline pa-zoom-trigger-btn"
                   data-pa-open-qr="android"
                 >
                   單獨放大 Android QR
@@ -963,59 +975,35 @@ export function mountPioneerAppModule(containerEl, context = {}) {
         </div>
       </article>
 
-      <!-- 區塊三：消防署官方介紹影片（精簡單一官方按鈕＋切換分頁自動停播原影片） -->
-      <article
-        class="pa-section slide-section"
-        data-slide-id="pioneer-video"
-        data-slide-title="消防署官方介紹影片：《急救先鋒》"
-      >
-        <div class="pa-block-head">
-          <span class="pa-eyebrow">內政部消防署官方影音</span>
-          <h3 class="pa-block-title">官方介紹影片：看見急救先鋒的真實運作</h3>
-          <p class="pa-block-desc">
-            影片來源均為內政部消防署官方頻道；可切換下方分頁於頁內觀看，或點選影片下方官方連結另開 YouTube 視窗播放。
-          </p>
-        </div>
-
-        <div class="pa-tabs-wrapper" data-pa-video-tabs>
-          <div class="pa-tablist" role="tablist" aria-label="急救先鋒官方影片版本切換">
-            ${data.videos
-              .map(
-                (v, idx) => `
-              <button
-                type="button"
-                role="tab"
-                class="pa-tab"
-                id="pa-video-tab-${esc(v.id)}"
-                aria-selected="${idx === 0 ? 'true' : 'false'}"
-                aria-controls="pa-video-panel-${esc(v.id)}"
-                tabindex="${idx === 0 ? '0' : '-1'}"
-              >
-                <span>${esc(v.tabLabel)}</span>
-                <span class="pa-tab-badge">${esc(v.duration)}</span>
-              </button>
-            `
-              )
-              .join('')}
-          </div>
-
-          ${data.videos
-            .map(
-              (v, idx) => `
-            <div
-              role="tabpanel"
-              class="pa-tabpanel"
-              id="pa-video-panel-${esc(v.id)}"
-              aria-labelledby="pa-video-tab-${esc(v.id)}"
-              ${idx === 0 ? '' : 'hidden'}
-            >
-              <div class="pa-video-slot" data-pa-video-slot="${esc(v.id)}"></div>
+      <!-- 投影片 ④ & ⑤：兩張獨立 75%+ 全大畫面官方影片頁（翻頁即自動停播不重音） -->
+      ${data.videos
+        .map(
+          (v) => `
+        <article
+          class="pa-section pa-section--video slide-section slide-section--video"
+          data-slide-id="${esc(v.slideId)}"
+          data-slide-title="${esc(v.slideTitle)}"
+        >
+          <header class="pa-video-slide-head">
+            <div class="pa-video-slide-title-group">
+              <span class="pa-eyebrow">${esc(v.eyebrow || '內政部消防署官方影音')}</span>
+              <h3 class="pa-video-slide-title">${esc(v.title)}</h3>
             </div>
-          `
-            )
-            .join('')}
-        </div>
-      </article>
+            <a
+              class="pa-btn pa-btn--outline pa-btn--sm pa-video-yt-link"
+              href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ↗ 在 YouTube 開啟
+            </a>
+          </header>
+          <p class="pa-video-slide-desc">${esc(v.description)}</p>
+          <div class="pa-video-stage" data-pa-video-slot="${esc(v.id)}"></div>
+        </article>
+      `
+        )
+        .join('')}
 
       <!-- 原生放大投影 QR Code 對話框（closedby="any" + Safari fallback） -->
       <dialog
@@ -1107,7 +1095,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
     </div>
   `;
 
-  // 1. 嵌入消防署官方影片（透過 context.createVideoPlayer 或保底播放器）
+  // 1. 嵌入消防署官方影片至兩張獨立大畫面影片頁（翻頁即自動停播不重音）
   data.videos.forEach((videoItem) => {
     const slotEl = containerEl.querySelector(
       `[data-pa-video-slot="${videoItem.id}"]`
@@ -1117,43 +1105,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
     }
   });
 
-  // 2. 初始化影片分頁無障礙互動，並在切換分頁時停止原播放中的 YouTube iframe 避免重音
-  const videoTabsRoot = containerEl.querySelector('[data-pa-video-tabs]');
-  if (videoTabsRoot) {
-    bindTabs(videoTabsRoot);
-
-    const stopHiddenVideos = () => {
-      const panels = videoTabsRoot.querySelectorAll(':scope > [role="tabpanel"]');
-      panels.forEach((panel) => {
-        if (!panel.hidden) return;
-        panel.querySelectorAll('iframe').forEach((frame) => {
-          try {
-            frame.contentWindow?.postMessage(
-              JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }),
-              '*'
-            );
-          } catch {
-            // 跨網域 postMessage 忽略即可
-          }
-          // 重置 iframe src 以徹底中止背景播放音軌
-          const currentSrc = frame.getAttribute('src');
-          if (currentSrc) {
-            frame.setAttribute('src', currentSrc);
-          }
-        });
-      });
-    };
-
-    const outerTablist = videoTabsRoot.querySelector(':scope > [role="tablist"]');
-    if (outerTablist) {
-      outerTablist.addEventListener('tabs:change', stopHiddenVideos);
-      outerTablist.addEventListener('click', () => {
-        window.requestAnimationFrame(stopHiddenVideos);
-      });
-    }
-  }
-
-  // 3. 綁定原生 <dialog closedby="any"> 放大投影 QR Code 視窗
+  // 2. 綁定原生 <dialog closedby="any"> 放大投影 QR Code 視窗
   const qrDialog = containerEl.querySelector('.pa-qr-dialog');
   const qrStage = containerEl.querySelector('#pa-qr-stage');
   const qrModeTabs = Array.from(containerEl.querySelectorAll('[data-pa-qr-mode]'));

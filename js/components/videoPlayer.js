@@ -180,6 +180,21 @@ export function createVideoPlayer(options = {}) {
         </div>
       `;
 
+  const headerYoutubeBtnHtml = safeYtDirectUrl
+    ? `
+      <a
+        class="video-yt-direct-btn video-yt-header-btn"
+        style="display: none;"
+        href="${escapeHtml(safeYtDirectUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span aria-hidden="true">↗</span>
+        <span>在 YouTube 開啟官方影片</span>
+      </a>
+    `
+    : '';
+
   const wrapper = document.createElement('div');
   wrapper.className = 'video-player';
   wrapper.setAttribute('data-video-player', uid);
@@ -188,13 +203,18 @@ export function createVideoPlayer(options = {}) {
   if (!hasLocal) {
     wrapper.innerHTML = `
       <div class="video-player-header">
-        <div>
+        <div style="min-width: 0;">
           <h4 class="video-player-title">${escapeHtml(title)}</h4>
           ${description ? `<p class="video-player-desc">${escapeHtml(description)}</p>` : ''}
         </div>
-        <span class="badge badge-secondary">官方教學影片</span>
+        <div class="video-player-header-actions">
+          <span class="badge badge-secondary">官方教學影片</span>
+          ${headerYoutubeBtnHtml}
+        </div>
       </div>
-      ${ytPanelHtml}
+      <div class="video-player-stage">
+        ${ytPanelHtml}
+      </div>
     `;
 
     if (options.container instanceof HTMLElement) {
@@ -282,11 +302,14 @@ export function createVideoPlayer(options = {}) {
 
   wrapper.innerHTML = `
     <div class="video-player-header">
-      <div>
+      <div style="min-width: 0;">
         <h4 class="video-player-title">${escapeHtml(title)}</h4>
         ${description ? `<p class="video-player-desc">${escapeHtml(description)}</p>` : ''}
       </div>
-      <span class="badge badge-secondary" data-role="player-badge">影音雙來源切換</span>
+      <div class="video-player-header-actions">
+        <span class="badge badge-secondary" data-role="player-badge">影音雙來源切換</span>
+        ${headerYoutubeBtnHtml}
+      </div>
     </div>
 
     <div role="tablist" aria-label="${escapeHtml(title)} 影片來源切換" data-role="video-tablist">

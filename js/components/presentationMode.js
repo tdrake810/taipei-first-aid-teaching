@@ -14,7 +14,7 @@ const FONT_SCALE_KEY = 'firstaid_user_font_scale';
 const MIN_SCALE = 0.85;
 const MAX_SCALE = 1.45;
 const SCALE_STEP = 0.1;
-const MIN_READABLE_ZOOM = 0.72;
+const MIN_READABLE_ZOOM = 0.80;
 
 /**
  * 檢查目前焦點是否位於表單輸入元件內，避免干擾打字
@@ -371,10 +371,10 @@ export function initPresentationMode() {
   }
 
   /**
-   * 16:9 智慧自適應縮放（P0-1 + P0-2）：
-   * 1. 保底後排可讀縮放下限 MIN_READABLE_ZOOM = 0.72
-   * 2. 當教官主動按 A+（fontScale > 1.0）時，不反向壓縮字級，直接允許微幅捲動
-   * 3. 達下限仍超出時自動啟用 .is-slide-scrollable 並顯示微提示
+   * 16:9 智慧自適應縮放（Phase 6）：
+   * 1. 影片專頁（.slide-section--video）維持 zoom = 1 不縮放影片框，由 CSS 撐滿 75%–82% 畫布
+   * 2. 一般頁保底後排寬敞可讀下限 MIN_READABLE_ZOOM = 0.80
+   * 3. 當教官主動按 A+（fontScale > 1.0）時，不反向壓縮字級，直接允許微幅捲動
    */
   let fitTimer = null;
   function fitActiveSlideTo16x9(slideEl) {
@@ -389,6 +389,12 @@ export function initPresentationMode() {
     children.forEach((child) => {
       child.style.zoom = '';
     });
+
+    // 影片專頁維持 zoom = 1，直接交由 Flex 劇院版型撐滿 75%+ 高度
+    if (slideEl.classList.contains('slide-section--video')) {
+      updateScrollHintForSlide(slideEl);
+      return;
+    }
 
     const boxH = slideEl.clientHeight;
     const boxW = slideEl.clientWidth;
@@ -409,7 +415,7 @@ export function initPresentationMode() {
       return;
     }
 
-    // 第一次估算縮放比，嚴格守住後排可讀底線 MIN_READABLE_ZOOM = 0.72
+    // 第一次估算縮放比，嚴格守住後排寬敞可讀底線 MIN_READABLE_ZOOM = 0.80
     let scale = Math.min(boxH / contentH, boxW / contentW) * 0.96;
     scale = Math.max(MIN_READABLE_ZOOM, Math.min(1, Number(scale.toFixed(3))));
     children.forEach((child) => {
@@ -428,7 +434,7 @@ export function initPresentationMode() {
       contentH = measureSlideContentHeight(slideEl, children);
     }
 
-    // 若已達可讀底線 0.72 仍超出畫框，改啟用輕微捲動取代壓成螞蟻字
+    // 若已達可讀底線 0.80 仍超出畫框，改啟用輕微捲動取代壓小字體
     if (contentH > boxH + 4) {
       slideEl.classList.add('is-slide-scrollable');
     }
@@ -638,6 +644,22 @@ export function initPresentationMode() {
       window.requestAnimationFrame(() => scheduleFitActiveSlide());
     }
   });
+
+  // 簡報模式下圖片本身已夠大（56dvh），攔截 [data-lightbox-src] 避免誤開放大燈箱（一般瀏覽保留放大功能）
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!isPresentationActive) return;
+      const lightboxTrigger = event.target instanceof Element
+        ? event.target.closest('[data-lightbox-src]')
+        : null;
+      if (lightboxTrigger) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true
+  );
 
   // 綁定頁面上其他 [data-action="toggle-presentation"] 觸發按鈕（如 Hero 與手機抽屜）
   document.addEventListener('click', (event) => {
