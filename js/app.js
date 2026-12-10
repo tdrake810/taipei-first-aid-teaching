@@ -360,6 +360,13 @@ async function bootstrap() {
   try {
     adminController?.refreshRegistry?.();
     presentationController?.refresh?.();
+
+    // 支援網址參數 ?present=1（選配 &slide=頁碼）直接開啟 16:9 課堂簡報投影模式
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('present') === '1' && presentationController?.enter) {
+      const startSlide = Number(urlParams.get('slide') || 0);
+      presentationController.enter(Number.isFinite(startSlide) ? Math.max(0, startSlide) : 0);
+    }
   } catch (error) {
     console.warn('[FirstAid] 模組後台遮蔽與簡報同步失敗：', error);
   }

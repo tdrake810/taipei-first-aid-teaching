@@ -95,6 +95,9 @@ export function initPresentationMode() {
     if (shouldAnnounce) {
       announce(`字體大小已調整為 ${pct}`);
     }
+    if (isPresentationActive) {
+      scheduleFitActiveSlide();
+    }
   }
 
   if (fontDecBtn) {
@@ -224,6 +227,75 @@ export function initPresentationMode() {
     });
   }
 
+  function resetSlideFit(slideEl) {
+    if (!slideEl) return;
+    Array.from(slideEl.children).forEach((child) => {
+      if (child instanceof HTMLElement) {
+        child.style.zoom = '';
+      }
+    });
+  }
+
+  function resetAllSlideFits() {
+    document.querySelectorAll('.slide-section').forEach((el) => resetSlideFit(el));
+  }
+
+  /**
+   * 16:9 單頁零捲動自適應縮放：確保每張投影片在任何螢幕解析度下都能一頁完整呈現，無須上下捲動
+   */
+  let fitTimer = null;
+  function fitActiveSlideTo16x9(slideEl) {
+    if (!isPresentationActive || !slideEl) return;
+    const children = Array.from(slideEl.children).filter(
+      (el) => el instanceof HTMLElement && getComputedStyle(el).display !== 'none'
+    );
+    if (children.length === 0) return;
+
+    // 先重設縮放以量測自然高度
+    children.forEach((child) => {
+      child.style.zoom = '';
+    });
+
+    const boxH = slideEl.clientHeight;
+    const boxW = slideEl.clientWidth;
+    if (boxH <= 0 || boxW <= 0) return;
+
+    let contentH = slideEl.scrollHeight;
+    let contentW = slideEl.scrollWidth;
+
+    if (contentH <= boxH + 2 && contentW <= boxW + 2) {
+      return;
+    }
+
+    // 第一次估算縮放比（保留 3% 安全留白）
+    let scale = Math.min(boxH / contentH, boxW / contentW) * 0.96;
+    scale = Math.max(0.42, Math.min(1, Number(scale.toFixed(3))));
+    children.forEach((child) => {
+      child.style.zoom = String(scale);
+    });
+
+    // 第二次微調：避免縮放後重排仍有微小超出
+    contentH = slideEl.scrollHeight;
+    contentW = slideEl.scrollWidth;
+    if (contentH > boxH + 2 || contentW > boxW + 2) {
+      const refine = Math.min(boxH / contentH, boxW / contentW) * 0.96;
+      scale = Math.max(0.38, Math.min(scale, Number((scale * refine).toFixed(3))));
+      children.forEach((child) => {
+        child.style.zoom = String(scale);
+      });
+    }
+  }
+
+  function scheduleFitActiveSlide() {
+    if (!isPresentationActive) return;
+    const activeSlide = document.querySelector('.slide-section.is-active-slide');
+    if (!activeSlide) return;
+    fitActiveSlideTo16x9(activeSlide);
+    window.requestAnimationFrame(() => fitActiveSlideTo16x9(activeSlide));
+    clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(() => fitActiveSlideTo16x9(activeSlide), 180);
+  }
+
   function renderActiveSlide(shouldScrollTop = true) {
     const slides = getSlides();
     if (slides.length === 0) return;
@@ -232,6 +304,7 @@ export function initPresentationMode() {
 
     document.querySelectorAll('.slide-section').forEach((el) => {
       el.classList.remove('is-active-slide', 'is-slide-ancestor');
+      resetSlideFit(el);
     });
 
     const activeSlide = slides[currentSlideIndex];
@@ -264,6 +337,8 @@ export function initPresentationMode() {
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
+
+    scheduleFitActiveSlide();
 
     const activeTitle = getSlideTitle(slides[currentSlideIndex], currentSlideIndex);
     announce(`簡報第 ${humanNum} 頁，共 ${total} 頁：${activeTitle}`);
@@ -323,8 +398,10 @@ export function initPresentationMode() {
 
     document.body.classList.remove('presentation-mode');
     barEl.hidden = true;
+    clearTimeout(fitTimer);
     document.querySelectorAll('.slide-section').forEach((slide) => {
       slide.classList.remove('is-active-slide', 'is-slide-ancestor');
+      resetSlideFit(slide);
     });
 
     if (toggleBtn) {
@@ -363,6 +440,26 @@ export function initPresentationMode() {
   exitBtn.addEventListener('click', exit);
   selectEl.addEventListener('change', (event) => {
     goToSlide(Number(event.target.value));
+  });
+
+  // 視窗縮放、圖片載入或投影片內點擊切換分頁時重新自適應 16:9 零捲動
+  window.addEventListener('resize', () => {
+    if (isPresentationActive) scheduleFitActiveSlide();
+  });
+  document.addEventListener(
+    'load',
+    (event) => {
+      if (isPresentationActive && event.target instanceof HTMLImageElement) {
+        scheduleFitActiveSlide();
+      }
+    },
+    true
+  );
+  document.addEventListener('click', (event) => {
+    if (!isPresentationActive) return;
+    if (event.target instanceof Element && event.target.closest('.slide-section.is-active-slide [role="tab"], .slide-section.is-active-slide button')) {
+      window.requestAnimationFrame(() => scheduleFitActiveSlide());
+    }
   });
 
   // 綁定頁面上其他 [data-action="toggle-presentation"] 觸發按鈕（如 Hero 區按鈕）

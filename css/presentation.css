@@ -1,49 +1,47 @@
 /* ==========================================================================
    presentation.css — 課堂簡報投影模式 (body.presentation-mode)
-   標準 16:9 寬螢幕單頁一目瞭然 × Color Hunt 深邃午夜海軍藍畫布 #0D1B36
-   × 高對比柔白投影片 #FFFDF8 × 深藍區塊純白／亮雪白／亮琥珀金強制高對比
+   明亮高對比教室投影配色（零深藍厚重閱讀方框）× 標準 16:9 單頁零捲動自適應
    ========================================================================== */
 
 body.presentation-mode {
-  background: #0D1B36;
-  min-height: 100dvh;
+  background: #E6E1D6;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding-bottom: 64px;
-  overflow-x: hidden;
+  padding-bottom: 58px;
 }
 
 /* --------------------------------------------------------------------------
-   1. 精簡頂部控制列（約 52px，深藍底強制純白高對比）
+   1. 精簡明亮頂部控制列（約 50px，高對比深藍字配柔白底）
    -------------------------------------------------------------------------- */
 body.presentation-mode .site-header {
-  background: #081226;
-  border-bottom: 2px solid #2D4D82;
-  color: #FFFFFF;
-}
-
-body.presentation-mode .site-header :is(h1, h2, h3, h4, p, strong, span) {
-  color: #FFFFFF;
+  background: #FFFDF9;
+  border-bottom: 2px solid #C5D2E3;
+  color: #102542;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgb(16 37 66 / 0.08);
 }
 
 body.presentation-mode .header-inner {
-  min-height: 52px;
-  padding-block: 0.25rem;
+  min-height: 50px;
+  padding-block: 0.22rem;
   gap: var(--space-3);
 }
 
 body.presentation-mode .brand-emblem {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
 }
 
 body.presentation-mode .brand-title {
-  color: #FFFFFF;
-  font-size: 0.95rem;
+  color: #102542;
+  font-size: 0.94rem;
 }
 
 body.presentation-mode .brand-subtitle {
-  color: #FDE68A;
+  color: #475569;
   font-size: 0.7rem;
 }
 
@@ -53,53 +51,51 @@ body.presentation-mode .nav-toggle-btn {
 }
 
 body.presentation-mode .font-scale-group {
-  background: #14284B;
-  border-color: rgb(255 255 255 / 0.55);
+  background: #F4F1E8;
+  border-color: #B8C4D6;
 }
 
 body.presentation-mode .font-scale-btn,
 body.presentation-mode .font-scale-readout {
-  min-height: 34px;
-  color: #FFFFFF;
-  border-color: rgb(255 255 255 / 0.28);
+  min-height: 32px;
+  color: #102542;
+  border-color: #CBD5E1;
 }
 
 body.presentation-mode .font-scale-btn:hover:not(:disabled) {
-  background: #1E3A6B;
-  color: #FDE68A;
+  background: #E6EEF8;
+  color: #1B3C73;
 }
 
 body.presentation-mode .header-tools .btn {
-  min-height: 36px;
-  padding: 0.28rem 0.75rem;
+  min-height: 34px;
+  padding: 0.24rem 0.7rem;
   font-size: 0.8125rem;
 }
 
 body.presentation-mode .header-tools .btn-outline {
-  background: rgb(255 255 255 / 0.14);
-  color: #FFFFFF;
-  border-color: rgb(255 255 255 / 0.68);
-}
-
-body.presentation-mode .header-tools .btn-outline :is(span, strong) {
-  color: #FFFFFF;
+  background: #FFFDF9;
+  color: #102542;
+  border-color: #94A3B8;
 }
 
 body.presentation-mode .header-tools .btn-outline:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.26);
-  border-color: #FDE68A;
-  color: #FFFFFF;
+  background: #EEF4FC;
+  border-color: #1B3C73;
+  color: #102542;
 }
 
 /* --------------------------------------------------------------------------
-   2. 置中 16:9 寬螢幕單頁投影片畫框
+   2. 置中 16:9 寬螢幕單頁投影片舞台（嚴格無上下捲動，配合 JS 自動縮放）
    -------------------------------------------------------------------------- */
 body.presentation-mode .site-main {
   flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px 14px;
+  padding: 8px 14px;
+  overflow: hidden;
 }
 
 body.presentation-mode .slide-section {
@@ -107,8 +103,11 @@ body.presentation-mode .slide-section {
 }
 
 body.presentation-mode .slide-section.is-slide-ancestor {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  height: 100%;
   background: transparent;
   padding: 0;
   margin: 0;
@@ -118,98 +117,115 @@ body.presentation-mode .slide-section.is-slide-ancestor {
 
 body.presentation-mode .slide-section.is-slide-ancestor > .container {
   width: 100%;
+  height: 100%;
   max-width: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+body.presentation-mode .slide-section.is-slide-ancestor > .container > div,
+body.presentation-mode .slide-section.is-slide-ancestor .fa-unit,
+body.presentation-mode .slide-section.is-slide-ancestor .pa-module,
+body.presentation-mode .slide-section.is-slide-ancestor .fb-module {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.presentation-mode .slide-section.is-slide-ancestor .fa-unit-header,
 body.presentation-mode .slide-section.is-slide-ancestor .module-header,
 body.presentation-mode .slide-section.is-slide-ancestor .pioneer-header {
-  display: none;
+  display: none !important;
 }
 
-/* 16:9 單頁投影片標準畫布 */
+/* 16:9 單頁投影片標準畫布（嚴格鎖定 16:9 且不需上下捲動） */
 body.presentation-mode .slide-section.is-active-slide {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   aspect-ratio: 16 / 9;
-  width: min(95vw, calc((100dvh - 132px) * 16 / 9), 1380px);
-  max-height: calc(100dvh - 132px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  width: min(96vw, calc((100dvh - 124px) * 16 / 9), 1420px);
+  height: min(calc(100dvh - 124px), calc(96vw * 9 / 16));
+  max-height: calc(100dvh - 124px);
+  overflow: hidden;
   margin-inline: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 22px 54px rgb(4 10 24 / 0.55);
-  border: 2px solid #40679E;
-  background: #FFFDF8;
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgb(16 37 66 / 0.16);
+  border: 2px solid #B5C7DF;
+  border-top: 6px solid #1B3C73;
+  background: #FFFDF9;
   color: #102542;
-  padding: clamp(0.95rem, 2vh, 1.6rem) clamp(1.2rem, 2.5vw, 2.15rem);
-  font-size: calc(1rem * var(--user-font-scale, 1));
-  line-height: 1.55;
-  animation: slideEnter 180ms ease-out;
-  scrollbar-width: thin;
+  padding: 1.15rem 1.75rem;
+  font-size: calc(0.98rem * var(--user-font-scale, 1));
+  line-height: 1.5;
+  animation: slideEnter 160ms ease-out;
+  box-sizing: border-box;
 }
 
 body.presentation-mode .slide-section.is-active-slide > .container {
   width: 100%;
   max-width: none;
   padding: 0;
+  margin: 0;
 }
 
-/* 單頁內緊湊排版：讓重點卡片與圖片在 16:9 一目瞭然 */
+/* 單頁內緊湊清晰排版 */
 body.presentation-mode .slide-section.is-active-slide h1 {
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  margin-bottom: 0.45rem;
-}
-
-body.presentation-mode .slide-section.is-active-slide h2,
-body.presentation-mode .slide-section.is-active-slide .section-title {
-  font-size: clamp(1.35rem, 2.15vw, 1.9rem);
-  margin-bottom: 0.35rem;
+  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+  margin-bottom: 0.4rem;
   color: #102542;
 }
 
-body.presentation-mode .slide-section.is-active-slide h3 {
-  font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+body.presentation-mode .slide-section.is-active-slide h2,
+body.presentation-mode .slide-section.is-active-slide .section-title,
+body.presentation-mode .slide-section.is-active-slide .fa-block-title {
+  font-size: clamp(1.28rem, 1.9vw, 1.72rem);
   margin-bottom: 0.3rem;
+  color: #102542;
+}
+
+body.presentation-mode .slide-section.is-active-slide h3,
+body.presentation-mode .slide-section.is-active-slide .fa-subheading {
+  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+  margin-bottom: 0.25rem;
+  color: #1B3C73;
 }
 
 body.presentation-mode .slide-section.is-active-slide p {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .section-header {
-  margin-bottom: 0.75rem;
+body.presentation-mode .slide-section.is-active-slide .section-header,
+body.presentation-mode .slide-section.is-active-slide .fa-block-header {
+  margin-bottom: 0.6rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .section-desc {
-  font-size: 0.96rem;
-  color: #334155;
-  margin-bottom: 0.25rem;
+body.presentation-mode .slide-section.is-active-slide .fa-mt-lg,
+body.presentation-mode .slide-section.is-active-slide .fa-mt-md {
+  margin-top: 0.7rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .card {
-  padding: 0.85rem 1.05rem;
-  border-width: 1.5px;
-  border-color: #B8C4D6;
-  background: #FFFDF9;
+body.presentation-mode .slide-section.is-active-slide .card,
+body.presentation-mode .slide-section.is-active-slide .fa-stat-card,
+body.presentation-mode .slide-section.is-active-slide .fa-myth-card,
+body.presentation-mode .slide-section.is-active-slide .fa-mantra-card,
+body.presentation-mode .slide-section.is-active-slide .fa-aed-card {
+  padding: 0.7rem 0.9rem;
 }
 
+body.presentation-mode .slide-section.is-active-slide .fa-grid,
 body.presentation-mode .slide-section.is-active-slide .grid-2,
 body.presentation-mode .slide-section.is-active-slide .grid-3 {
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .stack {
-  gap: 0.6rem;
-}
-
-body.presentation-mode .slide-section.is-active-slide .callout {
-  padding: 0.65rem 0.95rem;
-}
-
-/* 投影片內圖解與影片高度收斂（確保 16:9 單頁呈現不爆版） */
+/* 投影片內圖解與影片高度收斂 */
 body.presentation-mode .slide-section.is-active-slide img {
-  max-height: 38dvh;
+  max-height: 36dvh;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -217,101 +233,199 @@ body.presentation-mode .slide-section.is-active-slide img {
 }
 
 body.presentation-mode .slide-section.is-active-slide .video-player {
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.9rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .video-frame-wrap {
-  max-height: 44dvh;
+body.presentation-mode .slide-section.is-active-slide .video-frame-wrap,
+body.presentation-mode .slide-section.is-active-slide .fa-video-frame {
+  max-height: 40dvh;
   width: auto;
   max-width: 100%;
   margin-inline: auto;
 }
 
-/* Hero 首頁投影片：深藍底強制純白／亮雪白／亮琥珀金＋緊湊配置 */
+/* --------------------------------------------------------------------------
+   3. 全面消除簡報模式內的「深藍色閱讀方框」→ 改為高對比明亮柔藍／暖白卡片
+   -------------------------------------------------------------------------- */
+
+/* (A) 首頁封面投影片：改採明亮暖象牙＋柔霧藍高對比設計（告別深藍底） */
 body.presentation-mode .hero-section.is-active-slide {
-  background:
-    radial-gradient(circle at 88% 18%, rgb(200 30 30 / 0.26) 0%, transparent 45%),
-    linear-gradient(135deg, #102542 0%, #1B3C73 56%, #2C528C 100%);
-  color: #FFFFFF;
-}
-
-body.presentation-mode .hero-section.is-active-slide .hero-title,
-body.presentation-mode .hero-section.is-active-slide .hero-grid h1,
-body.presentation-mode .hero-section.is-active-slide .hero-grid h2 {
-  color: #FFFFFF;
-}
-
-body.presentation-mode .hero-section.is-active-slide .hero-title-accent,
-body.presentation-mode .hero-section.is-active-slide .hero-stats-title {
-  color: #FDE68A;
-}
-
-body.presentation-mode .hero-section.is-active-slide .hero-lead,
-body.presentation-mode .hero-section.is-active-slide .hero-stat-label {
-  color: #F1F5F9;
-}
-
-body.presentation-mode .hero-section.is-active-slide .hero-grid {
-  gap: 1.25rem;
+  background: linear-gradient(135deg, #FFFDF9 0%, #EFF4FB 100%);
+  color: #102542;
+  border-top: 6px solid #C81E1E;
+  border-bottom: 2px solid #B5C7DF;
 }
 
 body.presentation-mode .hero-section.is-active-slide .hero-badge {
-  margin-bottom: 0.5rem;
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+  margin-bottom: 0.45rem;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-title,
+body.presentation-mode .hero-section.is-active-slide .hero-grid h1 {
+  color: #102542;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-title-accent {
+  color: #C81E1E;
 }
 
 body.presentation-mode .hero-section.is-active-slide .hero-lead {
-  font-size: 0.98rem;
-  margin-bottom: 0.85rem;
+  color: #334155;
+  font-size: 0.95rem;
+  margin-bottom: 0.7rem;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-btn-light {
+  background: #C81E1E;
+  color: #FFFFFF;
+  border-color: #C81E1E;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-btn-ghost {
+  background: #FFFFFF;
+  color: #1B3C73;
+  border-color: #1B3C73;
 }
 
 body.presentation-mode .hero-section.is-active-slide .hero-stats-card {
-  padding: 0.9rem 1.15rem;
+  background: #FFFFFF;
+  border: 2px solid #B5C7DF;
+  border-left: 6px solid #1B3C73;
+  color: #102542;
+  box-shadow: 0 6px 18px rgb(16 37 66 / 0.08);
+  padding: 0.8rem 1.05rem;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-stats-title {
+  color: #1B3C73;
+  margin-bottom: 0.45rem;
 }
 
 body.presentation-mode .hero-section.is-active-slide .hero-stat-item {
-  padding-bottom: 0.45rem;
+  border-bottom-color: #E2E8F0;
+  padding-bottom: 0.35rem;
 }
 
 body.presentation-mode .hero-section.is-active-slide .hero-stat-value {
-  font-size: 1.2rem;
+  color: #C81E1E;
+  font-size: 1.18rem;
+}
+
+body.presentation-mode .hero-section.is-active-slide .hero-stat-label {
+  color: #334155;
 }
 
 body.presentation-mode .hero-section.is-active-slide .quick-nav-grid {
-  margin-top: 0.9rem;
-  gap: 0.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 0.7rem;
+  gap: 0.45rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 body.presentation-mode .hero-section.is-active-slide .quick-nav-card {
-  padding: 0.55rem 0.75rem;
+  padding: 0.48rem 0.65rem;
+  border-color: #CBD5E1;
+  background: #FFFFFF;
 }
 
-/* 講師簡介與節拍器 16:9 緊湊調整 */
+/* (B) 單元內口訣橫幅與擴音提示：改為高對比明亮卡片（零深藍方塊） */
+body.presentation-mode .fa-chant-banner,
+body.presentation-mode .fa-speaker-callout {
+  background: #EEF4FC !important;
+  color: #102542 !important;
+  border: 2px solid #1B3C73 !important;
+  border-left: 6px solid #C81E1E !important;
+  padding: 0.75rem 1rem;
+}
+
+body.presentation-mode .fa-chant-banner :is(h1, h2, h3, h4, p, strong, span),
+body.presentation-mode .fa-speaker-callout :is(h1, h2, h3, h4, p, strong, span) {
+  color: #102542 !important;
+  opacity: 1 !important;
+}
+
+body.presentation-mode .fa-chant-banner .fa-chant-label {
+  background: #C81E1E !important;
+  color: #FFFFFF !important;
+}
+
+body.presentation-mode .fa-chant-banner .fa-btn--light {
+  background: #1B3C73 !important;
+  color: #FFFFFF !important;
+  border-color: #1B3C73 !important;
+}
+
+/* (C) 急救先鋒 Hero：在簡報模式下改採明亮高對比柔藍暖白卡片 */
+body.presentation-mode .pa-hero {
+  background: linear-gradient(135deg, #EEF4FC 0%, #FFFDF9 100%) !important;
+  color: #102542 !important;
+  border: 2px solid #1B3C73 !important;
+  border-left: 6px solid #C81E1E !important;
+  padding: 1rem 1.25rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+body.presentation-mode .pa-hero :is(h1, h2, h3, h4, .pa-hero-title) {
+  color: #102542 !important;
+}
+
+body.presentation-mode .pa-hero :is(p, .pa-hero-sub, .pa-stat-label) {
+  color: #334155 !important;
+}
+
+body.presentation-mode .pa-hero .pa-highlight {
+  color: #C81E1E !important;
+  text-decoration-color: #F59E0B !important;
+}
+
+body.presentation-mode .pa-hero .pa-eyebrow {
+  background: #1B3C73 !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+body.presentation-mode .pa-hero .pa-eyebrow--gold {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+}
+
+body.presentation-mode .pa-hero .pa-stat-item {
+  background: #FFFFFF !important;
+  border: 1.5px solid #B5C7DF !important;
+}
+
+body.presentation-mode .pa-hero .pa-stat-value {
+  color: #C81E1E !important;
+}
+
+/* (D) 講師簡介與節拍器 16:9 緊湊調整 */
 body.presentation-mode .instructor-card {
-  padding: 1rem 1.25rem;
+  padding: 0.85rem 1.15rem;
 }
 
 body.presentation-mode .instructor-avatar-frame {
-  width: 148px;
-  height: 148px;
+  width: 136px;
+  height: 136px;
 }
 
 body.presentation-mode .instructor-quote {
-  padding: 0.6rem 0.9rem;
-  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 0.6rem;
 }
 
 body.presentation-mode .metronome {
-  padding: 0.95rem 1.2rem;
+  padding: 0.8rem 1.1rem;
 }
 
 body.presentation-mode .metronome-ring-wrap {
-  width: 168px;
-  height: 168px;
+  width: 156px;
+  height: 156px;
 }
 
 body.presentation-mode .metronome-history-list {
-  max-height: 62px;
+  max-height: 54px;
 }
 
 body.presentation-mode .site-footer {
@@ -321,7 +435,7 @@ body.presentation-mode .site-footer {
 @keyframes slideEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -330,77 +444,74 @@ body.presentation-mode .site-footer {
 }
 
 /* --------------------------------------------------------------------------
-   3. 精簡底部浮動翻頁控制列（約 56px，深藍底高對比純白）
+   4. 底部明亮浮動簡報翻頁控制列（約 52px，零深藍壓迫感）
    -------------------------------------------------------------------------- */
 .presentation-bar {
   position: fixed;
   left: 50%;
-  bottom: 0.5rem;
+  bottom: 8px;
   transform: translateX(-50%);
   z-index: var(--z-presentation-bar);
-  width: min(96vw, 1280px);
-  min-height: 56px;
-  background: rgb(8 18 38 / 0.96);
-  color: #FFFFFF;
-  border: 2px solid #40679E;
-  border-radius: var(--radius-md);
-  padding: 0.4rem 0.9rem;
-  box-shadow: 0 14px 36px rgb(4 10 24 / 0.52);
-  backdrop-filter: blur(10px);
+  width: min(96vw, 1380px);
+  min-height: 50px;
+  background: rgb(255 253 249 / 0.97);
+  color: #102542;
+  border: 2px solid #B5C7DF;
+  border-radius: 14px;
+  padding: 0.32rem 0.9rem;
+  box-shadow: 0 10px 28px rgb(16 37 66 / 0.18);
+  backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.32rem;
+  gap: 0.25rem;
 }
 
 .presentation-bar[hidden] {
   display: none;
 }
 
-.presentation-bar :is(p, span, strong) {
-  color: #FFFFFF;
-}
-
 .presentation-progress-track {
   width: 100%;
   height: 4px;
   border-radius: var(--radius-pill);
-  background: #1B3C73;
+  background: #DCE4F0;
   overflow: hidden;
 }
 
 .presentation-progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #C81E1E 0%, #D97706 60%, #FDE68A 100%);
+  background: linear-gradient(90deg, #1B3C73 0%, #C81E1E 65%, #D97706 100%);
   transition: width var(--transition-fast);
 }
 
 .presentation-bar-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: var(--space-3);
 }
 
 .presentation-nav-group {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
-.presentation-bar .btn {
+.presentation-nav-group .btn {
   min-height: 34px;
-  padding: 0.25rem 0.72rem;
+  padding: 0.24rem 0.72rem;
   font-size: 0.8125rem;
 }
 
 .presentation-slide-meta {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-2);
   flex: 1 1 240px;
   min-width: 0;
 }
@@ -411,7 +522,7 @@ body.presentation-mode .site-footer {
   justify-content: center;
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
+  background: #C81E1E;
   color: #FFFFFF;
   font-weight: 900;
   font-size: 0.78rem;
@@ -422,40 +533,40 @@ body.presentation-mode .site-footer {
 .presentation-select {
   min-height: 34px !important;
   padding: 0.2rem 0.65rem !important;
-  font-size: 0.85rem !important;
-  background: #14284B !important;
-  color: #FFFFFF !important;
-  border: 1.5px solid rgb(255 255 255 / 0.48) !important;
+  font-size: 0.84rem !important;
+  background: #F6F3EC !important;
+  color: #102542 !important;
+  border: 1.5px solid #94A3B8 !important;
   border-radius: var(--radius-sm) !important;
-  max-width: 420px;
+  max-width: 440px;
+  font-weight: 700;
 }
 
 .presentation-shortcuts {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #FDE68A !important;
+  color: #475569;
   white-space: nowrap;
 }
 
 .presentation-bar .btn-outline {
-  background: rgb(255 255 255 / 0.14);
-  color: #FFFFFF;
-  border-color: rgb(255 255 255 / 0.68);
-}
-
-.presentation-bar .btn-outline :is(span, strong) {
-  color: #FFFFFF;
+  background: #FFFDF9;
+  color: #102542;
+  border-color: #94A3B8;
 }
 
 .presentation-bar .btn-outline:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.26);
-  color: #FFFFFF;
-  border-color: #FDE68A;
+  background: #EEF4FC;
+  color: #1B3C73;
+  border-color: #1B3C73;
 }
 
-/* 行動裝置與極窄視窗優雅退回 */
+/* 窄螢幕／直向裝置仍維持清晰不爆版 */
 @media (max-width: 820px) {
-  body.presentation-mode .brand-subtitle,
+  body.presentation-mode {
+    padding-bottom: 72px;
+  }
+
   .presentation-shortcuts {
     display: none;
   }
@@ -463,7 +574,17 @@ body.presentation-mode .site-footer {
   body.presentation-mode .slide-section.is-active-slide {
     aspect-ratio: auto;
     width: calc(100% - 0.75rem);
-    max-height: calc(100dvh - 148px);
-    padding: 0.9rem 0.85rem;
+    height: calc(100dvh - 138px);
+    max-height: calc(100dvh - 138px);
+    padding: 0.85rem 1rem;
+  }
+
+  .presentation-bar-row {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .presentation-select {
+    max-width: 100%;
   }
 }

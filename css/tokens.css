@@ -100,13 +100,13 @@
   }
 }
 
-/* 課堂簡報投影模式高對比變數覆寫（深邃午夜海軍藍畫布 #0D1B36 × 柔白投影片 #FFFDF8） */
+/* 課堂簡報投影模式高對比變數覆寫（保持明亮暖象牙白卡片底色，絕不使用深藍覆寫 --color-bg） */
 body.presentation-mode {
-  --color-bg: #0D1B36;
-  --color-surface: #FFFDF8;
-  --color-surface-alt: #F2EFE7;
+  --color-bg: #F6F3EC;
+  --color-surface: #FFFDF9;
+  --color-surface-alt: #EFECE3;
   --color-text: #102542;
   --color-text-muted: #334155;
   --color-border: #B8C4D6;
-  --shadow-md: 0 18px 46px rgb(4 10 24 / 0.45);
+  --shadow-md: 0 14px 36px rgb(16 37 66 / 0.14);
 }

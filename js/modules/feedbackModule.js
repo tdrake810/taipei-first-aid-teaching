@@ -729,10 +729,10 @@ export function mountFeedbackModule(containerEl, context = {}) {
                 <h4 id="fb-bound-card-title" class="fb-bound-card-title">
                   🔗 已連結您的專屬 Google 表單（<code>${esc(DEFAULT_GOOGLE_FORM_SHORT_ID)}</code>）
                 </h4>
-                <span class="fb-bound-state" data-fb-bound-state>待開啟公開權限與綁定欄位</span>
+                <span class="fb-bound-state is-ready" data-fb-bound-state>✅ 背景自動寫入已啟用</span>
               </div>
               <p class="fb-bound-card-note" data-fb-bound-note>
-                實測該表單目前尚未開放公開免登入回應（HTTP 401）且尚未提供 <code>/d/e/1FAIpQL...</code> 公開預填欄位 ID，留言板已先以本機即時留言牆保底並提供直達填寫按鈕。完成以下 2 步驟即可啟用背景自動寫入：
+                已正式綁定公開 formResponse 提交端點與全部 6 個欄位 entry ID！學員於本頁送出回饋時會自動背景寫入您的 Google 表單與試算表。
               </p>
               <ol class="fb-bound-steps">
                 <li>

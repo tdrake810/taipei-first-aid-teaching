@@ -1718,9 +1718,10 @@ a.pa-btn--dark:visited {
 }
 
 .fb-bound-card {
-  background: linear-gradient(135deg, #102542 0%, #1b3c73 100%);
-  color: #f8fafc;
-  border: 2px solid #40679e;
+  background: #eef4fc;
+  color: #102542;
+  border: 2px solid #1b3c73;
+  border-left: 6px solid #15803d;
   border-radius: var(--pa-radius-md);
   padding: 1.15rem 1.25rem;
   display: grid;
@@ -1734,7 +1735,7 @@ a.pa-btn--dark:visited {
 .fb-bound-card-title {
   margin: 0;
   font-size: 1.08rem;
-  color: #ffffff;
+  color: #102542;
 }
 
 .fb-bound-card-head {
@@ -1746,8 +1747,8 @@ a.pa-btn--dark:visited {
 }
 
 .fb-bound-card code {
-  background: rgb(255 255 255 / 0.16);
-  color: #fde68a;
+  background: #dce7f7;
+  color: #102542;
   padding: 0.1rem 0.4rem;
   border-radius: 6px;
 }
@@ -1772,7 +1773,7 @@ a.pa-btn--dark:visited {
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: #f8fafc;
+  color: #334155;
 }
 
 .fb-bound-steps {
@@ -1782,11 +1783,11 @@ a.pa-btn--dark:visited {
   gap: 0.45rem;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: #f8fafc;
+  color: #1e293b;
 }
 
 .fb-bound-steps strong {
-  color: #fde68a;
+  color: #1b3c73;
 }
 
 .fb-bound-actions {
@@ -1877,12 +1878,11 @@ body.presentation-mode .fb-section {
   box-shadow: var(--pa-shadow-md);
 }
 
-/* 16:9 簡報畫框內部精簡留白與垂直節奏（不覆寫破壞 presentation.css 的寬高比） */
+/* 16:9 簡報畫框內部精簡留白與垂直節奏（嚴格零上下捲動，配合 JS 自動縮放） */
 body.presentation-mode .pa-section.is-active-slide,
 body.presentation-mode .fb-section.is-active-slide {
-  padding: clamp(1rem, 2.2vw, 1.65rem) clamp(1.25rem, 2.8vw, 2rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  padding: 1rem 1.5rem;
+  overflow: hidden;
 }
 
 body.presentation-mode .pa-section.is-active-slide .pa-hero {

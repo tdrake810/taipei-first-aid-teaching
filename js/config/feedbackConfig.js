@@ -12,7 +12,7 @@
  */
 
 export const FEEDBACK_STORAGE_KEYS = Object.freeze({
-  config: 'firstaid_feedback_config_v1',
+  config: 'firstaid_feedback_config_v2',
   entries: 'firstaid_feedback_entries_v1',
 });
 
@@ -21,40 +21,44 @@ export const FEEDBACK_STORAGE_KEYS = Object.freeze({
  */
 export const DEFAULT_GOOGLE_FORM_ID =
   '1X7-eaxauidKN_xlRhOOjR3Xn2YK-KWyPW7x3uPsWYIU';
-export const DEFAULT_GOOGLE_FORM_SHORT_ID = '1X7-...WYIU';
+export const DEFAULT_GOOGLE_FORM_PUBLIC_ID =
+  '1FAIpQLSeQ1XRyP0uEmON6xhlLFP8R8ZqXIqmv2McBKPiACihfCaZGrA';
+export const DEFAULT_GOOGLE_FORM_SHORT_ID = '1FAIpQL...ZGrA';
 export const defaultGoogleFormEditUrl =
   `https://docs.google.com/forms/d/${DEFAULT_GOOGLE_FORM_ID}/edit`;
 export const defaultGoogleFormViewUrl =
-  `https://docs.google.com/forms/d/${DEFAULT_GOOGLE_FORM_ID}/viewform`;
+  `https://docs.google.com/forms/d/e/${DEFAULT_GOOGLE_FORM_PUBLIC_ID}/viewform`;
+export const defaultGoogleFormActionUrl =
+  `https://docs.google.com/forms/d/e/${DEFAULT_GOOGLE_FORM_PUBLIC_ID}/formResponse`;
 
 /**
- * 預設設定（部署靜態網站時可於此填入固定雲端參數）
+ * 預設設定（已直接綁定講師專屬公開 Google 表單，開站即自動同步雲端試算表）
  */
 export const FEEDBACK_CONFIG = {
   /** 運作模式：'local' | 'googleForm' | 'firebase' */
-  mode: 'local',
+  mode: 'googleForm',
 
-  /** Google 表單串接設定（mode === 'googleForm' 時啟用；已預先綁定講師專屬表單） */
+  /** Google 表單串接設定（已正式綁定公開 formResponse 與全部 6 欄位 entry ID） */
   googleForm: {
     /** 預綁定表單 ID 與直達連結 */
     formId: DEFAULT_GOOGLE_FORM_ID,
+    publicFormId: DEFAULT_GOOGLE_FORM_PUBLIC_ID,
     defaultGoogleFormEditUrl,
     defaultGoogleFormViewUrl,
     /**
      * Google 表單公開提交端點，結尾必須為 /formResponse
-     * 範例：'https://docs.google.com/forms/d/e/1FAIpQLScXXXXXXXXXXXX/formResponse'
      */
-    actionUrl: '',
+    actionUrl: defaultGoogleFormActionUrl,
     /**
-     * 各表單欄位的 entry ID（可貼上 Google 表單「預先填入的連結」由系統一鍵自動解析）
+     * 各表單欄位的 entry ID（已由公開預填連結實測驗證）
      */
     entries: {
-      nickname: '',      // 範例：'entry.111111111'
-      role: '',          // 範例：'entry.222222222'
-      rating: '',        // 範例：'entry.333333333'
-      helpfulUnits: '',  // 範例：'entry.444444444'
-      appStatus: '',     // 範例：'entry.555555555'
-      comment: '',       // 範例：'entry.666666666'
+      nickname: 'entry.2092471471',
+      role: 'entry.1401299393',
+      rating: 'entry.951984291',
+      helpfulUnits: 'entry.1939237380',
+      appStatus: 'entry.1034208016',
+      comment: 'entry.1882185728',
     },
   },
 
