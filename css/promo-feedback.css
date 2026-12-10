@@ -1981,110 +1981,264 @@ body.presentation-mode .fb-section {
   box-shadow: var(--pa-shadow-md);
 }
 
-/* 16:9 簡報畫框內部精簡留白與垂直節奏 */
+/* 簡報模式專屬精簡句切換輔助（正常瀏覽維持完整自學資訊） */
+.pa-module .pres-only,
+.fb-module .pres-only {
+  display: none;
+}
+
+body.presentation-mode .pa-module .pres-hide,
+body.presentation-mode .fb-module .pres-hide {
+  display: none !important;
+}
+
+body.presentation-mode .pa-module .pres-only,
+body.presentation-mode .fb-module .pres-only {
+  display: block;
+}
+
+/* 16:9 簡報畫框內部留白與垂直節奏 */
 body.presentation-mode .pa-section.is-active-slide,
 body.presentation-mode .fb-section.is-active-slide {
-  padding: 1.05rem 1.55rem;
+  padding: 1.2rem 1.8rem;
   overflow: hidden;
 }
 
-/* ① pioneer-hero：單獨成頁，放大字級與 240px+ 通用 QR Code */
+/* ① pioneer-hero：垂直均衡填滿 16:9 畫布、標題 2.2rem+、數據 2.4rem+、QR Code 264px */
+body.presentation-mode .pa-section--hero.is-active-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2rem 1.75rem;
+}
+
 body.presentation-mode .pa-section--hero.is-active-slide .pa-hero {
+  flex: 1 1 auto;
   height: 100%;
   margin-bottom: 0 !important;
-  padding: 1.35rem 1.7rem !important;
+  padding: 1.65rem 2rem !important;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-layout {
-  grid-template-columns: minmax(0, 1.35fr) minmax(276px, 316px);
-  gap: 1.5rem;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1.32fr) minmax(290px, 336px);
+  gap: 1.75rem;
   margin-bottom: 0;
   align-items: center;
 }
 
-body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-title {
-  font-size: clamp(1.95rem, 3vw, 2.65rem);
-  margin-bottom: 0.65rem;
+body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-badges {
+  margin-bottom: 0.85rem;
 }
 
-body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-sub {
+body.presentation-mode .pa-section--hero.is-active-slide .pa-eyebrow {
+  font-size: 1rem;
+  padding: 0.4rem 0.95rem;
+}
+
+body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-title {
+  font-size: clamp(2.15rem, 3.2vw, 2.85rem);
+  line-height: 1.22;
   margin-bottom: 0.85rem;
-  font-size: 1.15rem;
-  line-height: 1.65;
+}
+
+body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-sub--pres {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1b3c73 !important;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-qr-card {
-  padding: 0.85rem 1rem;
+  padding: 1rem 1.15rem;
+  gap: 0.65rem;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-qr-img {
-  width: 248px;
-  max-width: 260px;
-  max-height: 44dvh !important;
+  width: 264px;
+  max-width: 270px;
+  max-height: 46dvh !important;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-qr-fallback {
-  width: 248px;
+  width: 260px;
+}
+
+body.presentation-mode .pa-section--hero.is-active-slide .pa-hero-qr-meta strong {
+  font-size: 1.2rem;
+}
+
+body.presentation-mode .pa-section--hero.is-active-slide .pa-stat-strip {
+  gap: 1.1rem;
+}
+
+body.presentation-mode .pa-section--hero.is-active-slide .pa-stat-item {
+  padding: 1.05rem 1.35rem;
+  gap: 0.3rem;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-stat-value {
-  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-size: clamp(2.4rem, 3.1vw, 2.8rem);
+  line-height: 1.12;
+  font-weight: 900;
 }
 
 body.presentation-mode .pa-section--hero.is-active-slide .pa-stat-label {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
-/* ② pioneer-workflow & ③ pioneer-steps：放大卡片字級與 240px+ 雙平台 QR Code */
-body.presentation-mode .pa-section.is-active-slide .pa-block + .pa-block {
-  margin-top: 1rem;
+/* ② pioneer-workflow：對稱 4 欄流程＋2×2 四大安心保障，垂直均衡填滿 16:9 畫布 */
+body.presentation-mode .pa-section--workflow.is-active-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 1.15rem;
+  padding: 1.25rem 1.85rem;
 }
 
-body.presentation-mode .pa-section.is-active-slide .pa-block-head {
-  margin-bottom: 0.7rem;
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-block {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
 }
 
-body.presentation-mode .pa-section.is-active-slide .pa-workflow-grid,
-body.presentation-mode .pa-section.is-active-slide .pa-reassurance-grid,
-body.presentation-mode .pa-section.is-active-slide .pa-steps-grid,
-body.presentation-mode .pa-section.is-active-slide .pa-download-grid,
-body.presentation-mode .fb-section.is-active-slide .fb-stats-grid,
-body.presentation-mode .fb-section.is-active-slide .fb-wall-grid {
-  gap: 0.85rem;
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-block-head {
+  margin-bottom: 0;
 }
 
-body.presentation-mode .pa-section.is-active-slide .pa-workflow-card,
-body.presentation-mode .pa-section.is-active-slide .pa-reassurance-card,
-body.presentation-mode .pa-section.is-active-slide .pa-step-card,
-body.presentation-mode .pa-section.is-active-slide .pa-platform-card,
-body.presentation-mode .fb-section.is-active-slide .fb-stat-card,
-body.presentation-mode .fb-section.is-active-slide .fb-card {
-  padding: 0.95rem 1.15rem;
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-workflow-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-reassurance-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-workflow-card {
+  padding: 1.15rem 1.25rem;
+  gap: 0.55rem;
+  justify-content: center;
+}
+
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-workflow-step {
+  font-size: 0.92rem;
+}
+
+body.presentation-mode .pa-section--workflow.is-active-slide .pa-reassurance-card {
+  padding: 1.1rem 1.35rem;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* ③ pioneer-steps：3 欄平衡步驟＋2 欄 256px 超大 QR Code 卡片，均衡填滿無底部空洞 */
+body.presentation-mode .pa-section--steps.is-active-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.85rem;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-block-head {
+  margin-bottom: 0;
 }
 
 body.presentation-mode .pa-section--steps.is-active-slide .pa-steps-grid {
-  margin-bottom: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-step-card {
+  padding: 1.05rem 1.25rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-step-num {
+  width: 46px;
+  height: 46px;
+  font-size: 1.35rem;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-download-grid {
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
 body.presentation-mode .pa-section--steps.is-active-slide .pa-platform-card {
-  grid-template-columns: minmax(0, 1fr) 264px;
-  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 1.25rem;
+  padding: 1.15rem 1.4rem;
   border-width: 2.5px;
+  align-items: center;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-platform-tag {
+  font-size: 0.98rem;
+  padding: 0.3rem 0.85rem;
+  margin-bottom: 0.65rem;
 }
 
 body.presentation-mode .pa-section--steps.is-active-slide .pa-qr-frame {
-  width: 256px;
+  width: 264px;
   padding: 0.65rem;
 }
 
 body.presentation-mode .pa-section--steps.is-active-slide .pa-qr-svg {
-  width: 240px;
-  height: 240px;
+  width: 248px;
+  height: 248px;
   margin-inline: auto;
+}
+
+body.presentation-mode .pa-section--steps.is-active-slide .pa-qr-label {
+  font-size: 1rem;
+  margin-top: 0.4rem;
+}
+
+/* 簡報模式統一放大區塊標題（2rem+）、卡片標題（1.35rem）與精簡重點句（1.15rem+） */
+body.presentation-mode .pa-section.is-active-slide .pa-block-title {
+  font-size: clamp(1.85rem, 2.5vw, 2.25rem);
+  line-height: 1.25;
+  margin: 0;
+  color: #102542;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-workflow-title,
+body.presentation-mode .pa-section.is-active-slide .pa-reassurance-title,
+body.presentation-mode .pa-section.is-active-slide .pa-step-title,
+body.presentation-mode .pa-section.is-active-slide .pa-platform-title {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0;
+  color: #102542;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-workflow-short,
+body.presentation-mode .pa-section.is-active-slide .pa-reassurance-short,
+body.presentation-mode .pa-section.is-active-slide .pa-step-short,
+body.presentation-mode .pa-section.is-active-slide .pa-platform-pres-note {
+  margin: 0.25rem 0 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #334155;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-pill {
+  font-size: 0.95rem;
+  padding: 0.3rem 0.78rem;
 }
 
 /* 簡報模式下隱藏不必要的點擊放大提示與裸網址，畫面更俐落 */
@@ -2182,26 +2336,14 @@ body.presentation-mode .fb-section.is-active-slide .fb-form {
   gap: 0.85rem;
 }
 
-body.presentation-mode .pa-block-title,
 body.presentation-mode .fb-title,
 body.presentation-mode .fb-wall-title {
   color: #102542;
 }
 
-body.presentation-mode .pa-workflow-title,
-body.presentation-mode .pa-reassurance-title,
-body.presentation-mode .pa-step-title,
-body.presentation-mode .pa-platform-title {
-  font-size: 1.24rem;
-}
-
-body.presentation-mode .pa-workflow-desc,
-body.presentation-mode .pa-reassurance-desc,
-body.presentation-mode .pa-step-desc,
-body.presentation-mode .pa-platform-desc,
 body.presentation-mode .fb-card-comment {
-  font-size: 1.08rem;
-  line-height: 1.62;
+  font-size: 1.12rem;
+  line-height: 1.65;
 }
 
 body.presentation-mode .pa-instructor-tip,

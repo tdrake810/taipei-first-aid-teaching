@@ -14,7 +14,7 @@ const FONT_SCALE_KEY = 'firstaid_user_font_scale';
 const MIN_SCALE = 0.85;
 const MAX_SCALE = 1.45;
 const SCALE_STEP = 0.1;
-const MIN_READABLE_ZOOM = 0.80;
+const MIN_READABLE_ZOOM = 0.84;
 
 /**
  * 檢查目前焦點是否位於表單輸入元件內，避免干擾打字
@@ -340,14 +340,16 @@ export function initPresentationMode() {
   }
 
   /**
-   * 完整量測投影片內所有可見子區塊（含 .fa-table-wrap 等）的真實高度，徹底避免漏算表格高度（P0-1）
+   * 完整量測投影片內所有可見子區塊（含 .fa-table-wrap 與 flex rowGap）的真實高度，徹底避免漏算高度（P0-1）
    * @param {HTMLElement} slideEl
    * @param {HTMLElement[]} children
    */
   function measureSlideContentHeight(slideEl, children) {
     const cs = getComputedStyle(slideEl);
     const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-    let sumChildren = padY;
+    const isFlexCol = cs.display.includes('flex') && cs.flexDirection.startsWith('column');
+    const rowGap = isFlexCol ? (parseFloat(cs.rowGap || cs.gap) || 0) : 0;
+    let sumChildren = padY + (children.length > 1 ? rowGap * (children.length - 1) : 0);
 
     children.forEach((child) => {
       const ccs = getComputedStyle(child);
@@ -371,9 +373,9 @@ export function initPresentationMode() {
   }
 
   /**
-   * 16:9 智慧自適應縮放（Phase 6）：
+   * 16:9 智慧自適應縮放（Phase 7）：
    * 1. 影片專頁（.slide-section--video）維持 zoom = 1 不縮放影片框，由 CSS 撐滿 75%–82% 畫布
-   * 2. 一般頁保底後排寬敞可讀下限 MIN_READABLE_ZOOM = 0.80
+   * 2. 一般頁保底後排大字可讀下限 MIN_READABLE_ZOOM = 0.84（搭配簡報去冗字多數維持 0.95–1.00）
    * 3. 當教官主動按 A+（fontScale > 1.0）時，不反向壓縮字級，直接允許微幅捲動
    */
   let fitTimer = null;
@@ -415,7 +417,7 @@ export function initPresentationMode() {
       return;
     }
 
-    // 第一次估算縮放比，嚴格守住後排寬敞可讀底線 MIN_READABLE_ZOOM = 0.80
+    // 第一次估算縮放比，嚴格守住後排大字可讀底線 MIN_READABLE_ZOOM = 0.84
     let scale = Math.min(boxH / contentH, boxW / contentW) * 0.96;
     scale = Math.max(MIN_READABLE_ZOOM, Math.min(1, Number(scale.toFixed(3))));
     children.forEach((child) => {
@@ -434,7 +436,7 @@ export function initPresentationMode() {
       contentH = measureSlideContentHeight(slideEl, children);
     }
 
-    // 若已達可讀底線 0.80 仍超出畫框，改啟用輕微捲動取代壓小字體
+    // 若已達可讀底線 0.84 仍超出畫框，改啟用輕微捲動取代壓小字體
     if (contentH > boxH + 4) {
       slideEl.classList.add('is-slide-scrollable');
     }

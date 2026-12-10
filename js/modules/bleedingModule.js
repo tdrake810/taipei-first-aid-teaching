@@ -18,14 +18,18 @@ const DEFAULT_BLEEDING_DATA = {
       badge: '生死時速',
       time: '2–6 分鐘',
       title: '嚴重動脈大出血快速失血休克致命',
+      shortTitle: '動脈大出血快速休克致命',
       desc: '嚴重外傷動脈大出血 2–4 分鐘即可能進入休克，2–6 分鐘內恐危及生命。',
+      shortDesc: '2–4 分鐘休克，2–6 分鐘危及生命。',
       tone: 'danger'
     },
     {
       badge: '救護空窗',
       time: '平均 6–8 分鐘',
       title: '救護車抵達現場平均時間',
+      shortTitle: '救護車平均到場時間',
       desc: '等待 119 到場往往錯失黃金止血時機，唯有現場自救互救能守住生命防線。',
+      shortDesc: '等救護車來不及，現場第一雙手決定生死。',
       tone: 'info'
     }
   ],
@@ -35,23 +39,31 @@ const DEFAULT_BLEEDING_DATA = {
       '急救前先確認現場環境安全（留意車流、危險物、玻璃碎片）。',
       'B 肝、C 肝、愛滋病主要經由不安全性行為、共用針頭與針扎傳染；完整皮膚單純接觸不會傳染。',
       '若自身手部「剛好有傷口」，請勿徒手碰觸血液（可指導傷患自壓或隔著乾淨布料／塑膠袋）；能配戴「防水手套」最理想。'
+    ],
+    shortPoints: [
+      '先確認現場安全（車流、碎玻璃）',
+      '完整皮膚接觸血液不會傳染愛滋或肝炎',
+      '手有傷口勿碰血，戴防水手套最理想'
     ]
   },
   penShiDuan: [
     {
       char: '噴',
       title: '動脈噴射或持續湧出',
-      desc: '鮮紅色血液隨著心跳節律一陣一陣噴湧而出，或血流如注、無法自行減緩。'
+      desc: '鮮紅色血液隨著心跳節律一陣一陣噴湧而出，或血流如注、無法自行減緩。',
+      shortDesc: '鮮血隨心跳噴射或持續湧出不止。'
     },
     {
       char: '濕',
       title: '衣物快速濕透或地面血泊',
-      desc: '傷患衣物在短時間內大片浸透，或地面積聚明顯大量亮紅色鮮血（血泊）。'
+      desc: '傷患衣物在短時間內大片浸透，或地面積聚明顯大量亮紅色鮮血（血泊）。',
+      shortDesc: '衣物快速大片濕透，或地面積血泊。'
     },
     {
       char: '斷',
       title: '肢體斷裂或加壓無法止血',
-      desc: '手臂或腿部發生截肢斷裂，或已經以敷料／彈繃加壓仍無效、血液持續滲透湧出。'
+      desc: '手臂或腿部發生截肢斷裂，或已經以敷料／彈繃加壓仍無效、血液持續滲透湧出。',
+      shortDesc: '肢體斷裂，或加壓後仍持續滲血。'
     }
   ],
   vessels: [
@@ -61,6 +73,7 @@ const DEFAULT_BLEEDING_DATA = {
       flow: '隨脈搏節律噴湧、流速快',
       pressure: '位置較深、血管內壓力極高',
       action: '單純徒手加壓難控制；四肢動脈大出血優先使用「止血帶」',
+      shortAction: '四肢大出血優先「止血帶」',
       tone: 'danger'
     },
     {
@@ -69,6 +82,7 @@ const DEFAULT_BLEEDING_DATA = {
       flow: '血流較慢、呈穩定流出（不隨脈搏噴湧）',
       pressure: '血管內壓力中低',
       action: '直接以紗布或乾淨布料強力加壓 5–10 分鐘即可有效控制',
+      shortAction: '紗布直接加壓 5–10 分鐘',
       tone: 'info'
     },
     {
@@ -77,13 +91,15 @@ const DEFAULT_BLEEDING_DATA = {
       flow: '點狀慢慢滲出（如擦傷）',
       pressure: '壓力低',
       action: '清潔後直接輕壓包紮即可止血',
+      shortAction: '清潔後輕壓包紮即可',
       tone: 'success'
     }
   ],
   pressureFormula: {
     formula: '血管內外壓差 ＝ 血管內的壓力 − 血管外面的壓力',
     explanation:
-      '能否止住出血的科學關鍵就是「壓差」：當外部施加的壓力大於血管內部血壓，就能閉合血管破口阻止失血！動脈血壓遠高於靜脈，因此四肢動脈大出血需要更強大且持續的機械壓力（止血帶）。'
+      '能否止住出血的科學關鍵就是「壓差」：當外部施加的壓力大於血管內部血壓，就能閉合血管破口阻止失血！動脈血壓遠高於靜脈，因此四肢動脈大出血需要更強大且持續的機械壓力（止血帶）。',
+    shortExplanation: '外部壓力大於血管內壓才能止血！動脈壓高，四肢大出血需用止血帶。'
   },
   slides: {
     shock: {
@@ -113,23 +129,28 @@ const DEFAULT_BLEEDING_DATA = {
     rules: [
       {
         title: '首選「紗布」，次選「乾淨衣物或布料」',
-        desc: '優先使用醫療紗布直接覆蓋傷口加壓（建議家中醫藥箱常備紗布）；手邊沒有紗布時，可使用乾淨毛巾、衣物或布料替代。'
+        desc: '優先使用醫療紗布直接覆蓋傷口加壓（建議家中醫藥箱常備紗布）；手邊沒有紗布時，可使用乾淨毛巾、衣物或布料替代。',
+        shortDesc: '優先用醫療紗布，無紗布改用乾淨毛巾布料。'
       },
       {
         title: '嚴禁使用「衛生紙」止血！',
-        desc: '衛生紙浸血濕掉後極易破裂碎裂，紙屑會黏附殘留在傷口內部，大幅增加感染風險並影響醫院後續清創處置。'
+        desc: '衛生紙浸血濕掉後極易破裂碎裂，紙屑會黏附殘留在傷口內部，大幅增加感染風險並影響醫院後續清創處置。',
+        shortDesc: '浸血易碎裂黏附傷口，增加感染與清創困難。'
       },
       {
         title: '持續用力直接加壓 5–10 分鐘',
-        desc: '雙手垂直穩定對準出血點用力下壓至少 5–10 分鐘，直到出血明顯改善或 119 救護人員到達交接。'
+        desc: '雙手垂直穩定對準出血點用力下壓至少 5–10 分鐘，直到出血明顯改善或 119 救護人員到達交接。',
+        shortDesc: '雙手垂直對準出血點，穩定用力壓 5–10 分鐘。'
       },
       {
         title: '紗布濕透「直接疊加・切勿移除」',
-        desc: '若第一塊紗布已吸滿血濕潤，請直接將新的紗布疊加在上方繼續施壓；千萬不要撕掉原紗布，以免扯落剛形成的凝血塊導致再度大出血！'
+        desc: '若第一塊紗布已吸滿血濕潤，請直接將新的紗布疊加在上方繼續施壓；千萬不要撕掉原紗布，以免扯落剛形成的凝血塊導致再度大出血！',
+        shortDesc: '吸滿血直接疊加新紗布，切勿撕除扯落血塊！'
       },
       {
         title: '無骨折時可抬高患肢輔助（切勿中斷加壓）',
-        desc: '確認傷患沒有骨折時，可將出血肢體抬高高於心臟輔助止血（抬高僅作輔助，過程中切勿放鬆或中斷對傷口的直接加壓）；若疑似骨折則絕對不可抬高。'
+        desc: '確認傷患沒有骨折時，可將出血肢體抬高高於心臟輔助止血（抬高僅作輔助，過程中切勿放鬆或中斷對傷口的直接加壓）；若疑似骨折則絕對不可抬高。',
+        shortDesc: '無骨折可抬高過心臟輔助，不可中斷加壓。'
       }
     ]
   },
@@ -137,35 +158,45 @@ const DEFAULT_BLEEDING_DATA = {
     label: '四肢動脈大出血：止血帶操作 4 步驟',
     badge: '僅限四肢・綁高綁緊',
     prepTips: [
-      '綁高綁緊（High and Tight）：套於近心端（靠近心臟這一側）',
-      '緊急時可直接綁在衣物上',
-      '避開關節處（手肘、膝蓋）',
-      '先移除患肢口袋內物品（手機、鑰匙）'
+      { full: '綁高綁緊（High and Tight）：套於近心端（靠近心臟這一側）', short: '近心端綁高綁緊' },
+      { full: '緊急時可直接綁在衣物上', short: '可直接綁衣物上' },
+      { full: '避開關節處（手肘、膝蓋）', short: '避開手肘／膝蓋' },
+      { full: '先移除患肢口袋內物品（手機、鑰匙）', short: '清空口袋物品' }
     ],
     steps: [
       {
         code: '步驟 1',
         title: '近心端（靠近心臟這一側）套上並「確實拉緊束帶」',
-        desc: '套於傷口上方近心端（避開關節並清空口袋物品），先將束帶用力拉到最緊貼合肢體——第一步束帶拉緊是有效止血的關鍵，不可只靠旋桿硬轉！'
+        shortTitle: '近心端套上・先拉緊束帶',
+        desc: '套於傷口上方近心端（避開關節並清空口袋物品），先將束帶用力拉到最緊貼合肢體——第一步束帶拉緊是有效止血的關鍵，不可只靠旋桿硬轉！',
+        shortDesc: '先用力拉緊束帶貼合肢體，不可只靠旋桿。'
       },
       {
         code: '步驟 2',
         title: '旋桿朝向肢體外側',
-        desc: '確認止血帶旋桿（絞棒）朝向肢體外側放置，避免在搬運或移動傷患時勾絆或影響活動。'
+        shortTitle: '旋桿朝向肢體外側',
+        desc: '確認止血帶旋桿（絞棒）朝向肢體外側放置，避免在搬運或移動傷患時勾絆或影響活動。',
+        shortDesc: '避免搬運傷患時勾絆或誤鬆。'
       },
       {
         code: '步驟 3',
         title: '旋緊旋桿直到出血停止或明顯減緩',
-        desc: '旋轉旋桿加壓，直到明顯可見的噴湧出血減緩或完全停止（過程中傷患會感到明顯疼痛屬正常現象，切勿因此放鬆）。'
+        shortTitle: '旋緊旋桿至出血停止',
+        desc: '旋轉旋桿加壓，直到明顯可見的噴湧出血減緩或完全停止（過程中傷患會感到明顯疼痛屬正常現象，切勿因此放鬆）。',
+        shortDesc: '轉至噴血停止，過程疼痛屬正常切勿放鬆。'
       },
       {
         code: '步驟 4',
         title: '固定旋桿、記錄時間交接 119（到院前絕不可鬆開）',
-        desc: '將旋桿穩固卡入固定槽、收妥束帶；若仍出血可再旋緊或於更近心端加上第 2 條。止血帶綁上止血後，在送達醫院交由醫師處置前，絕對不可自行鬆開或定時放鬆，只需記錄時間並交接 119！'
+        shortTitle: '固定旋桿・記時間交 119',
+        desc: '將旋桿穩固卡入固定槽、收妥束帶；若仍出血可再旋緊或於更近心端加上第 2 條。止血帶綁上止血後，在送達醫院交由醫師處置前，絕對不可自行鬆開或定時放鬆，只需記錄時間並交接 119！',
+        shortDesc: '卡入固定槽並記時間；到院前絕不可鬆開！'
       }
     ],
     noReleaseWarning:
       '止血帶綁上止血後，在送達醫院交由醫師處置前，絕對不可自行鬆開或定時放鬆，只需記錄時間並交接 119！',
+    shortNoReleaseWarning:
+      '到院交由醫師前，絕不可自行鬆開或定時放鬆，僅記錄時間交接 119！',
     evidence: {
       pmid: 'PMID: 19106667',
       doi: 'DOI: 10.1097/SLA.0b013e31818842ba',
@@ -175,7 +206,8 @@ const DEFAULT_BLEEDING_DATA = {
         { label: '等到休克後才綁上止血帶', value: '10%', sub: '存活率驟降', tone: 'danger' }
       ],
       summary:
-        '「止血時機，決定生死！」臨床實證研究證實：在傷患發生休克「之前」及早正確施打止血帶，存活率高達 90%；若等到休克發生後才使用止血帶，存活率會驟降至 10%！現場早一分鐘止血，就是生與死的差距。'
+        '「止血時機，決定生死！」臨床實證研究證實：在傷患發生休克「之前」及早正確施打止血帶，存活率高達 90%；若等到休克發生後才使用止血帶，存活率會驟降至 10%！現場早一分鐘止血，就是生與死的差距。',
+      shortSummary: '休克前綁上止血帶存活率 90%；等到休克後才綁驟降至 10%！'
     }
   },
   torsoBandage: {
@@ -183,18 +215,23 @@ const DEFAULT_BLEEDING_DATA = {
     badge: '軀幹禁用止血帶・持續加壓',
     trunkWarning:
       '軀幹與連接部位（脖子、鼠蹊部（大腿根部）、腋下、胸腹部）無法且「絕不可使用止血帶」！必須以紗布或乾淨布料持續強力直接加壓，絕不中斷直到 119 救護人員抵達接手。',
+    shortTrunkWarning:
+      '脖子、鼠蹊部、腋下、胸腹部「絕不可用止血帶」！持續強力加壓至 119 接手。',
     bandaging: [
       {
         tool: '彈性繃帶（彈繃）',
-        use: '適用於「非致命性出血」或「出血處已有效止血後」的持續加壓與敷料固定。纏繞時力道適中均勻，並留意末梢手指／腳趾有無發紫麻木。'
+        use: '適用於「非致命性出血」或「出血處已有效止血後」的持續加壓與敷料固定。纏繞時力道適中均勻，並留意末梢手指／腳趾有無發紫麻木。',
+        shortUse: '非致命或已止血傷口加壓固定，留意末梢循環。'
       },
       {
         tool: '三角巾',
-        use: '適用於大面積創傷包紮、頭頸／軀幹敷料固定，或折疊作為手臂懸吊托帶，減少傷肢晃動與再出血。'
+        use: '適用於大面積創傷包紮、頭頸／軀幹敷料固定，或折疊作為手臂懸吊托帶，減少傷肢晃動與再出血。',
+        shortUse: '大面積敷料固定，或折疊作手臂懸吊防晃動。'
       },
       {
         tool: '止血帶 vs 包紮分工總結',
-        use: '四肢致命動脈噴血 → 優先止血帶；靜脈與非四肢軀幹出血 → 持續強力直接加壓；輕中度或已止血傷口 → 彈繃與三角巾固定保護。'
+        use: '四肢致命動脈噴血 → 優先止血帶；靜脈與非四肢軀幹出血 → 持續強力直接加壓；輕中度或已止血傷口 → 彈繃與三角巾固定保護。',
+        shortUse: '四肢噴血→止血帶；軀幹→持續加壓；輕傷→包紮固定。'
       }
     ]
   },
@@ -215,6 +252,17 @@ function defaultEscapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function renderDualText(fullText, shortText, esc) {
+  if (!shortText || shortText === fullText) return esc(fullText);
+  return `<span class="pres-hide">${esc(fullText)}</span><span class="pres-only">${esc(shortText)}</span>`;
+}
+
+function renderDualList(fullList, shortList, esc) {
+  const fullHtml = fullList.map((item) => `<li class="pres-hide">${esc(item)}</li>`).join('');
+  const shortHtml = (shortList || fullList).map((item) => `<li class="pres-only">${esc(item)}</li>`).join('');
+  return fullHtml + shortHtml;
 }
 
 function fallbackLightDismissDialog(dialogEl) {
@@ -404,8 +452,8 @@ export function mountBleedingModule(containerEl, context = {}) {
                 <article class="fa-stat-card fa-stat-card--${esc(item.tone)}">
                   <span class="fa-badge fa-badge--${esc(item.tone)}">${esc(item.badge)}</span>
                   <div class="fa-stat-number">${esc(item.time)}</div>
-                  <h4 class="fa-stat-title">${esc(item.title)}</h4>
-                  <p class="fa-stat-desc">${esc(item.desc)}</p>
+                  <h4 class="fa-stat-title">${renderDualText(item.title, item.shortTitle, esc)}</h4>
+                  <p class="fa-stat-desc">${renderDualText(item.desc, item.shortDesc, esc)}</p>
                 </article>
               `
                 )
@@ -416,7 +464,7 @@ export function mountBleedingModule(containerEl, context = {}) {
               <span class="fa-badge fa-badge--info">安全第一・自我防護</span>
               <h4 class="fa-panel-title">${esc(data.safety.title)}</h4>
               <ul class="fa-check-list fa-check-list--info">
-                ${data.safety.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+                ${renderDualList(data.safety.points, data.safety.shortPoints, esc)}
               </ul>
             </article>
           </div>
@@ -431,7 +479,7 @@ export function mountBleedingModule(containerEl, context = {}) {
         <div class="fa-block-header">
           <span class="fa-kicker">內政部消防署大出血辨識核心口訣</span>
           <h3 id="bleeding-heading-2" class="fa-block-title">危及生命大出血辨識：「噴・濕・斷」三大警訊</h3>
-          <p class="fa-block-lead">現場只要看到「噴、濕、斷」任一徵象，就是危及生命的嚴重出血，必須立刻止血！</p>
+          <p class="fa-block-lead pres-hide">現場只要看到「噴、濕、斷」任一徵象，就是危及生命的嚴重出血，必須立刻止血！</p>
         </div>
 
         <div class="fa-media-split">
@@ -444,7 +492,7 @@ export function mountBleedingModule(containerEl, context = {}) {
                   <div class="fa-psd-char" aria-hidden="true">${esc(item.char)}</div>
                   <div class="fa-psd-body">
                     <h4 class="fa-psd-title">${esc(item.char)}｜${esc(item.title)}</h4>
-                    <p class="fa-psd-desc">${esc(item.desc)}</p>
+                    <p class="fa-psd-desc">${renderDualText(item.desc, item.shortDesc, esc)}</p>
                   </div>
                 </article>
               `
@@ -468,7 +516,7 @@ export function mountBleedingModule(containerEl, context = {}) {
         <div class="fa-formula-banner" role="note">
           <span class="fa-badge fa-badge--warning">止血物理關鍵</span>
           <div class="fa-formula-eq">${esc(data.pressureFormula.formula)}</div>
-          <p class="fa-formula-desc">${esc(data.pressureFormula.explanation)}</p>
+          <p class="fa-formula-desc">${renderDualText(data.pressureFormula.explanation, data.pressureFormula.shortExplanation, esc)}</p>
         </div>
 
         <div class="fa-table-wrap fa-mt-md">
@@ -497,7 +545,7 @@ export function mountBleedingModule(containerEl, context = {}) {
                   <td><strong>${esc(v.color)}</strong></td>
                   <td>${esc(v.flow)}</td>
                   <td>${esc(v.pressure)}</td>
-                  <td>${esc(v.action)}</td>
+                  <td>${renderDualText(v.action, v.shortAction, esc)}</td>
                 </tr>
               `
                 )
@@ -526,7 +574,7 @@ export function mountBleedingModule(containerEl, context = {}) {
             <article class="fa-mini-card ${idx === 1 ? 'fa-mini-card--danger' : ''}">
               <span class="fa-mini-num">要點 ${idx + 1}</span>
               <h4>${esc(r.title)}</h4>
-              <p>${esc(r.desc)}</p>
+              <p>${renderDualText(r.desc, r.shortDesc, esc)}</p>
             </article>
           `
             )
@@ -547,7 +595,7 @@ export function mountBleedingModule(containerEl, context = {}) {
         </div>
 
         <div class="fa-prep-chips">
-          ${data.tourniquet.prepTips.map((tip) => `<span class="fa-prep-chip">✔ ${esc(tip)}</span>`).join('')}
+          ${data.tourniquet.prepTips.map((tip) => `<span class="fa-prep-chip">✔ ${renderDualText(tip.full, tip.short, esc)}</span>`).join('')}
         </div>
 
         <div class="fa-media-split fa-mt-md">
@@ -562,8 +610,8 @@ export function mountBleedingModule(containerEl, context = {}) {
                     <span class="fa-step-code">${esc(s.code)}</span>
                   </div>
                   <div class="fa-step-content">
-                    <h4 class="fa-step-title">${esc(s.title)}</h4>
-                    <p class="fa-step-desc">${esc(s.desc)}</p>
+                    <h4 class="fa-step-title">${renderDualText(s.title, s.shortTitle, esc)}</h4>
+                    <p class="fa-step-desc">${renderDualText(s.desc, s.shortDesc, esc)}</p>
                   </div>
                 </li>
               `
@@ -573,7 +621,7 @@ export function mountBleedingModule(containerEl, context = {}) {
 
             <div class="fa-callout fa-callout--danger fa-mt-sm" role="alert">
               <strong>⛔ 絕對禁忌：到院前絕不可自行鬆開止血帶！</strong>
-              <p class="fa-danger-emphasis">${esc(data.tourniquet.noReleaseWarning)}</p>
+              <p class="fa-danger-emphasis">${renderDualText(data.tourniquet.noReleaseWarning, data.tourniquet.shortNoReleaseWarning, esc)}</p>
             </div>
           </div>
 
@@ -610,8 +658,8 @@ export function mountBleedingModule(containerEl, context = {}) {
               <div class="fa-evidence-head">
                 <span class="fa-badge fa-badge--secondary">為什麼不能等休克才綁？</span>
               </div>
-              <p>${esc(data.tourniquet.evidence.summary)}</p>
-              <details class="fa-evidence-details">
+              <p>${renderDualText(data.tourniquet.evidence.summary, data.tourniquet.evidence.shortSummary, esc)}</p>
+              <details class="fa-evidence-details pres-hide">
                 <summary>查看實證醫學文獻出處（PMID / DOI）</summary>
                 <p class="fa-evidence-ref">
                   ${esc(data.tourniquet.evidence.journal)}<br />
@@ -648,7 +696,7 @@ export function mountBleedingModule(containerEl, context = {}) {
 
         <div class="fa-callout fa-callout--danger">
           <strong>非四肢／軀幹與連接部位絕對原則</strong>
-          <p>${esc(data.torsoBandage.trunkWarning)}</p>
+          <p>${renderDualText(data.torsoBandage.trunkWarning, data.torsoBandage.shortTrunkWarning, esc)}</p>
         </div>
 
         <div class="fa-grid fa-grid--3 fa-mt-md">
@@ -657,7 +705,7 @@ export function mountBleedingModule(containerEl, context = {}) {
               (b) => `
             <article class="fa-mini-card">
               <h4>${esc(b.tool)}</h4>
-              <p>${esc(b.use)}</p>
+              <p>${renderDualText(b.use, b.shortUse, esc)}</p>
             </article>
           `
             )

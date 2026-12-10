@@ -17,32 +17,37 @@ const DEFAULT_PIONEER_DATA = {
   headline: '119 報案同步推播 500 公尺內志願者，搶救生命黃金 4 分鐘',
   subheadline:
     '當身邊有人發生到院前心肺功能停止（OHCA），大腦缺氧超過 4 分鐘即可能造成不可逆損傷。下載《急救先鋒》App，在救護車抵達前的關鍵時刻伸出援手，成為社區第一線救命英雄。',
+  presSubheadline: '119 同步推播周邊志願者，救護車抵達前搶救生命！',
   iosUrl: 'https://apps.apple.com/app/id1631525287',
   androidUrl: 'https://play.google.com/store/apps/details?id=tw.gov.nfa.firstonscene',
   stats: [
     { value: '500 公尺', label: '119 同步推播救援半徑' },
     { value: '4 分鐘', label: '腦部缺氧黃金搶救時間' },
-    { value: 'CPR + AED', label: '接案分流前往壓胸或取 AED' },
+    { value: 'CPR + AED', label: '接案分流壓胸或取 AED' },
   ],
   workflow: [
     {
       step: '01',
       title: '119 受理 OHCA 報案',
+      shortDesc: '確認疑似無呼吸心跳案件',
       desc: '民眾撥打 119，執勤員線上辨識為疑似無呼吸、無心跳之心肺功能停止（OHCA）案件。',
     },
     {
       step: '02',
-      title: '同步推播 500 公尺志願者',
+      title: '推播 500 公尺志願者',
+      shortDesc: '派遣救護車同時推播周邊先鋒',
       desc: '系統在派遣救護車的同時，自動向案發地點周遭 500 公尺內已開啟推播的《急救先鋒》發送急救通知。',
     },
     {
       step: '03',
-      title: '分流前往施作 CPR 或取 AED',
+      title: '分流施作 CPR 或取 AED',
+      shortDesc: '依地圖導航壓胸或就近取 AED',
       desc: '您可檢視距離與地圖導航，立即點選「接案前往施作 CPR」或「就近領取 AED 送至現場」。',
     },
     {
       step: '04',
-      title: '搶下黃金 4 分鐘銜接 119',
+      title: '搶下 4 分鐘銜接 119',
+      shortDesc: '維持心腦血流至救護員接手',
       desc: '在救護車抵達前率先壓胸與電擊除顫，維持心腦血流灌流，交接給救護人員後即完成守護任務。',
     },
   ],
@@ -51,24 +56,28 @@ const DEFAULT_PIONEER_DATA = {
       badge: '隱私保護',
       icon: 'shield',
       title: '平時不記錄軌跡',
+      shortDesc: '僅派遣當下比對，絕不追蹤日常行蹤',
       desc: '僅於 119 啟動急救派遣當下進行一次性範圍推播比對，平常絕不追蹤、不記錄您的日常行蹤與移動軌跡，請安心開啟權限。',
     },
     {
       badge: '零壓力參與',
       icon: 'toggle',
-      title: '可隨時關閉、自由決定接案',
+      title: '可隨時關閉、自由接案',
+      shortDesc: '忙碌可關閉不接案，絕無強制義務',
       desc: '開會、開車、照顧家人或當下不方便時，可一鍵關閉通知或選擇「不接案」，系統會由其他周邊先鋒接手，絕無強制出勤義務。',
     },
     {
       badge: '法律護盾',
       icon: 'scale',
-      title: '緊急醫療救護法第 14-2 條免責',
+      title: '緊急醫療救護法 14-2 條免責',
+      shortDesc: '緊急避難免責保護，好心救人安心無憂',
       desc: '「救護人員以外之人，為免除他人生命之急迫危險，使用緊急救護設備或施予急救措施者，適用民法、刑法緊急避難免責之規定。」好心救人受法律保障。',
     },
     {
       badge: '關鍵影響力',
       icon: 'heart',
-      title: '第一線反應員的無可取代價值',
+      title: '第一線反應員關鍵價值',
+      shortDesc: '會叫叫壓電就能在黃金 4 分鐘救命',
       desc: '您不需要是醫師或救護員！只要熟練今天學的「叫、叫、壓、電」，在黃金 4 分鐘內挺身而出，您的一雙手就可能挽回一個家庭的完整。',
     },
   ],
@@ -76,16 +85,19 @@ const DEFAULT_PIONEER_DATA = {
     {
       num: '1',
       title: '免費下載安裝',
+      shortDesc: '掃描下方條碼免費下載安裝',
       desc: '使用手機相機掃描下方 QR Code，或點擊 App Store／Google Play 按鈕下載《急救先鋒》。',
     },
     {
       num: '2',
-      title: '註冊帳號與資格登錄',
+      title: '註冊與資格登錄',
+      shortDesc: '手機註冊並勾選 CPR 能力',
       desc: '以手機號碼完成註冊，勾選已學過 CPR＋AED（若有結業證書或急救證照亦可於 App 內上傳認證）。',
     },
     {
       num: '3',
-      title: '開啟推播通知與定位',
+      title: '開啟推播與定位',
+      shortDesc: '允許通知定位，立即加入守護網',
       desc: '允許通知與位置權限（平時不記錄軌跡），從今天起正式加入全台社區急救守護網！',
     },
   ],
@@ -746,8 +758,9 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               <h2 class="pa-hero-title">
                 加入《${esc(data.appName)}》，<span class="pa-highlight">500 公尺內搶救黃金 4 分鐘</span>
               </h2>
-              <p class="pa-hero-sub">${esc(data.subheadline)}</p>
-              <div class="pa-hero-download-row" aria-label="手機直接前往官方商店下載急救先鋒 App">
+              <p class="pa-hero-sub pres-hide">${esc(data.subheadline)}</p>
+              <p class="pa-hero-sub pa-hero-sub--pres pres-only">${esc(data.presSubheadline)}</p>
+              <div class="pa-hero-download-row pres-hide" aria-label="手機直接前往官方商店下載急救先鋒 App">
                 <a
                   class="${iosHeroBtnCls}"
                   href="${esc(data.iosUrl)}"
@@ -816,9 +829,9 @@ export function mountPioneerAppModule(containerEl, context = {}) {
         <!-- 運作原理 -->
         <div class="pa-block">
           <div class="pa-block-head">
-            <span class="pa-eyebrow">黃金 4 分鐘運作原理</span>
-            <h3 class="pa-block-title">119 同步動員社區救援力：4 步驟搶命接力</h3>
-            <p class="pa-block-desc">
+            <span class="pa-eyebrow pres-hide">黃金 4 分鐘運作原理</span>
+            <h3 class="pa-block-title">119 同步動員 4 步驟</h3>
+            <p class="pa-block-desc pres-hide">
               救護車抵達現場平均需要 6 至 8 分鐘；透過《急救先鋒》於報案當下同步推播周遭 500 公尺內志願者，讓您成為最關鍵的第一線反應員。
             </p>
           </div>
@@ -829,7 +842,8 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               <li class="pa-workflow-card">
                 <span class="pa-workflow-step" aria-hidden="true">STEP ${esc(item.step)}</span>
                 <h4 class="pa-workflow-title">${esc(item.title)}</h4>
-                <p class="pa-workflow-desc">${esc(item.desc)}</p>
+                <p class="pa-workflow-desc pres-hide">${esc(item.desc)}</p>
+                <p class="pa-workflow-short pres-only">${esc(item.shortDesc || item.desc)}</p>
               </li>
             `
               )
@@ -841,7 +855,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
         <div class="pa-block">
           <div class="pa-block-head">
             <h3 class="pa-block-title">四大安心保障：放心下載、無壓力救人</h3>
-            <p class="pa-block-desc">
+            <p class="pa-block-desc pres-hide">
               擔心隱私、沒空接案或法律責任嗎？《急救先鋒》與我國法規皆已為熱心民眾做好完整保護。
             </p>
           </div>
@@ -855,7 +869,8 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                   <span class="pa-pill">${esc(card.badge)}</span>
                 </div>
                 <h4 class="pa-reassurance-title">${esc(card.title)}</h4>
-                <p class="pa-reassurance-desc">${esc(card.desc)}</p>
+                <p class="pa-reassurance-desc pres-hide">${esc(card.desc)}</p>
+                <p class="pa-reassurance-short pres-only">${esc(card.shortDesc || card.desc)}</p>
               </section>
             `
               )
@@ -872,9 +887,9 @@ export function mountPioneerAppModule(containerEl, context = {}) {
       >
         <div class="pa-block-head pa-block-head--row">
           <div>
-            <span class="pa-eyebrow pa-eyebrow--blue">立即行動指南</span>
-            <h3 class="pa-block-title">現在就花 1 分鐘，三步驟完成加入</h3>
-            <p class="pa-block-desc">
+            <span class="pa-eyebrow pa-eyebrow--blue pres-hide">立即行動指南</span>
+            <h3 class="pa-block-title">花 1 分鐘，三步驟加入急救先鋒</h3>
+            <p class="pa-block-desc pres-hide">
               使用手機瀏覽可直接點選下方商店按鈕免費安裝；若透過電腦或大螢幕觀看，也可點擊右側按鈕開啟全螢幕高對比 QR Code 掃描下載。
             </p>
           </div>
@@ -899,7 +914,8 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               <span class="pa-step-num" aria-hidden="true">${esc(st.num)}</span>
               <div>
                 <h4 class="pa-step-title">${esc(st.title)}</h4>
-                <p class="pa-step-desc">${esc(st.desc)}</p>
+                <p class="pa-step-desc pres-hide">${esc(st.desc)}</p>
+                <p class="pa-step-short pres-only">${esc(st.shortDesc || st.desc)}</p>
               </div>
             </li>
           `
@@ -913,10 +929,11 @@ export function mountPioneerAppModule(containerEl, context = {}) {
             <div class="pa-platform-info">
               <span class="pa-platform-tag">iOS 裝置（iPhone / iPad）</span>
               <h4 class="pa-platform-title">App Store 免費下載</h4>
-              <p class="pa-platform-desc">
+              <p class="pa-platform-desc pres-hide">
                 打開 iPhone 原生相機對準右側 QR Code，或直接點擊按鈕前往 Apple App Store 官方頁面安裝。
               </p>
-              <div class="pa-platform-actions">
+              <p class="pa-platform-pres-note pres-only">打開 iPhone 相機直接掃描右側條碼</p>
+              <div class="pa-platform-actions pres-hide">
                 <a
                   class="pa-btn pa-btn--dark"
                   href="${esc(data.iosUrl)}"
@@ -933,7 +950,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                   單獨放大 iOS QR
                 </button>
               </div>
-              <p class="pa-url-caption">官方連結：${esc(data.iosUrl)}</p>
+              <p class="pa-url-caption pres-hide">官方連結：${esc(data.iosUrl)}</p>
             </div>
             <div class="pa-qr-frame" role="group" aria-label="iOS App Store 掃碼區">
               ${iosQrSvg}
@@ -945,10 +962,11 @@ export function mountPioneerAppModule(containerEl, context = {}) {
             <div class="pa-platform-info">
               <span class="pa-platform-tag pa-platform-tag--android">Android 裝置（安卓手機）</span>
               <h4 class="pa-platform-title">Google Play 免費下載</h4>
-              <p class="pa-platform-desc">
+              <p class="pa-platform-desc pres-hide">
                 使用手機相機或 QR 掃描器對準右側條碼，或直接點擊按鈕前往 Google Play 商店官方頁面安裝。
               </p>
-              <div class="pa-platform-actions">
+              <p class="pa-platform-pres-note pres-only">打開手機相機或掃碼器掃描右側條碼</p>
+              <div class="pa-platform-actions pres-hide">
                 <a
                   class="pa-btn pa-btn--secondary"
                   href="${esc(data.androidUrl)}"
@@ -965,7 +983,7 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                   單獨放大 Android QR
                 </button>
               </div>
-              <p class="pa-url-caption">官方連結：${esc(data.androidUrl)}</p>
+              <p class="pa-url-caption pres-hide">官方連結：${esc(data.androidUrl)}</p>
             </div>
             <div class="pa-qr-frame" role="group" aria-label="Android Google Play 掃碼區">
               ${androidQrSvg}

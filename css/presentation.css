@@ -1,7 +1,20 @@
 /* ==========================================================================
    presentation.css — 課堂簡報投影模式 (body.presentation-mode)
-   明亮高對比教室投影配色（零深藍厚重閱讀方框）× 標準 16:9 單頁自適應（保底可讀字級）
+   Phase 7：垂直平衡美觀排版 × 後排大字高對比 × 簡報極簡去冗字 × 75%+ 劇院影片頁
    ========================================================================== */
+
+/* 簡報極簡模式全域顯示／隱藏工具類（Phase 7） */
+.pres-only {
+  display: none;
+}
+
+body.presentation-mode .pres-hide {
+  display: none !important;
+}
+
+body.presentation-mode .pres-only {
+  display: block !important;
+}
 
 body.presentation-mode {
   background: #E6E1D6;
@@ -148,35 +161,40 @@ body.presentation-mode .slide-section.is-slide-ancestor .pioneer-header {
   display: none !important;
 }
 
-/* 16:9 單頁投影片標準畫布（改用 display: block 與子項 flex-shrink: 0 徹底防止表格被壓扁） */
+/* 16:9 單頁投影片標準畫布（Phase 7：垂直平衡居中排版＋防表格壓扁） */
 body.presentation-mode .slide-section.is-active-slide {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
   aspect-ratio: 16 / 9;
   width: min(96vw, calc((100dvh - 124px) * 16 / 9), 1420px);
   height: min(calc(100dvh - 124px), calc(96vw * 9 / 16));
   max-height: calc(100dvh - 124px);
   overflow: hidden;
   margin-inline: auto;
-  border-radius: 18px;
-  box-shadow: 0 18px 46px rgb(16 37 66 / 0.16);
+  border-radius: 20px;
+  box-shadow: 0 20px 52px rgb(16 37 66 / 0.16);
   border: 2px solid #B5C7DF;
   border-top: 6px solid #1B3C73;
   background: #FFFDF9;
   color: #102542;
-  padding: 1.1rem 1.7rem;
-  font-size: calc(0.98rem * var(--user-font-scale, 1));
-  line-height: 1.5;
+  padding: 1.65rem 2.5rem;
+  font-size: calc(1.12rem * var(--user-font-scale, 1));
+  line-height: 1.55;
   animation: slideEnter 160ms ease-out;
   box-sizing: border-box;
 }
 
+/* 徹底防止任何直接子區塊（特別是 .fa-table-wrap）在 flex 下被壓扁 */
 body.presentation-mode .slide-section.is-active-slide > * {
   flex-shrink: 0;
 }
 
-/* 觸及後排可讀縮放下限（MIN_ZOOM = 0.72）或教官主動按 A+ 時，允許溫和捲動而非壓成螞蟻字 */
+/* 觸及後排可讀縮放下限（MIN_ZOOM = 0.84）或教官主動按 A+ 時，改頂部對齊並溫和捲動 */
 body.presentation-mode .slide-section.is-active-slide.is-slide-scrollable {
+  justify-content: flex-start !important;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -190,54 +208,136 @@ body.presentation-mode .slide-section.is-active-slide > .container {
   margin: 0;
 }
 
-/* 單頁內緊湊清晰排版 */
-body.presentation-mode .slide-section.is-active-slide h1 {
-  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
-  margin-bottom: 0.4rem;
+/* --------------------------------------------------------------------------
+   2.2 簡報極簡去冗字（Phase 7）：自動隱藏冗長前言與次要副文，保留醒目標題、重點與大圖
+   -------------------------------------------------------------------------- */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-block-lead,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .section-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .pa-block-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .pa-section-lead,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-split-figure figcaption span {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2.3 後排大字投影字級與精緻卡片層次（Phase 7）
+   -------------------------------------------------------------------------- */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) h1 {
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  line-height: 1.2;
+  margin-bottom: 0.45rem;
   color: #102542;
 }
 
-body.presentation-mode .slide-section.is-active-slide h2,
-body.presentation-mode .slide-section.is-active-slide .section-title,
-body.presentation-mode .slide-section.is-active-slide .fa-block-title {
-  font-size: clamp(1.28rem, 1.9vw, 1.72rem);
-  margin-bottom: 0.3rem;
-  color: #102542;
-}
-
-body.presentation-mode .slide-section.is-active-slide h3,
-body.presentation-mode .slide-section.is-active-slide .fa-subheading {
-  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+/* 投影片主標題：約 34–38px */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) h2,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .section-title,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-block-title,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .pa-section-title {
+  font-size: clamp(1.85rem, 2.75vw, 2.45rem) !important;
+  line-height: 1.24;
+  font-weight: 900;
+  letter-spacing: -0.01em;
   margin-bottom: 0.25rem;
+  color: #102542;
+}
+
+/* 卡片與步驟標題：約 22–25px */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) h3,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) h4,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-subheading,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-step-title,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-mantra-keyword,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-aed-title,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-psd-title,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-myth-title {
+  font-size: clamp(1.28rem, 1.75vw, 1.56rem) !important;
+  line-height: 1.32;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
   color: #1B3C73;
 }
 
-body.presentation-mode .slide-section.is-active-slide p {
-  margin-bottom: 0.4rem;
+/* 內文與重點條列：約 19–21px，line-height: 1.55 */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) p,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) li,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-step-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-myth-answer,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-stat-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-aed-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-psd-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-mantra-desc,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) td,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) th {
+  font-size: clamp(1.12rem, 1.42vw, 1.32rem);
+  line-height: 1.55;
+}
+
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) p {
+  margin-bottom: 0.45rem;
+}
+
+/* 數據強調字：超大醒目視覺錨點 */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-stat-number,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .hero-stat-value,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .pa-stat-value {
+  font-size: clamp(2.1rem, 3.2vw, 2.85rem) !important;
+  line-height: 1.1;
+  font-weight: 900;
 }
 
 body.presentation-mode .slide-section.is-active-slide .section-header,
 body.presentation-mode .slide-section.is-active-slide .fa-block-header {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.2rem;
 }
 
 body.presentation-mode .slide-section.is-active-slide .fa-mt-lg,
 body.presentation-mode .slide-section.is-active-slide .fa-mt-md {
-  margin-top: 0.65rem;
+  margin-top: 0.35rem;
 }
 
-body.presentation-mode .slide-section.is-active-slide .card,
-body.presentation-mode .slide-section.is-active-slide .fa-stat-card,
-body.presentation-mode .slide-section.is-active-slide .fa-myth-card,
-body.presentation-mode .slide-section.is-active-slide .fa-mantra-card,
-body.presentation-mode .slide-section.is-active-slide .fa-aed-card {
-  padding: 0.65rem 0.88rem;
+/* 卡片內距拉寬、柔和紙感白底配深海藍／緋紅左邊條與精緻陰影層次 */
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) :is(
+  .card,
+  .fa-stat-card,
+  .fa-myth-card,
+  .fa-mantra-card,
+  .fa-aed-card,
+  .fa-step-card,
+  .fa-psd-card,
+  .pa-benefit-card,
+  .pa-step-card
+) {
+  padding: 1.05rem 1.3rem;
+  border-radius: 16px;
+  background: #FFFDF9;
+  border: 1.5px solid #C8D6E8;
+  border-left: 5px solid #1B3C73;
+  box-shadow: 0 6px 20px rgb(16 37 66 / 0.08);
 }
 
-body.presentation-mode .slide-section.is-active-slide .fa-grid,
-body.presentation-mode .slide-section.is-active-slide .grid-2,
-body.presentation-mode .slide-section.is-active-slide .grid-3 {
-  gap: 0.6rem;
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) :is(
+  .card--highlight,
+  .fa-stat-card--danger,
+  .fa-psd-card
+) {
+  border-left-color: #C81E1E;
+}
+
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-grid,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .grid-2,
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .grid-3 {
+  gap: 1.05rem;
+}
+
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-media-split {
+  gap: 1.5rem;
+  align-items: center;
+}
+
+body.presentation-mode .slide-section.is-active-slide:not(.slide-section--video) .fa-split-figure figcaption strong {
+  font-size: 1.05rem;
+  color: #1B3C73;
 }
 
 /* --------------------------------------------------------------------------

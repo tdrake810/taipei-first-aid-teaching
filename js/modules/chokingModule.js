@@ -1,5 +1,6 @@
 /**
  * 單元二：民眾版異物哽塞排除法（9 張清爽單焦點投影片）
+ * 支援雙模式文案：一般閱讀完整詳解（.pres-hide）× 課堂投影極簡大字關鍵句（.pres-only）
  * 順序：① choking-signs → ② choking-adult-back → ③ choking-adult-abd → ④ choking-unconscious
  * → ⑤ choking-special → ⑥ choking-child → ⑦ choking-infant-back → ⑧ choking-infant-chest → ⑨ choking-video
  * 遵循 CONTRACT.md 介面契約：導出 mountChokingModule(containerEl, context)
@@ -15,29 +16,29 @@ const DEFAULT_CHOKING_DATA = {
   ],
   severity: {
     mild: {
-      title: '輕度哽塞（意識清楚・用力咳嗽）',
+      title: '輕度哽塞（用力咳嗽）',
       badge: '鼓勵咳嗽・絕不干擾',
       signs: [
-        '患者意識清醒，仍能發出聲音或說話',
-        '正在用力自發性咳嗽、仍能呼吸換氣'
+        '意識清醒、仍能出聲說話',
+        '正在用力自發性咳嗽換氣'
       ],
       actionTitle: '正確處置原則',
       action:
-        '鼓勵患者持續「用力咳嗽」與「出力呼吸」，絕對不要拍打背部或進行腹部推壓，以免干擾人體最有效的自然咳嗽排異物機制；並留在身旁密切觀察是否惡化。'
+        '鼓勵患者持續「用力咳嗽」與「出力呼吸」，絕對不要拍打背部或進行腹部推壓，以免干擾人體最有效的自然咳嗽排異物機制；並留在身旁密切觀察是否惡化。',
+      shortAction: '鼓勵用力咳嗽，絕對不要拍背干擾！'
     },
     severe: {
-      title: '重度哽塞（立即介入＋先撥打 119）',
-      badge: '危及生命・立刻處置',
+      title: '重度哽塞（立即介入）',
+      badge: '危及生命・先撥 119',
       signs: [
-        '雙手掐住自己脖子（國際異物哽塞求救手勢）',
-        '咳嗽聲音逐漸微弱或完全咳不出聲',
-        '呼吸更加困難、完全不能呼吸或不能說話',
-        '吸氣時發出高頻率雜音（喘鳴聲）',
-        '嘴唇或臉色發紫（發紺）、全身逐漸軟弱'
+        '雙手掐住脖子（國際求救手勢）',
+        '咳不出聲、不能說話或不能呼吸',
+        '吸氣高頻喘鳴聲、嘴唇發紫軟弱'
       ],
       actionTitle: '第一句話與第一步',
       action:
-        '立即詢問患者「你噎到了嗎？」若患者點頭或無法出聲，立刻先撥打 119，並安撫告知「我現在要幫你排除異物，請別擔心」，隨即開始 5 次背擊＋5 次腹推！'
+        '立即詢問患者「你噎到了嗎？」若患者點頭或無法出聲，立刻先撥打 119，並安撫告知「我現在要幫你排除異物，請別擔心」，隨即開始 5 次背擊＋5 次腹推！',
+      shortAction: '問「噎到了嗎？」→ 先撥 119 → 5 背擊＋5 腹推！'
     }
   },
   slides: {
@@ -67,125 +68,148 @@ const DEFAULT_CHOKING_DATA = {
       {
         code: 'STEP 1',
         title: '確認並「先撥打 119」',
-        desc: '詢問「你噎到了嗎？」患者點頭或無法發聲時，立刻請旁人或自行撥打 119 求救，並安撫患者切勿慌張。'
+        desc: '詢問「你噎到了嗎？」患者點頭或無法發聲時，立刻請旁人或自行撥打 119 求救，並安撫患者切勿慌張。',
+        short: '點頭或無法出聲 → 立刻先撥打 119！'
       },
       {
         code: 'STEP 2',
         title: '先做「背部拍擊 5 次」',
-        desc: '讓患者身體微向前傾，施救者以一手支撐其胸部、前腳微彎站穩於患者前方，另一手掌根在「兩肩胛骨之間」用力拍擊 5 次。'
+        desc: '讓患者身體微向前傾，施救者以一手支撐其胸部、前腳微彎站穩於患者前方，另一手掌根在「兩肩胛骨之間」用力拍擊 5 次。',
+        short: '身體前傾護胸，掌根拍擊兩肩胛骨間 5 次。'
       }
     ],
     abdominalSteps: [
       {
         code: 'STEP 3',
-        title: '再做「腹部快速推壓 5 次」（哈姆立克法）',
-        desc: '站於患者身後採「弓箭步」（前腳置於患者雙腳之間以防突然癱軟滑倒）；一手握拳（大拇指與食指形成之「拳眼」面向患者腹部），放於上腹部正中線、肚臍稍上方，另一手包住拳頭，用力「向內、向上（後上方）」快速瞬間推擠 5 次。'
+        title: '再做「腹部快速推壓 5 次」',
+        desc: '站於患者身後採「弓箭步」（前腳置於患者雙腳之間以防突然癱軟滑倒）；一手握拳（大拇指與食指形成之「拳眼」面向患者腹部），放於上腹部正中線、肚臍稍上方，另一手包住拳頭，用力「向內、向上（後上方）」快速瞬間推擠 5 次。',
+        short: '弓箭步站身後，拳眼放肚臍稍上方向內向上推 5 次。'
       },
       {
         code: 'STEP 4',
         title: '交替重複並檢視排異',
-        desc: '重複操作「背部拍擊 5 下＋腹部快速推壓 5 次」，每次交替觀察異物是否吐出，直到異物排除、患者意識喪失或 119 救護人員接手。'
+        desc: '重複操作「背部拍擊 5 下＋腹部快速推壓 5 次」，每次交替觀察異物是否吐出，直到異物排除、患者意識喪失或 119 救護人員接手。',
+        short: '5 背擊＋5 腹推交替，直到吐出或失去意識。'
       }
     ],
-    note: '為什麼一定要採「弓箭步」？萬一患者在過程中因缺氧突然失去意識癱軟，施救者大腿能穩穩托住並順勢安全下放至地面，避免頭部撞擊受傷。'
+    note: '為什麼一定要採「弓箭步」？萬一患者在過程中因缺氧突然失去意識癱軟，施救者大腿能穩穩托住並順勢安全下放至地面，避免頭部撞擊受傷。',
+    shortNote: '弓箭步可在患者突然癱軟時順勢托住、避免頭部撞傷。'
   },
   unconsciousSteps: [
     {
       num: 1,
-      title: '弓箭步後退・安全仰躺於地',
-      desc: '若異物無法排除且患者意識喪失癱軟在身上時，施救者弓箭步之後腳往後退，順勢緩衝並小心迅速讓患者仰躺於堅硬地面。'
+      title: '弓箭步後退・安全仰躺',
+      desc: '若異物無法排除且患者意識喪失癱軟在身上時，施救者弓箭步之後腳往後退，順勢緩衝並小心迅速讓患者仰躺於堅硬地面。',
+      short: '後腳退步緩衝，小心讓患者仰躺硬地。'
     },
     {
       num: 2,
-      title: '確認撥打 119 並開啟手機擴音',
-      desc: '若尚未求救立即用自己手機撥打 119 並按下擴音，同步接受 119 執勤員線上指導並請旁人取得 AED。'
+      title: '手機撥 119 並開擴音',
+      desc: '若尚未求救立即用自己手機撥打 119 並按下擴音，同步接受 119 執勤員線上指導並請旁人取得 AED。',
+      short: '確認已撥 119 開擴音，並請旁人取 AED。'
     },
     {
       num: 3,
-      title: '壓額抬下巴・清除「清楚可見」固體異物',
-      desc: '以壓額抬下巴法打開呼吸道，同時目視檢查口腔；若發現嘴內有清楚可見的固體異物，先以手指小心清除（切忌盲目深挖）。'
+      title: '壓額抬下巴・清可見異物',
+      desc: '以壓額抬下巴法打開呼吸道，同時目視檢查口腔；若發現嘴內有清楚可見的固體異物，先以手指小心清除（切忌盲目深挖）。',
+      short: '打開口腔只清「清楚可見」異物，禁盲挖。'
     },
     {
       num: 4,
-      title: '立即胸部按壓 30 次並目視口腔循環',
-      desc: '立即給予胸部按壓 30 次（每分鐘 100–120 次速率，手勢同民眾版 CPR，藉胸腔壓力推擠出異物），壓完 30 下務必再次目視檢查口腔有無異物排出，重複循環直到阻塞解除或 119 救護人員接手。'
+      title: '壓胸 30 次並目視口腔',
+      desc: '立即給予胸部按壓 30 次（每分鐘 100–120 次速率，手勢同民眾版 CPR，藉胸腔壓力推擠出異物），壓完 30 下務必再次目視檢查口腔有無異物排出，重複循環直到阻塞解除或 119 救護人員接手。',
+      short: '壓胸 30 下（100–120/分）→ 再看口腔循環！'
     }
   ],
   specialGroup: {
     steps: [
       {
         code: 'STEP 1',
-        title: '先撥打 119 並執行背部拍擊 5 次',
-        desc: '確認為重度異物哽塞後先啟動 119 求救，讓患者身體前傾並支撐胸部，於兩肩胛骨之間用力拍擊 5 次。'
+        title: '先撥打 119 ＋ 背部拍擊 5 次',
+        desc: '確認為重度異物哽塞後先啟動 119 求救，讓患者身體前傾並支撐胸部，於兩肩胛骨之間用力拍擊 5 次。',
+        short: '先撥 119，前傾護胸拍擊兩肩胛骨間 5 次。'
       },
       {
         code: 'STEP 2',
-        title: '推壓位置改至「胸骨下半部（兩乳頭連線中點）」',
-        desc: '因孕婦腹中有胎兒或肥胖者雙手無法環抱肚臍上方，環抱推壓點改移至「胸骨下半部／兩乳頭連線中點」，完全避開隆起腹部與胎兒。'
+        title: '改壓「胸骨下半部（兩乳頭連線中點）」',
+        desc: '因孕婦腹中有胎兒或肥胖者雙手無法環抱肚臍上方，環抱推壓點改移至「胸骨下半部／兩乳頭連線中點」，完全避開隆起腹部與胎兒。',
+        short: '推壓點改至胸骨下半部，避開腹部與胎兒。'
       },
       {
         code: 'STEP 3',
-        title: '水平向內快速推壓 5 次並與背擊交替',
-        desc: '拳眼貼於胸骨下半部、另一手包覆，快速水平向內（往身體中心）瞬間推壓 5 次，與 5 次背部拍擊交替直到異物排出或 119 到場。'
+        title: '水平向內快速推壓 5 次並交替',
+        desc: '拳眼貼於胸骨下半部、另一手包覆，快速水平向內（往身體中心）瞬間推壓 5 次，與 5 次背部拍擊交替直到異物排出或 119 到場。',
+        short: '水平向內推壓 5 次，與 5 背擊交替重複。'
       }
     ],
-    note: '核心禁忌：切勿對孕婦隆起之腹部施力，也不可壓迫肋骨最下緣軟組織，以免造成子宮、胎兒或腹腔內臟受損。'
+    note: '核心禁忌：切勿對孕婦隆起之腹部施力，也不可壓迫肋骨最下緣軟組織，以免造成子宮、胎兒或腹腔內臟受損。',
+    shortNote: '嚴禁壓迫孕婦隆起腹部或肋骨最下緣軟組織！'
   },
   childGroup: {
     steps: [
       {
         code: 'STEP 1',
         title: '辨識重度哽塞並先撥打 119',
-        desc: '1 歲以上兒童無法出聲、咳嗽微弱或嘴唇發紫時，立即請旁人或以手機開擴音撥打 119。'
+        desc: '1 歲以上兒童無法出聲、咳嗽微弱或嘴唇發紫時，立即請旁人或以手機開擴音撥打 119。',
+        short: '無法發聲或發紫，立即撥打 119。'
       },
       {
         code: 'STEP 2',
-        title: '跪姿配合兒童身高・背部拍擊 5 次',
-        desc: '施救者採單膝或雙膝跪姿配合兒童身高，讓兒童微向前傾、一手護胸，另一手掌根在兩肩胛骨之間拍擊 5 次（力道依兒童體型調整）。'
+        title: '跪姿配合身高・背部拍擊 5 次',
+        desc: '施救者採單膝或雙膝跪姿配合兒童身高，讓兒童微向前傾、一手護胸，另一手掌根在兩肩胛骨之間拍擊 5 次（力道依兒童體型調整）。',
+        short: '單／雙膝跪地配合身高，背擊 5 次。'
       },
       {
         code: 'STEP 3',
         title: '腹部快速推壓 5 次並交替重複',
-        desc: '從後方環抱腰部，拳眼置於肚臍稍上方向內向上推壓 5 次，與 5 次背部拍擊交替直到異物吐出。若失去意識則平放地面改做胸部按壓 30 下並目視口腔。'
+        desc: '從後方環抱腰部，拳眼置於肚臍稍上方向內向上推壓 5 次，與 5 次背部拍擊交替直到異物吐出。若失去意識則平放地面改做胸部按壓 30 下並目視口腔。',
+        short: '肚臍上方腹推 5 次交替，依體型調力道。'
       }
     ]
   },
   infantBackSteps: [
     {
       code: 'STEP 1',
-      title: '確認重度哽塞並立即請人撥打 119',
-      desc: '未滿 1 歲嬰兒無法哭出聲、微弱咳嗽、臉色發紫或呼吸困難時立即處置（嚴禁做成人腹部推壓，以免傷及脆弱肝臟與腹腔器官）。'
+      title: '確認重度哽塞並請人撥打 119',
+      desc: '未滿 1 歲嬰兒無法哭出聲、微弱咳嗽、臉色發紫或呼吸困難時立即處置（嚴禁做成人腹部推壓，以免傷及脆弱肝臟與腹腔器官）。',
+      short: '嚴禁成人腹推！立即請人撥打 119。'
     },
     {
       code: 'STEP 2',
-      title: '俯臥於前臂（頭低於胸）・托穩下顎',
-      desc: '將嬰兒臉朝下俯臥於施救者前臂並靠在大腿上穩固支撐，一手托住嬰兒下顎與胸骨（切勿壓迫脖子氣管），保持頭部略低於胸部。'
+      title: '俯臥前臂（頭低於胸）・托穩下顎',
+      desc: '將嬰兒臉朝下俯臥於施救者前臂並靠在大腿上穩固支撐，一手托住嬰兒下顎與胸骨（切勿壓迫脖子氣管），保持頭部略低於胸部。',
+      short: '俯臥前臂頭低於胸，穩托下顎避開氣管。'
     },
     {
       code: 'STEP 3',
-      title: '兩肩胛骨之間用力拍擊 5 次',
-      desc: '以另一手掌根在嬰兒兩肩胛骨之間穩定拍擊 5 次，拍完立刻準備翻身進行胸壓 5 次。'
+      title: '兩肩胛骨之間拍擊 5 次',
+      desc: '以另一手掌根在嬰兒兩肩胛骨之間穩定拍擊 5 次，拍完立刻準備翻身進行胸壓 5 次。',
+      short: '掌根穩定拍擊兩肩胛骨之間 5 次。'
     }
   ],
   infantChestSteps: [
     {
       code: 'STEP 1',
-      title: '三明治翻身仰臥・單臂托抱頭低腳高',
-      desc: '用空出之手臂夾護嬰兒後腦勺與背部，穩穩翻轉為仰臥置於前臂與大腿上，保持「頭低腳高」姿勢，一手全程托穩頭頸與背部。'
+      title: '翻身仰臥・單臂托抱頭低腳高',
+      desc: '用空出之手臂夾護嬰兒後腦勺與背部，穩穩翻轉為仰臥置於前臂與大腿上，保持「頭低腳高」姿勢，一手全程托穩頭頸與背部。',
+      short: '夾護頭背翻身仰臥，單臂托穩頭低腳高。'
     },
     {
       code: 'STEP 2',
-      title: '以【單手掌根】按壓兩乳頭連線正下方胸骨 5 次',
-      desc: '單臂托抱時僅有一手空閒，明確以「單手掌根按壓法」在兩乳頭連線中點正下方胸骨快速向下按壓 5 次（最新 2025/2026 AHA 指引已正式取消雙手指／兩指法！）。'
+      title: '【單手掌根】壓兩乳連線正下方 5 次',
+      desc: '單臂托抱時僅有一手空閒，明確以「單手掌根按壓法」在兩乳頭連線中點正下方胸骨快速向下按壓 5 次（最新 2025/2026 AHA 指引已正式取消雙手指／兩指法！）。',
+      short: '以「單手掌根」壓兩乳連線正下方 5 次（取消雙手指）。'
     },
     {
       code: 'STEP 3',
-      title: '目視檢查口腔（僅移除清楚可見異物）',
-      desc: '每輪 5 次背擊＋5 次單手掌根胸壓後，張開嬰兒嘴巴查看：僅在「清楚看見」固體異物時小心取出，絕不可盲目伸手掏挖以免推入更深！'
+      title: '目視檢查口腔（只取可見異物）',
+      desc: '每輪 5 次背擊＋5 次單手掌根胸壓後，張開嬰兒嘴巴查看：僅在「清楚看見」固體異物時小心取出，絕不可盲目伸手掏挖以免推入更深！',
+      short: '目視口腔只取清楚可見異物，嚴禁盲挖！'
     }
   ],
   infantUnconsciousNote:
     '若嬰兒失去意識無反應，立即平放於堅硬平面、手機開擴音撥打 119；雙手皆解放後，改採「雙拇指環抱胸廓法（首選）」或「單手掌根按壓法」進行民眾版持續胸外按壓，並於每輪檢查口腔僅移除清楚可見之異物。',
+  infantUnconsciousShort: '若失去意識平放硬地，改採雙拇指環抱（首選）或單手掌根持續壓胸！',
   video: {
     id: 'choking-dual-video',
     title: '異物哽塞排除法官方示範與本機離線影片（臺北 e 大／臺北市政府消防局）',
@@ -209,6 +233,13 @@ function defaultEscapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function renderDualText(fullText, shortText, esc, tag = 'p', cls = '') {
+  if (!shortText) return `<${tag}${cls ? ` class="${cls}"` : ''}>${esc(fullText)}</${tag}>`;
+  const hideCls = cls ? `${cls} pres-hide` : 'pres-hide';
+  const onlyCls = cls ? `${cls} pres-only` : 'pres-only';
+  return `<${tag} class="${hideCls}">${esc(fullText)}</${tag}><${tag} class="${onlyCls}">${esc(shortText)}</${tag}>`;
 }
 
 function fallbackInitTabs(rootEl) {
@@ -358,7 +389,7 @@ function renderStepList(steps, esc, startIndex = 1) {
           </div>
           <div class="fa-step-content">
             <h4 class="fa-step-title">${esc(s.title)}</h4>
-            <p class="fa-step-desc">${esc(s.desc)}</p>
+            ${renderDualText(s.desc, s.short, esc, 'p', 'fa-step-desc')}
           </div>
         </li>
       `
@@ -511,8 +542,9 @@ export function mountChokingModule(containerEl, context = {}) {
         </div>
 
         <div class="fa-callout fa-callout--danger">
-          <strong>2026 公版流程口訣</strong>
-          <p>發現雙手掐脖先問「你噎到了嗎？」→ 重度哽塞<strong>先撥打 119</strong> → <strong>先背部拍擊 5 次</strong> → <strong>再腹部快速推壓 5 次</strong>，交替重複！</p>
+          <strong>2026 公版口訣</strong>
+          <p class="pres-hide">發現雙手掐脖先問「你噎到了嗎？」→ 重度哽塞<strong>先撥打 119</strong> → <strong>先背部拍擊 5 次</strong> → <strong>再腹部快速推壓 5 次</strong>，交替重複！</p>
+          <p class="pres-only">先問「噎到了嗎？」→ <strong>撥 119</strong> → <strong>5 背擊</strong> → <strong>5 腹推</strong>交替！</p>
         </div>
 
         <div class="fa-grid fa-grid--2 fa-mt-md">
@@ -524,7 +556,7 @@ export function mountChokingModule(containerEl, context = {}) {
             </ul>
             <div class="fa-action-box fa-action-box--success">
               <strong>${esc(data.severity.mild.actionTitle)}</strong>
-              <p>${esc(data.severity.mild.action)}</p>
+              ${renderDualText(data.severity.mild.action, data.severity.mild.shortAction, esc)}
             </div>
           </article>
 
@@ -536,7 +568,7 @@ export function mountChokingModule(containerEl, context = {}) {
             </ul>
             <div class="fa-action-box fa-action-box--danger">
               <strong>${esc(data.severity.severe.actionTitle)}</strong>
-              <p>${esc(data.severity.severe.action)}</p>
+              ${renderDualText(data.severity.severe.action, data.severity.severe.shortAction, esc)}
             </div>
           </article>
         </div>
@@ -546,7 +578,7 @@ export function mountChokingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="choking-adult-back" data-slide-title="哽塞｜成人重度①：撥 119 與背部拍擊 5 次" aria-labelledby="choking-heading-2">
         <div class="fa-block-header">
           <span class="fa-kicker">成人篇・2026 新版第一步</span>
-          <h3 id="choking-heading-2" class="fa-block-title">成人重度哽塞①：先撥 119 → 背部拍擊 5 次</h3>
+          <h3 id="choking-heading-2" class="fa-block-title">成人重度①：先撥 119 → 背部拍擊 5 次</h3>
         </div>
 
         <div class="fa-media-split">
@@ -563,7 +595,7 @@ export function mountChokingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="choking-adult-abd" data-slide-title="哽塞｜成人重度②：腹部快速推壓 5 次" aria-labelledby="choking-heading-3">
         <div class="fa-block-header">
           <span class="fa-kicker">成人篇・2026 新版第二步</span>
-          <h3 id="choking-heading-3" class="fa-block-title">成人重度哽塞②：腹部快速推壓 5 次（哈姆立克法）</h3>
+          <h3 id="choking-heading-3" class="fa-block-title">成人重度②：腹部快速推壓 5 次（哈姆立克法）</h3>
         </div>
 
         <div class="fa-media-split">
@@ -571,7 +603,7 @@ export function mountChokingModule(containerEl, context = {}) {
             ${renderStepList(data.adult.abdominalSteps, esc, 3)}
             <div class="fa-callout fa-callout--accent fa-mt-md">
               <strong>講師實務叮嚀（弓箭步）：</strong>
-              <p>${esc(data.adult.note)}</p>
+              ${renderDualText(data.adult.note, data.adult.shortNote, esc)}
             </div>
           </div>
           <div class="fa-media-split-visual">
@@ -584,8 +616,8 @@ export function mountChokingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="choking-unconscious" data-slide-title="哽塞｜成人患者意識喪失處置流程" aria-labelledby="choking-heading-4">
         <div class="fa-block-header">
           <span class="fa-kicker">成人篇・緊急轉折處置</span>
-          <h3 id="choking-heading-4" class="fa-block-title">若成人患者「失去意識、癱軟倒地」怎麼辦？</h3>
-          <p class="fa-block-lead">核心觀念：改以「胸部按壓 30 次」利用胸腔正壓排出異物，並於每次循環目視檢查口腔！</p>
+          <h3 id="choking-heading-4" class="fa-block-title">患者「失去意識、癱軟倒地」4 步驟</h3>
+          <p class="fa-block-lead pres-hide">核心觀念：改以「胸部按壓 30 次」利用胸腔正壓排出異物，並於每次循環目視檢查口腔！</p>
         </div>
 
         <ol class="fa-grid fa-grid--2 fa-card-steps">
@@ -595,7 +627,7 @@ export function mountChokingModule(containerEl, context = {}) {
             <li class="fa-mini-card fa-mini-card--accent">
               <span class="fa-mini-num">步驟 ${s.num}</span>
               <h4>${esc(s.title)}</h4>
-              <p>${esc(s.desc)}</p>
+              ${renderDualText(s.desc, s.short, esc)}
             </li>
           `
             )
@@ -608,14 +640,14 @@ export function mountChokingModule(containerEl, context = {}) {
         <div class="fa-block-header">
           <span class="fa-kicker">特殊族群獨立單元・避免壓迫腹部與胎兒</span>
           <h3 id="choking-heading-5" class="fa-block-title">肥胖者與孕婦：改壓胸骨下半部</h3>
-          <p class="fa-block-lead">無法環抱上腹部或面對懷孕婦女時，推壓位置改移至胸骨下半部（兩乳頭連線中點），安全有效排除異物。</p>
+          <p class="fa-block-lead pres-hide">無法環抱上腹部或面對懷孕婦女時，推壓位置改移至胸骨下半部（兩乳頭連線中點），安全有效排除異物。</p>
         </div>
 
         ${renderStepList(data.specialGroup.steps, esc, 1)}
 
         <div class="fa-callout fa-callout--danger fa-mt-md">
           <strong>安全保護重點</strong>
-          <p>${esc(data.specialGroup.note)}</p>
+          ${renderDualText(data.specialGroup.note, data.specialGroup.shortNote, esc)}
         </div>
       </section>
 
@@ -623,8 +655,8 @@ export function mountChokingModule(containerEl, context = {}) {
       <section id="choking-child-anchor" class="fa-block slide-section" data-slide-id="choking-child" data-slide-title="哽塞｜小兒篇①：1 歲以上兒童異物哽塞" aria-labelledby="choking-heading-6">
         <div class="fa-block-header">
           <span class="fa-kicker">獨立小兒與嬰兒篇 ①・1 歲以上兒童</span>
-          <h3 id="choking-heading-6" class="fa-block-title">1 歲以上兒童異物哽塞：跪姿 5 背擊＋5 腹推</h3>
-          <p class="fa-block-lead">處置原則同成人重度哽塞，但施救者應採跪姿配合兒童身高並依體型調整力道。</p>
+          <h3 id="choking-heading-6" class="fa-block-title">1 歲以上兒童：跪姿 5 背擊＋5 腹推</h3>
+          <p class="fa-block-lead pres-hide">處置原則同成人重度哽塞，但施救者應採跪姿配合兒童身高並依體型調整力道。</p>
         </div>
 
         ${renderStepList(data.childGroup.steps, esc, 1)}
@@ -639,7 +671,7 @@ export function mountChokingModule(containerEl, context = {}) {
 
         <div class="fa-callout fa-callout--danger">
           <strong>嚴禁對未滿 1 歲嬰兒施行成人腹部推壓！</strong>
-          <p>嬰兒肝臟與腹腔器官極為脆弱，務必採「俯臥背擊 5 次 ＋ 仰臥單手掌根壓胸 5 次」交替。</p>
+          <p class="pres-hide">嬰兒肝臟與腹腔器官極為脆弱，務必採「俯臥背擊 5 次 ＋ 仰臥單手掌根壓胸 5 次」交替。</p>
         </div>
 
         <div class="fa-media-split fa-mt-md">
@@ -652,7 +684,7 @@ export function mountChokingModule(containerEl, context = {}) {
         </div>
       </section>
 
-      <!-- ⑧ 獨立小兒③：未滿 1 歲嬰兒【單手掌根壓胸 5 次】＋全新 choking-infant-chest.png -->
+      <!-- ⑧ 獨立小兒③：未滿 1 歲嬰兒【單手掌根壓胸 5 次】＋純淨示範圖 choking-infant-chest.png -->
       <section class="fa-block slide-section" data-slide-id="choking-infant-chest" data-slide-title="哽塞｜小兒篇③：嬰兒單手掌根壓胸 5 次（最新指引）" aria-labelledby="choking-heading-8">
         <div class="fa-block-header">
           <span class="fa-kicker">獨立小兒與嬰兒篇 ③・2025/2026 AHA 最新指引</span>
@@ -660,8 +692,8 @@ export function mountChokingModule(containerEl, context = {}) {
         </div>
 
         <div class="fa-callout fa-callout--danger">
-          <strong>最新 2025/2026 指引已取消雙手指（兩指）法！</strong>
-          <p>單臂托抱頭低腳高時僅有一手空閒，請明確以<strong>「單手掌根」</strong>按壓兩乳頭連線正下方胸骨 5 次並目視口腔。</p>
+          <strong>最新指引已取消雙手指法！清醒抱姿改用【單手掌根】</strong>
+          <p class="pres-hide">單臂托抱頭低腳高時僅有一手空閒，請明確以<strong>「單手掌根」</strong>按壓兩乳頭連線正下方胸骨 5 次並目視口腔。</p>
         </div>
 
         <div class="fa-media-split fa-mt-md">
@@ -669,11 +701,11 @@ export function mountChokingModule(containerEl, context = {}) {
             ${renderStepList(data.infantChestSteps, esc, 1)}
             <div class="fa-callout fa-callout--accent fa-mt-sm">
               <strong>若嬰兒失去意識：</strong>
-              <p>${esc(data.infantUnconsciousNote)}</p>
+              ${renderDualText(data.infantUnconsciousNote, data.infantUnconsciousShort, esc)}
             </div>
           </div>
           <div class="fa-media-split-visual">
-            ${renderSplitFigure(data.slides.infantChest, esc, '最新單手掌根壓胸')}
+            ${renderSplitFigure(data.slides.infantChest, esc, '單手掌根壓胸 5 次')}
           </div>
         </div>
       </section>
