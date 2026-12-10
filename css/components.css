@@ -97,8 +97,8 @@
 }
 
 .font-scale-btn {
-  min-width: 40px;
-  min-height: 38px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.25rem 0.55rem;
   border: 0;
   background: transparent;
@@ -122,13 +122,23 @@
 }
 
 .font-scale-readout {
+  min-height: 44px;
   padding-inline: 0.45rem;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  background: transparent;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-text-muted);
-  border-left: 1px solid var(--color-border);
-  min-width: 3rem;
+  min-width: 3.1rem;
   text-align: center;
+  cursor: pointer;
+}
+
+.font-scale-readout:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-secondary-dark);
 }
 
 /* 語意化主導覽列（不用 tablist） */
@@ -184,7 +194,28 @@
   font-weight: 900;
 }
 
+/* 手機選單抽屜底部工具區（桌機隱藏，手機 <=860px 顯示） */
+.mobile-drawer-tools {
+  display: none;
+}
+
 @media (max-width: 860px) {
+  .header-inner {
+    min-height: 58px;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    padding-block: 0.35rem;
+  }
+
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+  }
+
   .brand-subtitle {
     display: none;
   }
@@ -192,18 +223,34 @@
   .nav-toggle-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    order: 3;
   }
 
+  /* 瘦身手機頂部列：將「課堂簡報模式」「課程後台」「節拍器」收入抽屜，頂部僅留 Logo + A-/A+ + 選單 */
   .header-tools {
-    width: 100%;
+    width: auto;
+    flex-wrap: nowrap;
     justify-content: flex-end;
-    padding-top: var(--space-1);
-    border-top: 1px dashed var(--color-border);
+    padding-top: 0;
+    border-top: 0;
+    margin-left: auto;
+    order: 2;
+  }
+
+  .header-tool--instructor,
+  .header-tool--metronome {
+    display: none;
   }
 
   .site-nav-bar[data-mobile-open="false"] {
     display: none;
+  }
+
+  .site-nav-bar {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
   }
 
   .site-nav-list {
@@ -221,6 +268,51 @@
   .site-nav-link[aria-current="location"],
   .site-nav-link.is-active {
     border-left-color: var(--color-primary);
+  }
+
+  .mobile-drawer-tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3) 0 var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mobile-drawer-instructor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-alt);
+    border: 1px dashed var(--color-border-strong);
+  }
+
+  .mobile-drawer-label {
+    font-size: var(--text-xs);
+    font-weight: 900;
+    color: var(--color-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-drawer-btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 460px) {
+  .font-scale-readout {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+  }
+
+  .nav-toggle-btn {
+    padding: 0.4rem 0.55rem;
   }
 }
 
@@ -378,6 +470,18 @@
   font-size: var(--text-sm);
   color: #F1F5F9;
   text-align: right;
+}
+
+@media (max-width: 520px) {
+  .hero-stat-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .hero-stat-label {
+    text-align: left;
+  }
 }
 
 /* 快速直達單元格 */
@@ -916,6 +1020,56 @@
   flex-shrink: 0;
 }
 
+/* 節拍器緊湊模式（彈窗用：一屏無捲動呈現） */
+.metronome--compact {
+  padding: var(--space-4);
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.metronome--compact .metronome-layout {
+  grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.metronome--compact .metronome-ring-wrap {
+  width: 176px;
+  height: 176px;
+}
+
+.metronome--compact .metronome-controls {
+  gap: var(--space-3);
+}
+
+.metronome--compact .metronome-metric-box {
+  padding: var(--space-2) var(--space-3);
+}
+
+.metronome--compact .metronome-song-tip {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.metronome-history-details {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+}
+
+.metronome-history-details summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--color-secondary-dark);
+}
+
+@media (max-width: 780px) {
+  .metronome--compact .metronome-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --------------------------------------------------------------------------
    6. 雙來源無障礙影音播放器 (.video-player)
    -------------------------------------------------------------------------- */
@@ -1091,6 +1245,10 @@ dialog.app-dialog--admin {
   width: min(96vw, 940px);
 }
 
+dialog#metronome-dialog.app-dialog {
+  width: min(94vw, 940px);
+}
+
 .app-dialog-header {
   display: flex;
   align-items: center;
@@ -1144,12 +1302,21 @@ dialog.app-dialog--admin {
 .lightbox-image {
   max-height: 70dvh;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
 .lightbox-caption {
   font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.lightbox-hint {
+  margin: 0;
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
   text-align: center;
 }

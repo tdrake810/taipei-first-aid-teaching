@@ -33,7 +33,7 @@ const DEFAULT_CHOKING_DATA = {
         '咳嗽聲音逐漸微弱或完全咳不出聲',
         '呼吸更加困難、完全不能呼吸或不能說話',
         '吸氣時發出高頻率雜音（喘鳴聲）',
-        '嘴唇或臉色發紺（發紫）、全身逐漸軟弱'
+        '嘴唇或臉色發紫（發紺）、全身逐漸軟弱'
       ],
       actionTitle: '第一句話與第一步',
       action:
@@ -53,8 +53,8 @@ const DEFAULT_CHOKING_DATA = {
     },
     infant: {
       src: 'assets/slides/choking-infant.png',
-      title: '1 歲以下嬰兒：背擊 5 次＋胸壓 5 次',
-      caption: '先俯臥頭低於胸拍背 5 次，再翻身仰臥以「單手掌根或雙拇指」按壓兩乳頭連線正下方胸骨 5 次並目視口腔。'
+      title: '1 歲以下嬰兒：背擊 5 次＋單手掌根胸壓 5 次',
+      caption: '先俯臥頭低於胸拍背 5 次，再翻身仰臥於前臂，以「單手掌根」按壓兩乳頭連線正下方胸骨 5 次並目視口腔（最新 2025/2026 指引已取消雙手指法）。'
     }
   },
   adult: {
@@ -67,7 +67,7 @@ const DEFAULT_CHOKING_DATA = {
       {
         code: 'STEP 2',
         title: '先做「背部拍擊 5 次」',
-        desc: '讓患者身體微向前傾，施救者以一手支撐其胸部、前腳微彎站穩於患者前方，另一手掌根在「兩肩胛骨之間」由下而上用力拍擊 5 次。'
+        desc: '讓患者身體微向前傾，施救者以一手支撐其胸部、前腳微彎站穩於患者前方，另一手掌根在「兩肩胛骨之間」用力拍擊 5 次。'
       }
     ],
     abdominalSteps: [
@@ -145,8 +145,8 @@ const DEFAULT_CHOKING_DATA = {
       },
       {
         code: 'STEP 3',
-        title: '翻身仰臥・單手掌根或雙拇指胸壓 5 次',
-        desc: '夾護嬰兒後腦勺與背部穩穩翻轉為仰臥（頭仍略低於胸），於「兩乳頭連線中點正下方胸骨」，以「單手掌根」或「雙拇指」快速向下按壓 5 次（最新 2025/2026 指引已取消雙手指法）。'
+        title: '翻身仰臥・以「單手掌根」胸壓 5 次',
+        desc: '夾護嬰兒後腦勺與背部穩穩翻轉為仰臥（頭仍略低於胸，一手全程托穩頭頸背部），另一空閒手於「兩乳頭連線中點正下方胸骨」，明確以「單手掌根按壓法」快速向下按壓 5 次（最新 2025/2026 指引已取消雙手指法）。'
       },
       {
         code: 'STEP 4',
@@ -154,7 +154,7 @@ const DEFAULT_CHOKING_DATA = {
         desc: '每輪完成後打開嬰兒嘴巴查看：僅在「清楚看見」固體異物時小心取出，絕不可盲目伸手掏挖以免推入更深！重複 5 背擊＋5 胸壓直到異物排出或失去意識。'
       }
     ],
-    note: '若嬰兒於處置中失去意識無反應，立即將嬰兒平放於堅硬平面、確認已打 119 並開擴音，開始以「雙拇指環抱胸廓法」或「單手掌根按壓法」進行民眾版持續胸外按壓，每輪檢查口腔僅移除清楚可見之異物。'
+    note: '若嬰兒於處置中失去意識無反應，立即將嬰兒平放於堅硬平面、手機開擴音撥打 119；雙手皆解放後，改採「雙拇指環抱胸廓法（首選）」或「單手掌根按壓法」進行民眾版持續胸外按壓，每輪檢查口腔僅移除清楚可見之異物。'
   },
   video: {
     id: 'choking-dual-video',
@@ -163,7 +163,7 @@ const DEFAULT_CHOKING_DATA = {
     sourceLabel: '臺北市政府臺北 e 大／臺北市政府消防局官方影片 ＋ 本機離線影片',
     youtubeId: 'EGHG6p_JcCQ',
     youtubeUrl: 'https://www.youtube.com/watch?v=EGHG6p_JcCQ',
-    nfaChannelUrl: 'https://www.youtube.com/results?search_query=%E5%85%A7%E6%94%BF%E9%83%A8%E6%B6%88%E9%98%B2%E7%BD%B2+%E7%95%B0%E7%89%A9%E5%93%BD%E5%A1%9E+%E5%93%88%E5%A7%86%E7%AB%8B%E5%85%8B',
+    nfaChannelUrl: 'https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07',
     localSrc: 'assets/video/heimlich-local.mp4',
     localFallbackSrc: '../哈姆立克急救法_v01_1204.mp4',
     localLabel: '本機離線影片（哈姆立克教學）',
@@ -471,6 +471,11 @@ export function mountChokingModule(containerEl, context = {}) {
           <div class="fa-source-chips">
             ${data.sources.map((s) => `<span class="fa-chip">教材依據：${esc(s)}</span>`).join('')}
           </div>
+          <div class="fa-unit-quick-jump fa-mt-sm">
+            <a class="fa-btn fa-btn--outline fa-btn--compact" href="#choking-pediatric-anchor">
+              👶 家長／保母複習：跳至小兒篇 ↓
+            </a>
+          </div>
         </header>
 
         <div class="fa-callout fa-callout--danger">
@@ -509,7 +514,8 @@ export function mountChokingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="choking-adult" data-slide-title="哽塞｜成人重度異物哽塞（5 背擊＋5 腹推）" aria-labelledby="choking-heading-2">
         <div class="fa-block-header">
           <span class="fa-kicker">成人篇・2026 新版標準動作</span>
-          <h3 id="choking-heading-2" class="fa-block-title">成人重度異物哽塞：先撥 119 → 先背部拍擊 5 次 → 再腹部快速推壓 5 次</h3>
+          <h3 id="choking-heading-2" class="fa-block-title">成人重度異物哽塞：5 背擊＋5 腹推</h3>
+          <p class="fa-block-lead">先撥打 119，接著「先背部拍擊 5 次 → 再腹部快速推壓 5 次」交替重複。</p>
         </div>
 
         <div class="fa-media-split">
@@ -563,7 +569,7 @@ export function mountChokingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="choking-special" data-slide-title="哽塞｜肥胖者與孕婦異物哽塞" aria-labelledby="choking-heading-4">
         <div class="fa-block-header">
           <span class="fa-kicker">特殊族群獨立單元・避免壓迫腹部與胎兒</span>
-          <h3 id="choking-heading-4" class="fa-block-title">肥胖者與孕婦異物哽塞：改壓「胸骨下半部／兩乳頭連線中點」</h3>
+          <h3 id="choking-heading-4" class="fa-block-title">肥胖者與孕婦：改壓胸骨下半部</h3>
           <p class="fa-block-lead">無法環抱上腹部或面對懷孕婦女時，推壓位置改移至胸骨下半部（兩乳頭連線中點），安全有效排除異物。</p>
         </div>
 
@@ -576,7 +582,7 @@ export function mountChokingModule(containerEl, context = {}) {
       </section>
 
       <!-- ⑤ 獨立章節：小兒與嬰兒異物哽塞 -->
-      <section class="fa-block slide-section" data-slide-id="choking-pediatric" data-slide-title="哽塞｜小兒與嬰兒異物哽塞（最新指引）" aria-labelledby="choking-heading-5">
+      <section id="choking-pediatric-anchor" class="fa-block slide-section" data-slide-id="choking-pediatric" data-slide-title="哽塞｜小兒與嬰兒異物哽塞（最新指引）" aria-labelledby="choking-heading-5">
         <div class="fa-block-header">
           <span class="fa-kicker">小兒與嬰兒獨立單元・2025/2026 最新指引</span>
           <h3 id="choking-heading-5" class="fa-block-title">小兒與嬰兒異物哽塞排除法</h3>
@@ -589,7 +595,7 @@ export function mountChokingModule(containerEl, context = {}) {
 
         <div class="fa-callout fa-callout--danger fa-mt-sm">
           <strong>1 歲以下嬰兒關鍵提醒：嚴禁腹部推壓・最新指引已取消雙手指法！</strong>
-          <p>嬰兒重度哽塞採「<strong>5 次背部拍擊 ＋ 5 次胸壓（改以單手掌根或雙拇指按壓兩乳頭連線正下方胸骨）＋ 檢查口腔可見異物</strong>」交替重複。</p>
+          <p>意識清醒嬰兒抱姿重度哽塞採「<strong>5 次背部拍擊 ＋ 5 次胸壓（明確以單手掌根按壓兩乳頭連線正下方胸骨）＋ 檢查口腔可見異物</strong>」交替重複；僅在失去意識平躺 CPR 時改採雙拇指環抱（首選）或單手掌根。</p>
         </div>
 
         <div class="fa-media-split fa-mt-md">
@@ -612,15 +618,12 @@ export function mountChokingModule(containerEl, context = {}) {
         <div class="fa-block-header">
           <span class="fa-kicker">雙來源影音教具（臺北 e 大／臺北市政府消防局 × 本機離線影片）</span>
           <h3 id="choking-heading-6" class="fa-block-title">異物哽塞排除法示範影片</h3>
-          <p class="fa-block-lead">支援臺北 e 大／消防局官方 YouTube 影片（EGHG6p_JcCQ）與本機離線影片（assets/video/heimlich-local.mp4）雙模式切換。</p>
+          <p class="fa-block-lead">支援臺北 e 大／臺北市政府消防局官方影片與本機離線影片雙模式切換；另附臺北市防災教育雲官方圖文指引。</p>
         </div>
 
-        <div class="fa-official-links-bar" role="region" aria-label="異物哽塞官方影片快速超連結">
-          <a class="fa-btn fa-btn--primary" href="${esc(video.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-            ▶ 另開官方 YouTube：臺北 e 大／臺北市消防局異物哽塞教學 ↗
-          </a>
+        <div class="fa-official-links-bar" role="region" aria-label="臺北市政府消防局防災教育雲延伸閱讀">
           <a class="fa-btn fa-btn--secondary" href="${esc(video.nfaChannelUrl || data.video.nfaChannelUrl)}" target="_blank" rel="noopener noreferrer">
-            ▶ 另開官方 YouTube：內政部消防署異物哽塞宣導資源 ↗
+            📘 臺北市消防局防災教育雲：異物哽塞官方指引 ↗
           </a>
         </div>
 

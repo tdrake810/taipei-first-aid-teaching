@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="民眾急救宣導教學網：依據臺北市政府消防局與內政部消防署公版教材製作，提供心肺復甦術 (CPR + AED)、異物梗塞排除法 (哈姆立克)、止血包紮、110 BPM CPR 節拍器、情境小測驗、急救先鋒 App 與講師課程後台管理。">
-  <title>民眾急救宣導教學網｜心肺復甦術・異物梗塞・止血包紮</title>
+  <meta name="description" content="民眾急救宣導教學網：依據臺北市政府消防局與內政部消防署公版教材製作，提供心肺復甦術 (CPR + AED)、異物哽塞排除法 (哈姆立克)、止血包紮、110 BPM CPR 節拍器、情境小測驗、急救先鋒 App 與講師課程後台管理。">
+  <title>民眾急救宣導教學網｜心肺復甦術・異物哽塞・止血包紮</title>
 
   <!-- 設計系統與核心樣式（Pane 2） -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -60,7 +60,13 @@
             aria-label="縮小字體"
             title="縮小字體 (A-)"
           >A-</button>
-          <span class="font-scale-readout" id="font-scale-readout" aria-hidden="true">100%</span>
+          <button
+            type="button"
+            class="font-scale-readout"
+            id="font-scale-readout"
+            title="點擊重設字體大小為 100%"
+            aria-label="重設字體大小為 100%"
+          >100%</button>
           <button
             type="button"
             class="font-scale-btn"
@@ -72,7 +78,7 @@
 
         <button
           type="button"
-          class="btn btn-outline btn-sm"
+          class="btn btn-outline btn-sm header-tool--metronome"
           id="btn-open-metronome"
           aria-haspopup="dialog"
           aria-controls="metronome-dialog"
@@ -83,7 +89,7 @@
 
         <button
           type="button"
-          class="btn btn-secondary btn-sm"
+          class="btn btn-secondary btn-sm header-tool--instructor"
           id="btn-toggle-presentation"
           aria-pressed="false"
         >
@@ -93,7 +99,7 @@
 
         <button
           type="button"
-          class="btn btn-outline btn-sm"
+          class="btn btn-outline btn-sm header-tool--instructor"
           id="btn-open-admin"
           aria-haspopup="dialog"
           aria-controls="admin-backend-dialog"
@@ -112,13 +118,35 @@
             <li data-nav-item="hero-overview"><a class="site-nav-link" href="#hero-overview" data-nav-target="hero-overview" aria-current="location">首頁總覽</a></li>
             <li data-nav-item="section-instructor"><a class="site-nav-link" href="#section-instructor" data-nav-target="section-instructor">講師簡介</a></li>
             <li data-nav-item="section-cpr"><a class="site-nav-link" href="#section-cpr" data-nav-target="section-cpr">心肺復甦術</a></li>
-            <li data-nav-item="section-choking"><a class="site-nav-link" href="#section-choking" data-nav-target="section-choking">異物梗塞排除法</a></li>
+            <li data-nav-item="section-choking"><a class="site-nav-link" href="#section-choking" data-nav-target="section-choking">異物哽塞排除法</a></li>
             <li data-nav-item="section-bleeding"><a class="site-nav-link" href="#section-bleeding" data-nav-target="section-bleeding">止血包紮</a></li>
             <li data-nav-item="section-quiz"><a class="site-nav-link" href="#section-quiz" data-nav-target="section-quiz">情境小測驗</a></li>
             <li data-nav-item="section-pioneer-app"><a class="site-nav-link" href="#section-pioneer-app" data-nav-target="section-pioneer-app">急救先鋒App</a></li>
             <li data-nav-item="section-feedback"><a class="site-nav-link" href="#section-feedback" data-nav-target="section-feedback">課後回饋留言板</a></li>
           </ul>
         </nav>
+
+        <!-- 手機選單抽屜底部：隨身教具與講師專用工具（<=860px 顯示） -->
+        <div class="mobile-drawer-tools">
+          <button type="button" class="btn btn-outline" data-action="open-metronome">
+            <span aria-hidden="true">💓</span>
+            <span>開啟 110 BPM 節拍器</span>
+          </button>
+
+          <div class="mobile-drawer-instructor">
+            <span class="mobile-drawer-label">講師專用</span>
+            <div class="mobile-drawer-btn-row">
+              <button type="button" class="btn btn-secondary" data-action="toggle-presentation">
+                <span aria-hidden="true">📽️</span>
+                <span>課堂簡報模式</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-action="open-admin">
+                <span aria-hidden="true">🎛️</span>
+                <span>課程後台</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -144,7 +172,7 @@
               <span class="hero-title-accent">守住生命黃金 4 分鐘</span>
             </h1>
             <p class="hero-lead">
-              依據臺北市政府消防局與內政部消防署基本救命術公版教材編製，系統化學習心肺復甦術（CPR + AED）、異物梗塞排除法（哈姆立克）與大出血止血包紮，並提供 110 BPM 互動節拍器與隨堂演練。
+              依據臺北市政府消防局與內政部消防署基本救命術公版教材編製，系統化學習心肺復甦術（CPR + AED）、異物哽塞排除法（哈姆立克）與大出血止血包紮，並提供 110 BPM 互動節拍器與隨堂演練。
             </p>
             <div class="hero-cta-group">
               <a class="btn btn-lg hero-btn-light" href="#section-cpr">開始學習三大急救術</a>
@@ -165,8 +193,8 @@
             <h2 class="hero-stats-title">為什麼人人都該學會急救？</h2>
             <ul class="hero-stats-list">
               <li class="hero-stat-item">
-                <span class="hero-stat-value">4–6 分鐘</span>
-                <span class="hero-stat-label">心跳停止後腦部開始缺氧受損的關鍵黃金時間</span>
+                <span class="hero-stat-value">黃金 4 分鐘</span>
+                <span class="hero-stat-label">心跳停止 4 分鐘內立即 CPR，超過 4–6 分鐘腦細胞開始缺氧受損</span>
               </li>
               <li class="hero-stat-item">
                 <span class="hero-stat-value">100–120 次/分</span>
@@ -198,8 +226,8 @@
           </a>
           <a class="quick-nav-card" href="#section-choking" data-quick-target="section-choking">
             <span class="quick-nav-tag">單元二</span>
-            <span class="quick-nav-name">異物梗塞排除法</span>
-            <span class="quick-nav-sub">成人異物梗塞 → 肥胖／孕婦 → 小兒異物梗塞</span>
+            <span class="quick-nav-name">異物哽塞排除法</span>
+            <span class="quick-nav-sub">成人異物哽塞 → 肥胖／孕婦 → 小兒異物哽塞</span>
           </a>
           <a class="quick-nav-card" href="#section-bleeding" data-quick-target="section-bleeding">
             <span class="quick-nav-tag">單元三</span>
@@ -249,7 +277,7 @@
           <span class="section-eyebrow">課堂互動教具</span>
           <h2 class="section-title">CPR 胸部按壓節拍器（100–120 BPM）</h2>
           <p class="section-desc">
-            搭配精準音訊與心跳按壓視覺圓環，協助學員抓準每分鐘 100 至 120 下（預設 110 BPM）的穩定按壓節奏，並自動計數每 30 下循環與耗時。
+            搭配精準音訊與心跳按壓視覺圓環，協助抓準每分鐘 100–120 下（建議 110 BPM）穩定節奏；民眾版 CPR 持續按壓不中斷（每 2 分鐘約 220 下可換手），30 下計數供異物哽塞意識喪失或課堂分組練習參考。
           </p>
         </div>
         <div id="mount-metronome"></div>
@@ -273,17 +301,17 @@
       </div>
     </section>
 
-    <!-- 單元二：異物梗塞排除法 (哈姆立克) -->
+    <!-- 單元二：異物哽塞排除法 (哈姆立克) -->
     <section
       id="section-choking"
       class="content-section slide-section"
       data-slide-id="section-choking"
-      data-slide-title="單元二｜異物梗塞排除法 (哈姆立克)"
+      data-slide-title="單元二｜異物哽塞排除法 (哈姆立克)"
     >
       <div class="container">
         <div id="mount-choking">
           <div class="module-placeholder">
-            <h3>單元二：異物梗塞排除法（哈姆立克）</h3>
+            <h3>單元二：異物哽塞排除法（哈姆立克）</h3>
             <p>教材內容載入中…</p>
           </div>
         </div>
@@ -415,6 +443,7 @@
       <figure class="lightbox-figure">
         <img id="image-lightbox-img" class="lightbox-image" src="" alt="">
         <figcaption id="image-lightbox-caption" class="lightbox-caption"></figcaption>
+        <p class="lightbox-hint">提示：點擊畫面外深色區域或右上角 × 即可返回閱讀</p>
       </figure>
     </div>
   </dialog>

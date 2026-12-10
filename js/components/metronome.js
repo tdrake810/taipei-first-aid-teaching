@@ -36,6 +36,7 @@ export function mountMetronome(containerEl, options = {}) {
 
   instanceCounter += 1;
   const uid = `metronome-${instanceCounter}`;
+  const isCompact = Boolean(options.compact);
   let bpm = Math.min(MAX_BPM, Math.max(MIN_BPM, Number(options.defaultBpm) || DEFAULT_BPM));
   let soundMode = 'crisp'; // 'crisp' | 'thump' | 'mute'
 
@@ -45,6 +46,7 @@ export function mountMetronome(containerEl, options = {}) {
   let schedulerTimer = null;
   let elapsedTimer = null;
   let nextNoteTime = 0;
+  let nextVisualPerfMs = 0;
   let beatInCycle = 0; // 0..30（顯示目前循環第幾下）
   let totalBeats = 0;
   let completedCycles = 0;
@@ -54,9 +56,27 @@ export function mountMetronome(containerEl, options = {}) {
   const cycleLogs = [];
   const pendingUiTimeouts = new Set();
 
+  const historyBlockHtml = isCompact
+    ? `
+      <details class="metronome-history-details">
+        <summary>查看每 30 下循環時間紀錄（標準約 15–18 秒）</summary>
+        <ol class="metronome-history-list" data-role="history-list">
+          <li data-role="history-empty">尚未完成 30 下循環，點擊「開始節拍」或按空白鍵即可計時。</li>
+        </ol>
+      </details>
+    `
+    : `
+      <div class="metronome-history">
+        <strong>每 30 下循環時間紀錄（標準約 15–18 秒）：</strong>
+        <ol class="metronome-history-list" data-role="history-list">
+          <li data-role="history-empty">尚未完成 30 下循環，點擊「開始節拍」即可自動紀錄每次 30 下耗時。</li>
+        </ol>
+      </div>
+    `;
+
   // 渲染 UI 結構
   containerEl.innerHTML = `
-    <div class="metronome" data-metronome-id="${uid}">
+    <div class="metronome${isCompact ? ' metronome--compact' : ''}" data-metronome-id="${uid}">
       <div class="metronome-layout">
         <!-- 左側：視覺心跳按壓圓環與 30 下進度條 -->
         <div class="metronome-visual">
@@ -88,7 +108,7 @@ export function mountMetronome(containerEl, options = {}) {
             <div>
               <h3 style="margin-bottom: 0.15rem;">CPR 按壓節奏控制器</h3>
               <p class="section-desc" style="font-size: var(--text-xs); margin: 0;">
-                標準速率 100–120 次/分（每秒約 2 下），第 1 下與第 30 下提供重音提示
+                標準速率 100–120 次/分（每秒約 2 下），按空白鍵可快速啟停
               </p>
             </div>
             <div class="metronome-bpm-badge" aria-live="polite">
@@ -155,20 +175,14 @@ export function mountMetronome(containerEl, options = {}) {
             </div>
           </div>
 
-          <!-- 循環時間紀錄清單 -->
-          <div class="metronome-history">
-            <strong>每 30 下循環時間紀錄（標準約 15–18 秒）：</strong>
-            <ol class="metronome-history-list" data-role="history-list">
-              <li data-role="history-empty">尚未完成 30 下循環，點擊「開始節拍」即可自動紀錄每次 30 下耗時。</li>
-            </ol>
-          </div>
+          ${historyBlockHtml}
 
-          <!-- 純節拍按壓標準提示 -->
+          <!-- 純節拍按壓標準提示（與民眾版持續壓胸一致） -->
           <div class="metronome-song-tip" role="note">
             <span class="metronome-song-icon" aria-hidden="true">⏱️</span>
             <div>
-              <strong>標準按壓速率：每分鐘 100–120 下（建議 110 BPM，每秒約 2 下）</strong><br>
-              請直接跟隨上方節拍器音訊與視覺圓環維持穩定節奏！記住民眾版高品質口訣：<strong>用力壓（5–6 公分）、快快壓（100–120 次/分）、胸回彈、莫中斷</strong>。
+              <strong>民眾版 CPR 持續按壓不中斷（每 2 分鐘約 220 下可換手）</strong><br>
+              請跟隨音訊與視覺圓環維持 <strong>100–120 次/分（建議 110 BPM）</strong>；口訣：<strong>用力壓（5–6 公分）、快快壓、胸回彈、莫中斷</strong>。30 下計數供異物哽塞意識喪失或課堂分組演練參考。
             </div>
           </div>
         </div>
@@ -195,14 +209,18 @@ export function mountMetronome(containerEl, options = {}) {
   const deltaBtns = Array.from(containerEl.querySelectorAll('[data-bpm-delta]'));
 
   function ensureAudioContext() {
-    if (!audioCtx) {
-      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextCtor) {
-        audioCtx = new AudioContextCtor();
+    try {
+      if (!audioCtx) {
+        const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextCtor) {
+          audioCtx = new AudioContextCtor();
+        }
       }
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch {
+      audioCtx = null;
     }
     return audioCtx;
   }
@@ -321,7 +339,19 @@ export function mountMetronome(containerEl, options = {}) {
   }
 
   function schedulerTick() {
-    if (!isRunning || !audioCtx) return;
+    if (!isRunning) return;
+
+    // 支援無音效裝置純視覺備援（P1-4：沒有 AudioContext 時仍以 performance.now() 穩定驅動視覺圓環）
+    if (!audioCtx) {
+      const nowMs = performance.now();
+      const msPerBeat = (60 / bpm) * 1000;
+      while (nextVisualPerfMs < nowMs + SCHEDULE_AHEAD_SEC * 1000) {
+        beatInCycle = (beatInCycle % CYCLE_TARGET) + 1;
+        scheduleVisualBeat(beatInCycle, nextVisualPerfMs - nowMs);
+        nextVisualPerfMs += msPerBeat;
+      }
+      return;
+    }
 
     while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_SEC) {
       beatInCycle = (beatInCycle % CYCLE_TARGET) + 1;
@@ -379,6 +409,7 @@ export function mountMetronome(containerEl, options = {}) {
     }
 
     nextNoteTime = ctx ? ctx.currentTime + 0.04 : 0;
+    nextVisualPerfMs = startPerfMs + 40;
 
     ringWrap.classList.add('is-running');
     beatCueEl.textContent = '按壓中';
@@ -470,10 +501,43 @@ export function mountMetronome(containerEl, options = {}) {
   };
   window.addEventListener('firstaid:metronome-active', handleExternalStart);
 
+  // 空白鍵（Space）快捷啟停：在節拍器彈窗開啟，或簡報模式停留在節拍器頁時生效
+  const handleSpaceToggle = (event) => {
+    if (event.code !== 'Space' && event.key !== ' ') return;
+    const target = event.target;
+    if (target instanceof Element) {
+      const tag = target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') {
+        return;
+      }
+    }
+
+    const parentDialog = containerEl.closest('dialog');
+    const isInsideOpenDialog = Boolean(parentDialog && parentDialog.open);
+    const parentSlide = containerEl.closest('.slide-section');
+    const isInsideActivePresentationSlide = Boolean(
+      document.body.classList.contains('presentation-mode') &&
+      parentSlide &&
+      parentSlide.classList.contains('is-active-slide') &&
+      !document.querySelector('dialog[open]')
+    );
+
+    if (!isInsideOpenDialog && !isInsideActivePresentationSlide) return;
+
+    event.preventDefault();
+    if (isRunning) {
+      stop();
+    } else {
+      start();
+    }
+  };
+  document.addEventListener('keydown', handleSpaceToggle);
+
   // 分頁切換隱藏時釋放不必要耗能（保留使用者主動控制，不在背景誤觸）
   function destroy() {
     stop();
     window.removeEventListener('firstaid:metronome-active', handleExternalStart);
+    document.removeEventListener('keydown', handleSpaceToggle);
     if (audioCtx && audioCtx.state !== 'closed') {
       audioCtx.close().catch(() => {});
     }

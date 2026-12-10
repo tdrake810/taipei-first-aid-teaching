@@ -3,16 +3,18 @@
  * 導出：initPresentationMode(options)
  *
  * 功能：
- * 1. 切換 body.presentation-mode 大字高對比投影模式
- * 2. 底部浮動翻頁控制列（上一頁／章節快選／進度條／下一頁／結束簡報）
- * 3. 鍵盤左右方向鍵、PageUp/PageDown、Home/End 操作 .slide-section，Esc 結束簡報
- * 4. 全站 A- / A+ 字體縮放（寫入 --user-font-scale 並記憶於 localStorage）
+ * 1. 切換 body.presentation-mode 明亮高對比 16:9 投影模式
+ * 2. 16:9 智慧縮放（設定後排可讀底線 MIN_ZOOM = 0.72；超出或教官主動按 A+ 時改啟用微幅捲動與提示）
+ * 3. 完整計入內層 .fa-table-wrap 等子區塊實際高度，徹底防表格壓扁裁切
+ * 4. 換頁／離開簡報時自動暫停背景 <video> 與 YouTube <iframe>
+ * 5. 底部浮動翻頁控制列（上一頁／下一頁／章節快選／進度條／全螢幕 F／黑屏 B／結束）與鍵盤快捷鍵
  */
 
 const FONT_SCALE_KEY = 'firstaid_user_font_scale';
 const MIN_SCALE = 0.85;
 const MAX_SCALE = 1.45;
 const SCALE_STEP = 0.1;
+const MIN_READABLE_ZOOM = 0.72;
 
 /**
  * 檢查目前焦點是否位於表單輸入元件內，避免干擾打字
@@ -48,6 +50,35 @@ function announce(message) {
 }
 
 /**
+ * 暫停非當前投影片內的本機 <video> 與 YouTube <iframe>，避免換頁後背景繼續出聲（P1-5）
+ * @param {HTMLElement | null} activeSlide
+ */
+function pauseInactiveMedia(activeSlide) {
+  document.querySelectorAll('.slide-section video').forEach((videoEl) => {
+    if (activeSlide && activeSlide.contains(videoEl)) return;
+    if (!videoEl.paused) {
+      try {
+        videoEl.pause();
+      } catch {
+        // 忽略播放控制限制
+      }
+    }
+  });
+
+  document.querySelectorAll('.slide-section iframe[src*="youtube"]').forEach((iframeEl) => {
+    if (activeSlide && activeSlide.contains(iframeEl)) return;
+    try {
+      iframeEl.contentWindow?.postMessage(
+        JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+        '*'
+      );
+    } catch {
+      // 忽略跨網域訊息限制
+    }
+  });
+}
+
+/**
  * 初始化簡報投影模式與字體縮放控制
  */
 export function initPresentationMode() {
@@ -58,6 +89,7 @@ export function initPresentationMode() {
   const fontReadoutEl = document.getElementById('font-scale-readout');
 
   let isPresentationActive = false;
+  let isBlackoutActive = false;
   let currentSlideIndex = 0;
   let fontScale = 1.0;
 
@@ -106,6 +138,9 @@ export function initPresentationMode() {
   if (fontIncBtn) {
     fontIncBtn.addEventListener('click', () => applyFontScale(fontScale + SCALE_STEP, true));
   }
+  if (fontReadoutEl && fontReadoutEl.tagName === 'BUTTON') {
+    fontReadoutEl.addEventListener('click', () => applyFontScale(1.0, true));
+  }
   applyFontScale(fontScale, false);
 
   /**
@@ -114,8 +149,6 @@ export function initPresentationMode() {
    */
   function getSlides() {
     const all = Array.from(document.querySelectorAll('.slide-section'));
-    // 1. 排除任何本身或上層帶有 .is-hidden-by-admin 的區塊
-    // 2. 若外層容器內包含更細緻的子投影片，僅取最底層（leaf）投影片，避免巢狀重複或空殼
     return all.filter(
       (el) => !el.closest('.is-hidden-by-admin') && !el.querySelector('.slide-section')
     );
@@ -164,6 +197,30 @@ export function initPresentationMode() {
     return bestIdx;
   }
 
+  // 建立單頁可捲動提示膠囊
+  const scrollHintEl = document.createElement('div');
+  scrollHintEl.className = 'presentation-scroll-hint no-print';
+  scrollHintEl.setAttribute('aria-hidden', 'true');
+  scrollHintEl.textContent = '↓ 本頁可微幅上下捲動瀏覽完整內容';
+  scrollHintEl.hidden = true;
+  document.body.appendChild(scrollHintEl);
+
+  // 建立演練暫停黑屏覆蓋層（B 鍵 / . 鍵）
+  const blackoutEl = document.createElement('div');
+  blackoutEl.id = 'presentation-blackout';
+  blackoutEl.className = 'presentation-blackout no-print';
+  blackoutEl.setAttribute('role', 'dialog');
+  blackoutEl.setAttribute('aria-label', '投影暫停黑屏模式');
+  blackoutEl.hidden = true;
+  blackoutEl.innerHTML = `
+    <div class="presentation-blackout-box">
+      <p class="presentation-blackout-title">⏸ 現場實作演練・投影暫停黑屏</p>
+      <p class="presentation-blackout-sub">按 B 鍵、Esc 或點擊畫面任意處即可恢復投影片</p>
+    </div>
+  `;
+  blackoutEl.addEventListener('click', () => setBlackout(false));
+  document.body.appendChild(blackoutEl);
+
   // 建立底部浮動翻頁控制列
   const barEl = document.createElement('aside');
   barEl.id = 'presentation-controls';
@@ -200,7 +257,13 @@ export function initPresentationMode() {
       </div>
 
       <div class="presentation-nav-group">
-        <span class="presentation-shortcuts">快速鍵：← / → 換頁・Esc 結束</span>
+        <span class="presentation-shortcuts">←/→ 換頁・F 全螢幕・B 黑屏・M 節拍器・Esc 結束</span>
+        <button type="button" class="btn btn-outline btn-sm" data-role="pres-fullscreen" title="切換全螢幕 (F)">
+          ⛶ 全螢幕
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-role="pres-blackout" title="暫停黑屏 (B)">
+          ⬛ 黑屏
+        </button>
         <button type="button" class="btn btn-outline btn-sm" data-role="pres-exit">
           ✕ 結束投影
         </button>
@@ -211,11 +274,50 @@ export function initPresentationMode() {
 
   const prevBtn = barEl.querySelector('[data-role="pres-prev"]');
   const nextBtn = barEl.querySelector('[data-role="pres-next"]');
+  const fullscreenBtn = barEl.querySelector('[data-role="pres-fullscreen"]');
+  const blackoutBtn = barEl.querySelector('[data-role="pres-blackout"]');
   const exitBtn = barEl.querySelector('[data-role="pres-exit"]');
   const counterEl = barEl.querySelector('[data-role="pres-counter"]');
   const selectEl = barEl.querySelector('[data-role="pres-select"]');
   const progressTrackEl = barEl.querySelector('[data-role="pres-progress"]');
   const progressFillEl = barEl.querySelector('[data-role="pres-fill"]');
+
+  function setBlackout(nextState) {
+    isBlackoutActive = Boolean(nextState) && isPresentationActive;
+    blackoutEl.hidden = !isBlackoutActive;
+    if (blackoutBtn) {
+      blackoutBtn.setAttribute('aria-pressed', String(isBlackoutActive));
+    }
+    if (isBlackoutActive) {
+      announce('已切換至實作演練黑屏模式，按 B 或 Esc 恢復投影');
+    }
+  }
+
+  function syncFullscreenButton() {
+    if (!fullscreenBtn) return;
+    const isFs = Boolean(document.fullscreenElement);
+    fullscreenBtn.textContent = isFs ? '⛶ 離開全螢幕' : '⛶ 全螢幕';
+    fullscreenBtn.setAttribute('aria-pressed', String(isFs));
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen?.();
+      } else {
+        await document.exitFullscreen?.();
+      }
+    } catch {
+      // 部分環境不支援 Fullscreen API 時優雅忽略
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    syncFullscreenButton();
+    if (isPresentationActive) {
+      scheduleFitActiveSlide();
+    }
+  });
 
   function populateSlideSelect(slides) {
     selectEl.innerHTML = '';
@@ -229,6 +331,7 @@ export function initPresentationMode() {
 
   function resetSlideFit(slideEl) {
     if (!slideEl) return;
+    slideEl.classList.remove('is-slide-scrollable');
     Array.from(slideEl.children).forEach((child) => {
       if (child instanceof HTMLElement) {
         child.style.zoom = '';
@@ -236,12 +339,42 @@ export function initPresentationMode() {
     });
   }
 
-  function resetAllSlideFits() {
-    document.querySelectorAll('.slide-section').forEach((el) => resetSlideFit(el));
+  /**
+   * 完整量測投影片內所有可見子區塊（含 .fa-table-wrap 等）的真實高度，徹底避免漏算表格高度（P0-1）
+   * @param {HTMLElement} slideEl
+   * @param {HTMLElement[]} children
+   */
+  function measureSlideContentHeight(slideEl, children) {
+    const cs = getComputedStyle(slideEl);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    let sumChildren = padY;
+
+    children.forEach((child) => {
+      const ccs = getComputedStyle(child);
+      const mt = parseFloat(ccs.marginTop) || 0;
+      const mb = parseFloat(ccs.marginBottom) || 0;
+      const zoom = parseFloat(child.style.zoom || '1') || 1;
+      const trueH = Math.max(child.offsetHeight, child.scrollHeight);
+      sumChildren += (trueH + mt + mb) * zoom;
+    });
+
+    return Math.max(slideEl.scrollHeight, Math.ceil(sumChildren));
+  }
+
+  function updateScrollHintForSlide(slideEl) {
+    if (!isPresentationActive || !slideEl || !slideEl.classList.contains('is-slide-scrollable')) {
+      scrollHintEl.hidden = true;
+      return;
+    }
+    const remaining = slideEl.scrollHeight - slideEl.clientHeight - slideEl.scrollTop;
+    scrollHintEl.hidden = remaining <= 18;
   }
 
   /**
-   * 16:9 單頁零捲動自適應縮放：確保每張投影片在任何螢幕解析度下都能一頁完整呈現，無須上下捲動
+   * 16:9 智慧自適應縮放（P0-1 + P0-2）：
+   * 1. 保底後排可讀縮放下限 MIN_READABLE_ZOOM = 0.72
+   * 2. 當教官主動按 A+（fontScale > 1.0）時，不反向壓縮字級，直接允許微幅捲動
+   * 3. 達下限仍超出時自動啟用 .is-slide-scrollable 並顯示微提示
    */
   let fitTimer = null;
   function fitActiveSlideTo16x9(slideEl) {
@@ -252,6 +385,7 @@ export function initPresentationMode() {
     if (children.length === 0) return;
 
     // 先重設縮放以量測自然高度
+    slideEl.classList.remove('is-slide-scrollable');
     children.forEach((child) => {
       child.style.zoom = '';
     });
@@ -260,30 +394,45 @@ export function initPresentationMode() {
     const boxW = slideEl.clientWidth;
     if (boxH <= 0 || boxW <= 0) return;
 
-    let contentH = slideEl.scrollHeight;
+    let contentH = measureSlideContentHeight(slideEl, children);
     let contentW = slideEl.scrollWidth;
 
     if (contentH <= boxH + 2 && contentW <= boxW + 2) {
+      updateScrollHintForSlide(slideEl);
       return;
     }
 
-    // 第一次估算縮放比（保留 3% 安全留白）
+    // 教官主動按 A+ 放大字體時，尊重放大意圖不反向壓縮，改允許微幅捲動
+    if (fontScale > 1.001) {
+      slideEl.classList.add('is-slide-scrollable');
+      updateScrollHintForSlide(slideEl);
+      return;
+    }
+
+    // 第一次估算縮放比，嚴格守住後排可讀底線 MIN_READABLE_ZOOM = 0.72
     let scale = Math.min(boxH / contentH, boxW / contentW) * 0.96;
-    scale = Math.max(0.42, Math.min(1, Number(scale.toFixed(3))));
+    scale = Math.max(MIN_READABLE_ZOOM, Math.min(1, Number(scale.toFixed(3))));
     children.forEach((child) => {
       child.style.zoom = String(scale);
     });
 
-    // 第二次微調：避免縮放後重排仍有微小超出
-    contentH = slideEl.scrollHeight;
+    // 第二次微調（同樣不低於 MIN_READABLE_ZOOM）
+    contentH = measureSlideContentHeight(slideEl, children);
     contentW = slideEl.scrollWidth;
-    if (contentH > boxH + 2 || contentW > boxW + 2) {
+    if ((contentH > boxH + 2 || contentW > boxW + 2) && scale > MIN_READABLE_ZOOM) {
       const refine = Math.min(boxH / contentH, boxW / contentW) * 0.96;
-      scale = Math.max(0.38, Math.min(scale, Number((scale * refine).toFixed(3))));
+      scale = Math.max(MIN_READABLE_ZOOM, Math.min(scale, Number((scale * refine).toFixed(3))));
       children.forEach((child) => {
         child.style.zoom = String(scale);
       });
+      contentH = measureSlideContentHeight(slideEl, children);
     }
+
+    // 若已達可讀底線 0.72 仍超出畫框，改啟用輕微捲動取代壓成螞蟻字
+    if (contentH > boxH + 4) {
+      slideEl.classList.add('is-slide-scrollable');
+    }
+    updateScrollHintForSlide(slideEl);
   }
 
   function scheduleFitActiveSlide() {
@@ -294,6 +443,19 @@ export function initPresentationMode() {
     window.requestAnimationFrame(() => fitActiveSlideTo16x9(activeSlide));
     clearTimeout(fitTimer);
     fitTimer = window.setTimeout(() => fitActiveSlideTo16x9(activeSlide), 180);
+  }
+
+  let activeSlideScrollHandler = null;
+  let boundScrollSlide = null;
+
+  function bindSlideScrollHint(slideEl) {
+    if (boundScrollSlide && activeSlideScrollHandler) {
+      boundScrollSlide.removeEventListener('scroll', activeSlideScrollHandler);
+    }
+    boundScrollSlide = slideEl;
+    if (!slideEl) return;
+    activeSlideScrollHandler = () => updateScrollHintForSlide(slideEl);
+    slideEl.addEventListener('scroll', activeSlideScrollHandler, { passive: true });
   }
 
   function renderActiveSlide(shouldScrollTop = true) {
@@ -317,6 +479,10 @@ export function initPresentationMode() {
         parent = parent.parentElement?.closest('.slide-section');
       }
     }
+
+    // 自動暫停非當前投影片的背景影片（P1-5）
+    pauseInactiveMedia(activeSlide || null);
+    bindSlideScrollHint(activeSlide || null);
 
     const total = slides.length;
     const humanNum = currentSlideIndex + 1;
@@ -385,16 +551,26 @@ export function initPresentationMode() {
       toggleLabelEl.textContent = '結束簡報模式';
     }
 
+    syncFullscreenButton();
     populateSlideSelect(slides);
     renderActiveSlide(true);
   }
 
   function exit() {
     if (!isPresentationActive) return;
+    setBlackout(false);
     isPresentationActive = false;
 
     const slides = getSlides();
     const targetSlide = slides[currentSlideIndex];
+
+    pauseInactiveMedia(null);
+    bindSlideScrollHint(null);
+    scrollHintEl.hidden = true;
+
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
 
     document.body.classList.remove('presentation-mode');
     barEl.hidden = true;
@@ -413,7 +589,6 @@ export function initPresentationMode() {
       toggleLabelEl.textContent = '課堂簡報模式';
     }
 
-    // 離開簡報模式後平滑捲回當前閱讀的章節，不遺失閱讀脈絡
     if (targetSlide) {
       window.requestAnimationFrame(() => {
         targetSlide.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -437,12 +612,14 @@ export function initPresentationMode() {
   }
   prevBtn.addEventListener('click', prevSlide);
   nextBtn.addEventListener('click', nextSlide);
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+  blackoutBtn.addEventListener('click', () => setBlackout(!isBlackoutActive));
   exitBtn.addEventListener('click', exit);
   selectEl.addEventListener('change', (event) => {
     goToSlide(Number(event.target.value));
   });
 
-  // 視窗縮放、圖片載入或投影片內點擊切換分頁時重新自適應 16:9 零捲動
+  // 視窗縮放、圖片載入或投影片內點擊切換分頁時重新自適應 16:9
   window.addEventListener('resize', () => {
     if (isPresentationActive) scheduleFitActiveSlide();
   });
@@ -462,7 +639,7 @@ export function initPresentationMode() {
     }
   });
 
-  // 綁定頁面上其他 [data-action="toggle-presentation"] 觸發按鈕（如 Hero 區按鈕）
+  // 綁定頁面上其他 [data-action="toggle-presentation"] 觸發按鈕（如 Hero 與手機抽屜）
   document.addEventListener('click', (event) => {
     const trigger = event.target instanceof Element
       ? event.target.closest('[data-action="toggle-presentation"]')
@@ -473,14 +650,23 @@ export function initPresentationMode() {
     }
   });
 
-  // 簡報模式鍵盤快速鍵監聽（← / → / PageUp / PageDown / Home / End / Esc）
+  // 簡報模式鍵盤快速鍵監聽（← / → / PageUp / PageDown / Home / End / F / B / . / M / Esc）
   document.addEventListener('keydown', (event) => {
     if (!isPresentationActive) return;
+
+    // 黑屏模式開啟時，按 B / . / Esc 優先解除黑屏
+    if (isBlackoutActive) {
+      if (event.key === 'Escape' || event.key === 'b' || event.key === 'B' || event.key === '.') {
+        event.preventDefault();
+        setBlackout(false);
+      }
+      return;
+    }
 
     // 若有彈跳視窗開啟，保留 Esc 與鍵盤操作給 dialog 本身
     if (hasOpenDialog()) return;
 
-    // 若正在表單輸入框打字，不攔截左右方向鍵
+    // 若正在表單輸入框打字，不攔截方向鍵與字母快捷鍵
     if (isEditableTarget(event.target)) {
       if (event.key === 'Escape') {
         event.target.blur();
@@ -506,6 +692,22 @@ export function initPresentationMode() {
       case 'End':
         event.preventDefault();
         goToSlide(getSlides().length - 1);
+        break;
+      case 'f':
+      case 'F':
+        event.preventDefault();
+        toggleFullscreen();
+        break;
+      case 'b':
+      case 'B':
+      case '.':
+        event.preventDefault();
+        setBlackout(true);
+        break;
+      case 'm':
+      case 'M':
+        event.preventDefault();
+        document.getElementById('btn-open-metronome')?.click();
         break;
       case 'Escape':
         event.preventDefault();

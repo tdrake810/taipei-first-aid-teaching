@@ -100,24 +100,24 @@ const DEFAULT_BLEEDING_DATA = {
     },
     shock: {
       src: 'assets/slides/bleeding-shock.png',
-      title: '認識失血程度、休克與致命黃金時間',
-      caption: '大出血 2–6 分鐘可能休克致命，遠快於救護車平均 6–8 分鐘抵達時間，必須現場立即止血。'
+      title: '認識失血程度、休克與致命黃金時間（5 公升／4 級進程）',
+      caption: '成人總血量約 5 公升，依失血量分 4 級休克進程：失血達 30–40%（1500–2000 ml）即進入失償性休克、2–6 分鐘恐致命，務必在休克前立即止血！'
     },
     tourniquetSteps: {
       src: 'assets/slides/tourniquet-steps.png',
-      title: '四肢動脈止血帶 4 步驟操作圖解（High and Tight）',
-      caption: '近心端綁高綁緊、避開關節與口袋物品、旋桿朝外旋緊至止血，固定後記錄位置與時間交接 119。'
+      title: '四肢動脈止血帶 4 步驟操作圖解（綁高綁緊）',
+      caption: '近心端（靠近心臟這一側）綁高綁緊、避開關節與口袋物品、旋桿朝外旋緊至止血，固定後記錄時間交接 119，到院前絕不可自行鬆開！'
     },
     tourniquetTiming: {
       src: 'assets/slides/tourniquet-timing.png',
-      title: '實證醫學：止血時機決定生死（PMID: 19106667）',
-      caption: '在休克發生前及早正確施打止血帶，能大幅提升嚴重四肢出血傷患之存活率。'
+      title: '實證數據：休克前止血 90% vs 休克後 10% 存活率',
+      caption: '臨床實證顯示：在休克發生前及早正確施打止血帶，存活率高達 90%；若等到休克後才使用，存活率驟降至 10%！'
     }
   },
   methods: {
     venous: {
       label: '靜脈出血：直接加壓止血',
-      badge: '紗布／乾淨衣物・禁衛生紙・壓 5–10 分鐘',
+      badge: '紗布優先・禁衛生紙・壓 5–10 分鐘',
       rules: [
         {
           title: '首選「紗布」，次選「乾淨衣物或布料」',
@@ -137,15 +137,15 @@ const DEFAULT_BLEEDING_DATA = {
         },
         {
           title: '無骨折時可抬高患肢輔助止血',
-          desc: '確認傷患沒有骨折時，可將出血肢體抬高高於心臟以降低靜脈壓；若疑似骨折則「絕對不可抬高」，以免加重傷害。'
+          desc: '確認傷患沒有骨折時，可將出血肢體抬高高於心臟輔助止血（抬高僅作輔助，過程中切勿放鬆或中斷對傷口的直接加壓）；若疑似骨折則「絕對不可抬高」，以免加重傷害。'
         }
       ]
     },
     tourniquet: {
       label: '四肢動脈大出血：止血帶 4 步驟',
-      badge: '僅限四肢・High and Tight（綁高綁緊）',
+      badge: '僅限四肢・綁高綁緊',
       prepTips: [
-        '綁高綁緊（High and Tight）：套於傷口上方（近心端）',
+        '綁高綁緊（High and Tight）：套於傷口上方之近心端（靠近心臟這一側）',
         '緊急時可直接綁在衣物上，爭取分秒',
         '務必「避開關節處」（手肘、膝蓋無法有效壓閉動脈）',
         '先移除患肢口袋內物品（手機、鑰匙等避免阻礙壓迫或壓傷）'
@@ -153,8 +153,8 @@ const DEFAULT_BLEEDING_DATA = {
       steps: [
         {
           code: '步驟 1',
-          title: '近心端套上並「確實拉緊束帶」',
-          desc: '找到傷口上方（近心端、避開關節並清空口袋物品）套上止血帶，先將束帶用力拉到最緊貼合肢體——第一步束帶拉緊是有效止血的關鍵，不可只靠旋桿硬轉！'
+          title: '近心端（靠近心臟這一側）套上並「確實拉緊束帶」',
+          desc: '找到傷口上方近心端（靠近心臟這一側、避開關節並清空口袋物品）套上止血帶，先將束帶用力拉到最緊貼合肢體——第一步束帶拉緊是有效止血的關鍵，不可只靠旋桿硬轉！'
         },
         {
           code: '步驟 2',
@@ -168,22 +168,25 @@ const DEFAULT_BLEEDING_DATA = {
         },
         {
           code: '步驟 4',
-          title: '固定旋桿、必要時加第 2 條並「交接時間與位置」',
-          desc: '將旋桿穩固卡入固定槽、收妥剩餘束帶；若仍無法止血，可繼續旋緊或於更近心端加上第 2 條止血帶。務必寫下並於 119 到場時清楚交接「打上止血帶的位置與確切時間」！'
+          title: '固定旋桿、記錄時間交接 119（到院前絕不可鬆開）',
+          desc: '將旋桿穩固卡入固定槽、收妥剩餘束帶；若仍無法止血，可繼續旋緊或於更近心端（更靠近心臟處）加上第 2 條止血帶。止血帶綁上止血後，在送達醫院交由醫師處置前，絕對不可自行鬆開或定時放鬆，只需記錄時間並交接 119！'
         }
       ],
+      noReleaseWarning:
+        '止血帶綁上止血後，在送達醫院交由醫師處置前，絕對不可自行鬆開或定時放鬆，只需記錄時間並交接 119！',
       evidence: {
         pmid: 'PMID: 19106667',
         doi: 'DOI: 10.1097/SLA.0b013e31818842ba',
+        journal: 'Kragh et al., Annals of Surgery（國際外科實證研究）',
         summary:
-          '「止血時機，決定生死！」根據發表於國際外科期刊《Annals of Surgery》的創傷實證研究（Kragh et al., PMID: 19106667），在傷患發生休克「之前」及早正確施打止血帶，其存活率遠高於休克發生後才使用止血帶者。'
+          '「止血時機，決定生死！」臨床實證研究顯示：在傷患發生休克「之前」及早正確施打止血帶，存活率高達 90%；若等到休克發生後才使用止血帶，存活率會驟降至 10%！'
       }
     },
     trunkBandage: {
       label: '非四肢／軀幹出血與彈繃三角巾包紮',
-      badge: '軀幹不可用止血帶・持續加壓至 119 接手',
+      badge: '軀幹禁用止血帶・持續加壓',
       trunkWarning:
-        '軀幹與連接部位（脖子、鼠蹊部、腋下、胸腹部）無法且「絕不可使用止血帶」！必須以紗布或乾淨布料持續強力直接加壓，絕不中斷直到 119 救護人員抵達接手。',
+        '軀幹與連接部位（脖子、鼠蹊部（大腿根部）、腋下、胸腹部）無法且「絕不可使用止血帶」！必須以紗布或乾淨布料持續強力直接加壓，絕不中斷直到 119 救護人員抵達接手。',
       bandaging: [
         {
           tool: '彈性繃帶（彈繃）',
@@ -502,7 +505,10 @@ export function mountBleedingModule(containerEl, context = {}) {
 
         <div class="fa-table-wrap fa-mt-md">
           <table class="fa-table">
-            <caption class="fa-table-caption">動脈、靜脈與微血管出血特徵及處置比較</caption>
+            <caption class="fa-table-caption">
+              <span>動脈、靜脈與微血管出血特徵及處置比較</span>
+              <span class="fa-table-scroll-hint">📱 左右滑動查看完整對照</span>
+            </caption>
             <thead>
               <tr>
                 <th scope="col">出血類型</th>
@@ -630,19 +636,30 @@ export function mountBleedingModule(containerEl, context = {}) {
                     .join('')}
                 </ol>
 
+                <div class="fa-callout fa-callout--danger fa-mt-md" role="alert">
+                  <strong>⛔ 絕對禁忌：到院前絕不可自行鬆開止血帶！</strong>
+                  <p class="fa-danger-emphasis">${esc(data.methods.tourniquet.noReleaseWarning)}</p>
+                </div>
+
                 <div class="fa-evidence-box fa-mt-md">
                   <div class="fa-evidence-head">
-                    <span class="fa-badge fa-badge--secondary">實證醫學文獻佐證</span>
-                    <a
-                      href="https://doi.org/10.1097/SLA.0b013e31818842ba"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="fa-evidence-link"
-                    >
-                      ${esc(data.methods.tourniquet.evidence.pmid)} ｜ ${esc(data.methods.tourniquet.evidence.doi)} ↗
-                    </a>
+                    <span class="fa-badge fa-badge--secondary">休克前 90% vs 休克後 10%</span>
                   </div>
                   <p>${esc(data.methods.tourniquet.evidence.summary)}</p>
+                  <details class="fa-evidence-details">
+                    <summary>查看實證醫學文獻出處（PMID / DOI）</summary>
+                    <p class="fa-evidence-ref">
+                      ${esc(data.methods.tourniquet.evidence.journal)}<br />
+                      <a
+                        href="https://doi.org/10.1097/SLA.0b013e31818842ba"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="fa-evidence-link"
+                      >
+                        ${esc(data.methods.tourniquet.evidence.pmid)} ｜ ${esc(data.methods.tourniquet.evidence.doi)} ↗
+                      </a>
+                    </p>
+                  </details>
                 </div>
               </div>
 
@@ -685,14 +702,8 @@ export function mountBleedingModule(containerEl, context = {}) {
       <section class="fa-block slide-section" data-slide-id="bleeding-video" data-slide-title="止血｜官方止血教學影片複習" aria-labelledby="bleeding-heading-4">
         <div class="fa-block-header">
           <span class="fa-kicker">課堂示範與課後複習（臺北市 2026 公版第 52 頁指定）</span>
-          <h3 id="bleeding-heading-4" class="fa-block-title">官方創傷止血與止血帶教學影片（臺北 e 大／臺北市政府消防局）</h3>
-          <p class="fa-block-lead">同時提供內嵌播放與官方 YouTube 直接超連結，方便課堂示範與課後複習。</p>
-        </div>
-
-        <div class="fa-official-links-bar" role="region" aria-label="創傷止血官方影片快速超連結">
-          <a class="fa-btn fa-btn--primary" href="${esc(video.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-            ▶ 另開官方 YouTube：臺北 e 大《創傷初步評估與處置新知》↗
-          </a>
+          <h3 id="bleeding-heading-4" class="fa-block-title">官方創傷止血與止血帶教學影片</h3>
+          <p class="fa-block-lead">臺北 e 大／臺北市政府消防局官方示範，可直接內嵌播放或點影片下方紅鈕另開 YouTube 觀看。</p>
         </div>
 
         <div class="fa-video-slot fa-mt-md" data-video-slot="bleeding"></div>

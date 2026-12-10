@@ -39,7 +39,7 @@ const DEFAULT_CPR_DATA = {
   ],
   chainOfSurvival: [
     { step: 1, title: '儘早求救', detail: '立即撥打 119 啟動緊急醫療網', bystander: true },
-    { step: 2, title: '儘早高品質 CPR', detail: '立刻持續胸外按壓維持腦心灌流', bystander: true },
+    { step: 2, title: '儘早高品質 CPR', detail: '立刻持續胸外按壓，維持腦部與心臟血流', bystander: true },
     { step: 3, title: '儘早 AED 去顫', detail: '快速取得並使用 AED 電擊除顫', bystander: true },
     { step: 4, title: '救護人員接手送醫', detail: '119 救護車到場接手並護送至醫院搶救', bystander: false },
     { step: 5, title: '復甦後醫療照護', detail: '醫院端整合性重症醫療照護', bystander: false },
@@ -60,7 +60,7 @@ const DEFAULT_CPR_DATA = {
       question: '迷思二：用力壓胸把肋骨壓斷怎麼辦？',
       verdict: '肋骨骨折遠比不上死亡，絕對不能停！',
       answer:
-        '按壓胸部正中央（兩乳頭連線中點之胸骨）需足夠力道才能擠壓心臟，過程中肋軟骨斷裂相當常見。斷裂的肋骨不會刺穿內臟，病人存活出院後會自行復原；一旦放棄按壓即等同終止生命。'
+        '按壓胸部正中央（兩乳頭連線中點之胸骨）需足夠力道才能擠壓心臟，過程中肋軟骨斷裂相當常見。正確按壓胸骨正中央時，肋軟骨斷裂極少傷及內臟，病人存活出院後可自行復原；一旦放棄按壓即等同終止生命。'
     },
     {
       id: 'alive',
@@ -161,7 +161,7 @@ const DEFAULT_CPR_DATA = {
     {
       key: '貼',
       title: '貼妥電擊貼片',
-      desc: '右上貼片貼於「右胸前鎖骨下方」；左下貼片貼於「左乳房外側，貼片中線須對齊左腋中線」。女性不需移除內衣，稍微調整使貼片服貼皮膚即可。'
+      desc: '右上貼片貼於「右胸前鎖骨下方」；左下貼片貼於「左乳房外側，貼片中線須對齊左腋中線（左腋窩正下方側邊）」。現場快答：胸口潮濕先擦乾、避開明顯隆起之心律調節器與藥貼、女性不需移除內衣（微調位置服貼皮膚即可）。'
     },
     { key: '插', title: '確認插頭插入', desc: '確認貼片導線插頭已穩固插入主機插孔（部分機型為預先接妥）。' },
     {
@@ -187,26 +187,28 @@ const DEFAULT_CPR_DATA = {
   pediatricSection: {
     child: {
       title: '兒童 CPR（1 歲至青春期）',
-      badge: '單手或雙手掌根按壓',
+      badge: '單手或雙手掌根',
       points: [
+        '評估呼吸與求救：將手放在兒童腹部（肚子）感受起伏並觀察胸腹；無正常呼吸時，直接用自己手機撥打 119 並開啟擴音。',
         '按壓位置：兩乳頭連線正中間之胸骨。',
         '按壓手法：依兒童體型以「單手掌根」或「雙手交疊掌根」垂直下壓。',
-        '按壓深度與速率：約胸廓前後徑 1/3（約 5 公分），每分鐘 100–120 次（每秒約 2 下）。'
+        '按壓深度與速率：約胸廓厚度 1/3（約 5 公分），每分鐘 100–120 次（每秒約 2 下）。'
       ]
     },
     infant: {
       title: '嬰兒 CPR（未滿 1 歲）',
-      badge: '最新指引已取消雙手指法！',
+      badge: '已取消雙手指法',
       points: [
-        '確認意識：輕拍嬰兒腳掌（足底）並大聲呼喚，切勿劇烈搖晃嬰兒。',
+        '確認意識與呼吸：輕拍嬰兒腳掌（足底）並大聲呼喚，切勿劇烈搖晃；將手放在嬰兒腹部（肚子）感受起伏並觀察胸腹。',
+        '手機開擴音打 119：確認無正常呼吸時，直接用自己手機撥打 119 並開啟擴音（不必離開嬰兒身旁），一邊聽 119 線上指導一邊壓胸。',
         '按壓位置：兩乳頭連線中點「正下方」胸骨（避開胸骨最下緣）。',
         '最新 AHA 按壓手法：首選「雙拇指環抱胸廓法」；若單人無法環抱胸廓，改用「單手掌根按壓法」（已正式取消雙手指／兩指法）。',
-        '按壓深度與速率：約胸廓前後徑 1/3（約 4 公分），每分鐘 100–120 次、每次完全回彈。'
+        '按壓深度與速率：約胸廓厚度 1/3（約 4 公分），每分鐘 100–120 次、每次完全回彈。'
       ]
     },
     aedRule: {
       title: '兒童與嬰兒 AED「前後貼法」要訣',
-      desc: '優先使用兒科貼片或兒童能量衰減鑰匙；若現場僅有一般成人貼片，兒童／嬰兒胸口面積較小、貼片絕不可互相重疊，請改採「前胸正中央 ＋ 後背兩肩胛骨之間」的前後貼法，並依語音指示操作。'
+      desc: '優先使用兒科貼片或兒童能量衰減鑰匙；若現場僅有一般成人貼片，兒童／嬰兒胸口面積較小、貼片絕不可互相重疊，請改採「前胸正中央 ＋ 後背兩肩胛骨之間」的前後貼法（可對照上方 AED 人體貼片右圖示意），並依語音指示操作。'
     }
   },
   slides: {
@@ -227,8 +229,8 @@ const DEFAULT_CPR_DATA = {
     },
     aedHuman: {
       src: 'assets/slides/aed-pads-human.png',
-      title: 'AED 人體電擊貼片正確黏貼位置',
-      caption: '右上貼片貼於右胸前鎖骨下方；左下貼片貼於左乳房外側並對齊左腋中線（女性免脫內衣，微調即可）。'
+      title: 'AED 人體電擊貼片位置（左：成人／右：兒童前後貼法）',
+      caption: '左圖成人：右上貼右胸前鎖骨下、左下貼左乳外側對齊左腋中線（左腋窩正下方側邊），胸口潮濕先擦乾並避開心律調節器與藥貼；右圖兒童／嬰兒：胸口較小時改採前胸正中央＋後背兩肩胛骨間的前後貼法。'
     },
     pediatric: {
       src: 'assets/slides/cpr-pediatric.png',
@@ -482,6 +484,11 @@ export function mountCprModule(containerEl, context = {}) {
           <div class="fa-source-chips">
             ${data.sources.map((s) => `<span class="fa-chip">教材依據：${esc(s)}</span>`).join('')}
           </div>
+          <div class="fa-unit-quick-jump fa-mt-sm">
+            <a class="fa-btn fa-btn--outline fa-btn--compact" href="#cpr-pediatric-anchor">
+              👶 家長／保母複習：跳至小兒篇 ↓
+            </a>
+          </div>
         </header>
 
         <div class="fa-callout fa-callout--secondary">
@@ -508,7 +515,7 @@ export function mountCprModule(containerEl, context = {}) {
         <div class="fa-chain-box">
           <div class="fa-chain-head">
             <h3 class="fa-subheading">OHCA 院外心跳停止「生命之鏈 6 環」</h3>
-            <span class="fa-badge fa-badge--danger">前 3 環靠現場民眾執行，決定存活關鍵！</span>
+            <span class="fa-badge fa-badge--danger">前 3 環靠現場民眾執行</span>
           </div>
 
           <div class="fa-media-split">
@@ -710,16 +717,7 @@ export function mountCprModule(containerEl, context = {}) {
         <div class="fa-block-header">
           <span class="fa-kicker">成人篇影音示範（臺北市 2026 公版 × 內政部消防署）</span>
           <h3 id="cpr-heading-5" class="fa-block-title">官方 CPR＋AED 與 DA-CPR 教學影片</h3>
-          <p class="fa-block-lead">同時提供內嵌播放與官方 YouTube 直接超連結，課堂投影或手機課後複習皆可一鍵開啟。</p>
-        </div>
-
-        <div class="fa-official-links-bar" role="region" aria-label="CPR 官方 YouTube 影片快速超連結">
-          <a class="fa-btn fa-btn--primary" href="${esc(video.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-            ▶ 另開官方 YouTube：民眾版 CPR＋AED（公版第 27 頁）↗
-          </a>
-          <a class="fa-btn fa-btn--secondary" href="${esc(daCprVideo.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-            ▶ 另開官方 YouTube：內政部消防署 DA-CPR 線上指導 ↗
-          </a>
+          <p class="fa-block-lead">下方兩支官方影片皆可直接內嵌播放，亦可點擊各播放器下方紅色按鈕另開 YouTube 觀看。</p>
         </div>
 
         <div class="fa-video-dual-grid fa-mt-md">
@@ -729,11 +727,11 @@ export function mountCprModule(containerEl, context = {}) {
       </section>
 
       <!-- ⑥ 獨立延伸章節：小兒與嬰兒 CPR（成人教學結束後呈現） -->
-      <section class="fa-block slide-section" data-slide-id="cpr-pediatric" data-slide-title="CPR｜小兒與嬰兒 CPR（最新 AHA 指引）" aria-labelledby="cpr-heading-6">
+      <section id="cpr-pediatric-anchor" class="fa-block slide-section" data-slide-id="cpr-pediatric" data-slide-title="CPR｜小兒與嬰兒 CPR（最新 AHA 指引）" aria-labelledby="cpr-heading-6">
         <div class="fa-block-header">
           <span class="fa-kicker">獨立延伸單元・小兒與嬰兒民眾版 CPR（2025/2026 最新指引）</span>
-          <h3 id="cpr-heading-6" class="fa-block-title">小兒與嬰兒 CPR：兒童單雙手按壓、嬰兒雙拇指環抱與 AED 前後貼法</h3>
-          <p class="fa-block-lead">熟悉成人 CPR 之後，針對兒童與未滿 1 歲嬰兒只需記住按壓手法、深度與 AED 貼片差異即可快速套用。</p>
+          <h3 id="cpr-heading-6" class="fa-block-title">小兒與嬰兒 CPR（最新 AHA 指引）</h3>
+          <p class="fa-block-lead">熟悉成人流程後，只需掌握兒童單雙手按壓、嬰兒雙拇指環抱／單手掌根與 AED 前後貼法差異即可。</p>
         </div>
 
         <div class="fa-callout fa-callout--danger">
@@ -779,7 +777,10 @@ export function mountCprModule(containerEl, context = {}) {
 
         <div class="fa-table-wrap fa-mt-md">
           <table class="fa-table">
-            <caption class="fa-table-caption">民眾版成人、兒童與嬰兒 CPR 核心差異速查表</caption>
+            <caption class="fa-table-caption">
+              <span>民眾版成人、兒童與嬰兒 CPR 核心差異速查表</span>
+              <span class="fa-table-scroll-hint">📱 左右滑動查看完整對照</span>
+            </caption>
             <thead>
               <tr>
                 <th scope="col">比較項目</th>
@@ -809,7 +810,7 @@ export function mountCprModule(containerEl, context = {}) {
               </tr>
               <tr>
                 <th scope="row">AED 貼片</th>
-                <td>右上鎖骨下 ＋ 左乳外側腋中線</td>
+                <td>右上鎖骨下 ＋ 左乳外側腋中線（左腋窩正下方側邊）</td>
                 <td colspan="2">優先用兒科貼片；若僅有成人貼片且易重疊，改採<strong>「前胸＋後背」前後貼法</strong></td>
               </tr>
             </tbody>

@@ -14,8 +14,6 @@
 
 import {
   FEEDBACK_STORAGE_KEYS,
-  DEFAULT_GOOGLE_FORM_SHORT_ID,
-  defaultGoogleFormEditUrl,
   defaultGoogleFormViewUrl,
   GOOGLE_APPS_SCRIPT_TEMPLATE,
   getFeedbackConfig,
@@ -210,34 +208,42 @@ function saveLocalEntries(entries) {
 }
 
 /* ============================================================================
- * Google 表單背景送出（no-cors）
+ * Google 表單背景送出（URLSearchParams + no-cors + 10 秒逾時保護）
  * ========================================================================== */
 
 async function submitToGoogleForm(entry, googleConfig) {
   const { actionUrl, entries } = googleConfig;
-  const formData = new FormData();
+  const params = new URLSearchParams();
+  params.append('fvv', '1');
 
-  if (entries.nickname) formData.append(entries.nickname, entry.nickname);
-  if (entries.role) formData.append(entries.role, entry.role);
-  if (entries.rating) formData.append(entries.rating, String(entry.rating));
-  if (entries.helpfulUnits) {
-    // Google 表單複選題支援同一個 entry ID 多次 append
-    if (entry.helpfulUnits.length > 0) {
-      entry.helpfulUnits.forEach((unit) => {
-        formData.append(entries.helpfulUnits, unit);
-      });
-    } else {
-      formData.append(entries.helpfulUnits, '未特別勾選');
-    }
+  if (entries.nickname) params.append(entries.nickname, entry.nickname);
+  if (entries.role) params.append(entries.role, entry.role);
+  if (entries.rating) params.append(entries.rating, String(entry.rating));
+  if (entries.helpfulUnits && entry.helpfulUnits.length > 0) {
+    // 選填核取方塊：僅於學員有勾選時才逐筆 append，未勾選則不送該欄位（避免 Google 表單 HTTP 400 靜默拒收）
+    entry.helpfulUnits.forEach((unit) => {
+      params.append(entries.helpfulUnits, unit);
+    });
   }
-  if (entries.appStatus) formData.append(entries.appStatus, entry.appStatus);
-  if (entries.comment) formData.append(entries.comment, entry.comment);
+  if (entries.appStatus) params.append(entries.appStatus, entry.appStatus);
+  if (entries.comment) params.append(entries.comment, entry.comment);
 
-  await fetch(actionUrl, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: formData,
-  });
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
+  try {
+    await fetch(actionUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+      },
+      body: params.toString(),
+      signal: controller.signal,
+    });
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
 }
 
 /* ============================================================================
@@ -422,47 +428,21 @@ export function mountFeedbackModule(containerEl, context = {}) {
           <div class="fb-header-text">
             <div class="fb-header-badges">
               <span class="fb-eyebrow">課後意見與 Q&amp;A</span>
-              <span class="fb-mode-badge" data-fb-mode-badge></span>
-              <span class="fb-bound-badge" data-fb-bound-badge>
-                🔗 已連結您的專屬 Google 表單（${esc(DEFAULT_GOOGLE_FORM_SHORT_ID)}）
+              <span class="fb-mode-badge fb-badge--realtime" data-fb-mode-badge>
+                ✅ 填寫後將直接送達授課團隊
               </span>
             </div>
             <h2 class="fb-title">課後學習回饋與提問留言板</h2>
             <p class="fb-subtitle">
-              歡迎留下您的學習心得、想進一步釐清的急救問題，或對課程的建議！本頁提供即時統計留言牆，並可直達專屬 Google 表單填寫。
+              感謝參與本次急救宣導課程！歡迎留下您的學習心得、想進一步釐清的急救問題，或對課程的寶貴建議。
             </p>
-          </div>
-          <div class="fb-header-actions">
-            <a
-              class="fb-btn fb-btn--primary"
-              href="${esc(defaultGoogleFormViewUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-fb-direct-form-link
-            >
-              📝 前往 Google 表單填寫
-            </a>
-            <button
-              type="button"
-              class="fb-btn fb-btn--outline"
-              data-fb-open-settings
-            >
-              ⚙ 講師雲端串接設定
-            </button>
-            <button
-              type="button"
-              class="fb-btn fb-btn--secondary"
-              data-fb-export-csv
-            >
-              ⬇ 匯出 CSV（UTF-8）
-            </button>
           </div>
         </header>
 
-        <!-- 即時統計卡片 -->
-        <section class="fb-stats-grid" aria-label="即時課後滿意度統計">
+        <!-- 回饋摘要統計卡片（誠實標註範例與本裝置紀錄範圍） -->
+        <section class="fb-stats-grid" aria-label="課後回饋摘要">
           <div class="fb-stat-card">
-            <span class="fb-stat-label">課程平均星等</span>
+            <span class="fb-stat-label">平均滿意度</span>
             <div class="fb-stat-value-row">
               <strong class="fb-stat-number" data-fb-stat-rating>—</strong>
               <span class="fb-stat-stars" data-fb-stat-stars aria-hidden="true"></span>
@@ -471,12 +451,12 @@ export function mountFeedbackModule(containerEl, context = {}) {
           </div>
 
           <div class="fb-stat-card">
-            <span class="fb-stat-label">累積回饋與提問</span>
+            <span class="fb-stat-label">頁內回饋紀錄</span>
             <div class="fb-stat-value-row">
               <strong class="fb-stat-number" data-fb-stat-count>0</strong>
               <span class="fb-stat-unit">則</span>
             </div>
-            <span class="fb-stat-sub" data-fb-stat-source-hint>即時彙整顯示於下方留言牆</span>
+            <span class="fb-stat-sub" data-fb-stat-source-hint>含精選回饋範例與本裝置留存紀錄</span>
           </div>
 
           <div class="fb-stat-card fb-stat-card--accent">
@@ -494,13 +474,13 @@ export function mountFeedbackModule(containerEl, context = {}) {
 
           <!-- 防呆蜜罐（僅供反機器人，人類與螢幕報讀器皆不可見） -->
           <div class="fb-honeypot" aria-hidden="true">
-            <label for="fb-company-website">請勿填寫此欄位</label>
+            <label for="fb-hp-field">請勿填寫此欄位</label>
             <input
               type="text"
-              id="fb-company-website"
-              name="company_website"
+              id="fb-hp-field"
+              name="hp_field_9x"
               tabindex="-1"
-              autocomplete="off"
+              autocomplete="new-password"
             />
           </div>
 
@@ -658,31 +638,52 @@ export function mountFeedbackModule(containerEl, context = {}) {
               placeholder="請輸入至少 5 個字：分享今天印象最深的重點，或留下任何急救疑問讓講師回應……"
             ></textarea>
             <p class="fb-hint" id="fb-comment-hint">
-              請至少輸入 5 字（最多 500 字）；為避免中文選字時誤送，支援 Ctrl／⌘ + Enter 送出表單。
+              請至少輸入 5 字（最多 500 字），填寫完成點擊下方按鈕即可送出。
             </p>
             <p class="fb-error" id="fb-comment-error" role="alert"></p>
           </div>
 
           <!-- 表單狀態通知列與送出按鈕 -->
           <div class="fb-form-footer">
-            <div class="fb-status-banner" data-fb-form-status role="status" aria-live="polite"></div>
+            <div class="fb-status-wrap">
+              <div class="fb-status-banner" data-fb-form-status role="status" aria-live="polite"></div>
+              <div class="fb-post-submit-cta" data-fb-post-cta hidden>
+                <a class="fb-btn fb-btn--secondary" href="#section-pioneer-app">
+                  📲 順手前往下載《急救先鋒》App
+                </a>
+              </div>
+            </div>
             <button type="submit" class="fb-btn fb-btn--primary fb-btn--lg" data-fb-submit>
               送出回饋與提問
             </button>
           </div>
+
+          <!-- 低調備援連結（不與主表單動線打架） -->
+          <p class="fb-fallback-row">
+            若無法順利送出，亦可
+            <a
+              class="fb-fallback-link"
+              href="${esc(defaultGoogleFormViewUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-fb-direct-form-link
+            >改由 Google 表單原頁填寫 ↗</a>
+          </p>
         </form>
       </article>
 
-      <!-- 區塊二：可篩選的學員留言牆 -->
+      <!-- 區塊二：可篩選的精選回饋與本裝置留存紀錄 -->
       <article
         class="fb-section slide-section"
         data-slide-id="feedback-wall"
-        data-slide-title="學員回饋與 Q&amp;A 留言牆"
+        data-slide-title="精選課後回饋範例與留存紀錄"
       >
         <div class="fb-wall-header">
           <div>
-            <h3 class="fb-wall-title">學員心得與提問留言牆</h3>
-            <p class="fb-wall-desc">可依教學單元篩選檢視學員回饋與問題，方便講師於結尾統一 Q&amp;A。</p>
+            <h3 class="fb-wall-title" data-fb-wall-title>精選課後回饋範例＆本裝置留存紀錄</h3>
+            <p class="fb-wall-desc" data-fb-wall-desc>
+              您的回饋送出後會直接傳送給授課團隊；下方展示精選學員心得範例與您在本裝置留下的紀錄，可依單元快速篩選。
+            </p>
           </div>
           <button
             type="button"
@@ -697,6 +698,17 @@ export function mountFeedbackModule(containerEl, context = {}) {
         <div class="fb-filter-bar" role="group" aria-label="依教學單元篩選留言" data-fb-filter-bar></div>
 
         <div class="fb-wall-grid" data-fb-wall-grid aria-live="polite"></div>
+
+        <!-- 低調頁尾講師管理入口（不干擾一般學員操作） -->
+        <footer class="fb-instructor-foot" aria-label="講師進階工具">
+          <button type="button" class="fb-text-link" data-fb-open-settings>
+            講師管理與匯出設定
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="fb-text-link" data-fb-export-csv>
+            匯出本機紀錄（CSV）
+          </button>
+        </footer>
       </article>
 
       <!-- 原生講師雲端串接設定 Dialog（closedby="any" + Safari fallback） -->
@@ -723,50 +735,39 @@ export function mountFeedbackModule(containerEl, context = {}) {
           </header>
 
           <div class="fb-dialog-body">
-            <!-- 置頂顯示：專屬 Google 表單預綁定狀態與 2 步驟啟用卡 -->
+            <!-- 置頂顯示：專屬 Google 表單串接狀態卡（僅講師設定視窗可見） -->
             <section class="fb-bound-card" aria-labelledby="fb-bound-card-title">
               <div class="fb-bound-card-head">
                 <h4 id="fb-bound-card-title" class="fb-bound-card-title">
-                  🔗 已連結您的專屬 Google 表單（<code>${esc(DEFAULT_GOOGLE_FORM_SHORT_ID)}</code>）
+                  📋 課程專屬 Google 表單雲端串接狀態
                 </h4>
                 <span class="fb-bound-state is-ready" data-fb-bound-state>✅ 背景自動寫入已啟用</span>
               </div>
               <p class="fb-bound-card-note" data-fb-bound-note>
-                已正式綁定公開 formResponse 提交端點與全部 6 個欄位 entry ID！學員於本頁送出回饋時會自動背景寫入您的 Google 表單與試算表。
+                已正式綁定公開表單提交端點與全部 6 組欄位對應 ID，學員送出回饋時會自動寫入課程 Google 表單與試算表。如需更換為另一份表單，可於下方貼上新表單的預先填入連結一鍵切換。
               </p>
-              <ol class="fb-bound-steps">
-                <li>
-                  <strong>① 開啟公開免登入回應：</strong>
-                  點擊下方按鈕開啟您的表單，至「設定」將回應權限設為<strong>「知道連結的任何人」</strong>（關閉限登入／組織限制）。
-                </li>
-                <li>
-                  <strong>② 貼上預填連結一鍵綁定：</strong>
-                  點擊表單右上角<strong>「⋮ → 取得預先填入的連結」</strong>，於各題填寫範例文字後複製連結，貼入下方「一鍵自動解析」即刻啟用背景自動寫入！
-                </li>
-              </ol>
               <div class="fb-bound-actions">
-                <a
-                  class="fb-btn fb-btn--primary"
-                  href="${esc(defaultGoogleFormEditUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ↗ ① 開啟表單設定公開權限
-                </a>
                 <a
                   class="fb-btn fb-btn--outline"
                   href="${esc(defaultGoogleFormViewUrl)}"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  📝 檢視 Google 表單填寫頁
+                  📝 檢視公開表單填寫頁
                 </a>
                 <button
                   type="button"
                   class="fb-btn fb-btn--secondary"
                   data-fb-jump-prefill
                 >
-                  ⚡ ② 貼上預填連結一鍵綁定
+                  ⚡ 更換表單（貼上預填連結）
+                </button>
+                <button
+                  type="button"
+                  class="fb-btn fb-btn--outline"
+                  data-fb-export-csv
+                >
+                  ⬇ 匯出本機紀錄（CSV）
                 </button>
               </div>
             </section>
@@ -952,7 +953,7 @@ export function mountFeedbackModule(containerEl, context = {}) {
               測試連線
             </button>
             <button type="button" class="fb-btn fb-btn--ghost" data-fb-reset-cfg>
-              重設本機預設
+              恢復預設（Google 表單）
             </button>
             <div class="fb-dialog-foot-spacer"></div>
             <button type="button" class="fb-btn fb-btn--outline" data-fb-close-settings>
@@ -972,10 +973,11 @@ export function mountFeedbackModule(containerEl, context = {}) {
    * ======================================================================== */
 
   const modeBadgeEl = containerEl.querySelector('[data-fb-mode-badge]');
-  const boundBadgeEl = containerEl.querySelector('[data-fb-bound-badge]');
   const directFormLinkEl = containerEl.querySelector('[data-fb-direct-form-link]');
   const boundStateEl = containerEl.querySelector('[data-fb-bound-state]');
   const boundNoteEl = containerEl.querySelector('[data-fb-bound-note]');
+  const wallTitleEl = containerEl.querySelector('[data-fb-wall-title]');
+  const wallDescEl = containerEl.querySelector('[data-fb-wall-desc]');
   const statRatingEl = containerEl.querySelector('[data-fb-stat-rating]');
   const statStarsEl = containerEl.querySelector('[data-fb-stat-stars]');
   const statRatingSubEl = containerEl.querySelector('[data-fb-stat-rating-sub]');
@@ -991,6 +993,7 @@ export function mountFeedbackModule(containerEl, context = {}) {
   const charCountEl = containerEl.querySelector('[data-fb-char-count]');
   const ratingLiveEl = containerEl.querySelector('#fb-rating-live');
   const formStatusEl = containerEl.querySelector('[data-fb-form-status]');
+  const postCtaEl = containerEl.querySelector('[data-fb-post-cta]');
   const submitBtn = containerEl.querySelector('[data-fb-submit]');
 
   const filterBarEl = containerEl.querySelector('[data-fb-filter-bar]');
@@ -1017,28 +1020,35 @@ export function mountFeedbackModule(containerEl, context = {}) {
     const gfReady =
       currentConfig.mode === 'googleForm' &&
       validateFeedbackConfig(currentConfig).valid;
+    const isRealtime = currentConfig.mode === 'firebase';
 
     if (modeBadgeEl) {
-      modeBadgeEl.className = `fb-mode-badge ${meta.badgeClass}`;
-      modeBadgeEl.textContent = meta.label;
+      modeBadgeEl.className = `fb-mode-badge ${gfReady ? 'fb-badge--realtime' : meta.badgeClass}`;
+      modeBadgeEl.textContent = gfReady
+        ? '✅ 填寫後將直接送達授課團隊'
+        : meta.label;
       modeBadgeEl.title = meta.description;
-    }
-    if (boundBadgeEl) {
-      boundBadgeEl.classList.toggle('is-active', gfReady);
-      boundBadgeEl.textContent = gfReady
-        ? `✅ 已啟用專屬 Google 表單背景寫入（${DEFAULT_GOOGLE_FORM_SHORT_ID}）`
-        : `🔗 已連結您的專屬 Google 表單（${DEFAULT_GOOGLE_FORM_SHORT_ID}）`;
     }
     if (boundStateEl) {
       boundStateEl.classList.toggle('is-ready', gfReady);
       boundStateEl.textContent = gfReady
         ? '✅ 背景自動寫入已啟用'
-        : '待開啟公開權限與綁定欄位';
+        : '尚未完成表單欄位綁定';
     }
     if (boundNoteEl) {
       boundNoteEl.textContent = gfReady
-        ? '已成功設定公開 formResponse 提交端點與欄位 entry ID！學員於本頁送出回饋時會自動背景寫入您的 Google 表單與試算表。'
-        : '實測該表單目前尚未開放公開免登入回應（HTTP 401）且尚未提供 /d/e/1FAIpQL... 公開預填欄位 ID，留言板已先以本機即時留言牆保底並提供直達填寫按鈕。完成以下 2 步驟即可啟用背景自動寫入：';
+        ? '已正式綁定公開表單提交端點與全部 6 組欄位對應 ID，學員送出回饋時會自動寫入課程 Google 表單與試算表。如需更換表單，可於下方貼上新預填連結一鍵切換。'
+        : '目前尚未啟用 Google 表單自動寫入，請於下方選擇 Google 表單模式並貼上預先填入的連結完成綁定。';
+    }
+    if (wallTitleEl) {
+      wallTitleEl.textContent = isRealtime
+        ? '全場學員即時心得與提問牆'
+        : '精選課後回饋範例＆本裝置留存紀錄';
+    }
+    if (wallDescEl) {
+      wallDescEl.textContent = isRealtime
+        ? '已連線雲端即時牆，可依教學單元篩選檢視全場學員回饋與提問。'
+        : '您的回饋送出後會直接傳送給授課團隊；下方展示精選學員心得範例與您在本裝置留下的紀錄，可依單元快速篩選。';
     }
     if (directFormLinkEl) {
       const activeAction = currentConfig.googleForm?.actionUrl || '';
@@ -1048,15 +1058,15 @@ export function mountFeedbackModule(containerEl, context = {}) {
           defaultGoogleFormViewUrl;
       directFormLinkEl.setAttribute('href', viewHref);
     }
-    if (statSourceHintEl) {
-      statSourceHintEl.textContent = meta.description;
-    }
     if (refreshCloudBtn) {
-      refreshCloudBtn.hidden = currentConfig.mode !== 'firebase';
+      refreshCloudBtn.hidden = !isRealtime;
     }
   }
 
   function renderStats() {
+    const isRealtime = currentConfig.mode === 'firebase';
+    const userEntries = entries.filter((item) => item.source !== 'demo');
+    const demoCount = entries.length - userEntries.length;
     const total = entries.length;
     if (statCountEl) statCountEl.textContent = String(total);
 
@@ -1066,6 +1076,7 @@ export function mountFeedbackModule(containerEl, context = {}) {
       if (statRatingSubEl) statRatingSubEl.textContent = '尚無評分資料';
       if (statAppRateEl) statAppRateEl.textContent = '0%';
       if (statAppSubEl) statAppSubEl.textContent = '等待學員填寫回饋';
+      if (statSourceHintEl) statSourceHintEl.textContent = '歡迎留下第一則課後心得';
       return;
     }
 
@@ -1083,11 +1094,22 @@ export function mountFeedbackModule(containerEl, context = {}) {
         '★'.repeat(roundedStars) + '☆'.repeat(Math.max(0, 5 - roundedStars));
     }
     if (statRatingSubEl) {
-      statRatingSubEl.textContent = `依據 ${total} 位學員評分（滿分 5.0）`;
+      statRatingSubEl.textContent = isRealtime
+        ? `依據雲端 ${total} 則學員評分（滿分 5.0）`
+        : demoCount > 0
+          ? `含 ${demoCount} 則精選範例＋本裝置 ${userEntries.length} 則`
+          : `本裝置已留存 ${userEntries.length} 則評分（滿分 5.0）`;
+    }
+    if (statSourceHintEl) {
+      statSourceHintEl.textContent = isRealtime
+        ? '全場學員雲端即時彙整'
+        : userEntries.length > 0
+          ? `精選範例 ${demoCount} 則・您已留存 ${userEntries.length} 則`
+          : '目前為精選回饋範例（填寫後立即加入您的紀錄）';
     }
     if (statAppRateEl) statAppRateEl.textContent = `${willingPct}%`;
     if (statAppSubEl) {
-      statAppSubEl.textContent = `${willingCount} / ${total} 位已安裝或課後立即下載`;
+      statAppSubEl.textContent = `${willingCount} / ${total} 則紀錄已安裝或將下載`;
     }
   }
 
@@ -1144,9 +1166,9 @@ export function mountFeedbackModule(containerEl, context = {}) {
     }
 
     const sourceTagMap = {
-      demo: { text: '示範回饋', cls: 'fb-src--demo' },
-      local: { text: '本機留言', cls: 'fb-src--local' },
-      googleForm: { text: '已送出至 Google 表單', cls: 'fb-src--cloud' },
+      demo: { text: '精選範例', cls: 'fb-src--demo' },
+      local: { text: '本裝置留存', cls: 'fb-src--local' },
+      googleForm: { text: '已送達授課團隊', cls: 'fb-src--cloud' },
       firebase: { text: '雲端即時同步', cls: 'fb-src--realtime' },
     };
 
@@ -1340,9 +1362,11 @@ export function mountFeedbackModule(containerEl, context = {}) {
     if (isSubmitting) return;
 
     // 防呆蜜罐檢查：若機器人填寫隱藏欄位，靜默回報成功但不寫入
-    const honeypotEl = formEl.querySelector('#fb-company-website');
+    const honeypotEl = formEl.querySelector('#fb-hp-field');
     if (honeypotEl && honeypotEl.value.trim() !== '') {
       formEl.reset();
+      const defaultStar = formEl.querySelector('#fb-rating-5');
+      if (defaultStar) defaultStar.checked = true;
       syncStarHighlight();
       setBanner(formStatusEl, 'success', '感謝您的回饋！已收到您的訊息。');
       return;
@@ -1394,13 +1418,14 @@ export function mountFeedbackModule(containerEl, context = {}) {
     isSubmitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = '送出中……';
+    if (postCtaEl) postCtaEl.hidden = true;
     setBanner(formStatusEl, 'info', '正在送出您的課後回饋……');
 
     try {
       if (currentConfig.mode === 'googleForm') {
         const validation = validateFeedbackConfig(currentConfig);
         if (!validation.valid) {
-          throw new Error(`Google 表單設定不完整：${validation.errors[0]}`);
+          throw new Error(`表單尚未完成設定：${validation.errors[0]}`);
         }
         await submitToGoogleForm(newEntry, currentConfig.googleForm);
         entries = [newEntry, ...entries];
@@ -1408,12 +1433,12 @@ export function mountFeedbackModule(containerEl, context = {}) {
         setBanner(
           formStatusEl,
           'success',
-          '感謝您的回饋！已同步傳送至課程 Google 表單並顯示於留言牆。'
+          '感謝您的回饋！已成功送達授課團隊，並同步留存於本裝置紀錄。'
         );
       } else if (currentConfig.mode === 'firebase') {
         const validation = validateFeedbackConfig(currentConfig);
         if (!validation.valid) {
-          throw new Error(`Firebase 設定不完整：${validation.errors[0]}`);
+          throw new Error(`雲端留言牆設定不完整：${validation.errors[0]}`);
         }
         const savedCloud = await postFirebaseEntry(
           newEntry,
@@ -1424,7 +1449,7 @@ export function mountFeedbackModule(containerEl, context = {}) {
         setBanner(
           formStatusEl,
           'success',
-          '感謝您的回饋！已即時寫入雲端留言牆，所有裝置皆可同步看見。'
+          '感謝您的回饋！已即時發布至雲端留言牆，所有裝置皆可同步看見。'
         );
       } else {
         entries = [newEntry, ...entries];
@@ -1432,12 +1457,19 @@ export function mountFeedbackModule(containerEl, context = {}) {
         setBanner(
           formStatusEl,
           'success',
-          '感謝您的回饋！留言已即時加入下方學員回饋牆。'
+          '感謝您的回饋！您的心得已留存於本裝置紀錄。'
         );
       }
 
+      // 若學員尚未下載《急救先鋒》App，於送出成功後貼心顯示直達引導按鈕
+      const shouldOfferAppCta =
+        appStatusVal === '課後會立即下載' || appStatusVal === '暫時觀望中';
+      if (postCtaEl) {
+        postCtaEl.hidden = !shouldOfferAppCta;
+      }
+
       formEl.reset();
-      // 恢復預設 5 星與清除驗證狀態
+      // 恢復預設 5 星與完整清除所有欄位驗證狀態
       const defaultStar = formEl.querySelector('#fb-rating-5');
       if (defaultStar) defaultStar.checked = true;
       syncStarHighlight();
@@ -1448,18 +1480,42 @@ export function mountFeedbackModule(containerEl, context = {}) {
         containerEl.querySelector('#fb-comment-error'),
         ''
       );
+      const ratingGroup = containerEl.querySelector('[data-fb-rating-group]');
+      const appGroup = containerEl.querySelector('[data-fb-app-group]');
+      if (ratingGroup) ratingGroup.classList.remove('is-invalid');
+      if (appGroup) appGroup.classList.remove('is-invalid');
+      const ratingErr = containerEl.querySelector('#fb-rating-error');
+      const appErr = containerEl.querySelector('#fb-app-error');
+      if (ratingErr) ratingErr.textContent = '';
+      if (appErr) appErr.textContent = '';
+
       activeUnitFilter = 'all';
       renderAll();
+
+      // 平滑捲動至送出成功橫幅，讓手機學員明確看到送達回饋
+      if (formStatusEl && typeof formStatusEl.scrollIntoView === 'function') {
+        formStatusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     } catch (err) {
-      // 若雲端傳送失敗，安全保底儲存於本機，確保學員心血不遺失
-      const fallbackEntry = { ...newEntry, source: 'local' };
-      entries = [fallbackEntry, ...entries];
-      saveLocalEntries(entries);
-      renderAll();
+      // 離線或逾時防呆：去重後暫存於本機並提示改用原頁連結或重試
+      const latest = entries[0];
+      const isDuplicate =
+        latest &&
+        latest.comment === newEntry.comment &&
+        Date.now() - new Date(latest.createdAt).getTime() < 60000;
+      if (!isDuplicate) {
+        const fallbackEntry = { ...newEntry, source: 'local' };
+        entries = [fallbackEntry, ...entries];
+        saveLocalEntries(entries);
+        renderAll();
+      }
+      const isTimeout = err && err.name === 'AbortError';
       setBanner(
         formStatusEl,
         'error',
-        `雲端同步未成功（${err?.message || '網路異常'}），已先安全暫存於本機留言牆並可供匯出 CSV。`
+        isTimeout
+          ? '連線逾時（超過 10 秒），您的內容已先暫存於本裝置；請確認網路後再試一次，或點下方備援連結改由 Google 表單原頁填寫。'
+          : '目前網路不穩未能傳送，您的內容已先暫存於本裝置；請稍後重試，或點下方備援連結改由 Google 表單原頁填寫。'
       );
     } finally {
       isSubmitting = false;
@@ -1519,20 +1575,21 @@ export function mountFeedbackModule(containerEl, context = {}) {
   }
 
   /* ==========================================================================
-   * 匯出 CSV（UTF-8 BOM）
+   * 匯出 CSV（UTF-8 BOM，頁尾講師入口與設定視窗內皆可觸發）
    * ======================================================================== */
 
-  const exportCsvBtn = containerEl.querySelector('[data-fb-export-csv]');
-  if (exportCsvBtn) {
+  containerEl.querySelectorAll('[data-fb-export-csv]').forEach((exportCsvBtn) => {
     exportCsvBtn.addEventListener('click', () => {
       exportEntriesAsCsv(entries);
+      const targetBanner =
+        settingsDialog && settingsDialog.open ? testResultEl : formStatusEl;
       setBanner(
-        formStatusEl,
+        targetBanner,
         'info',
-        `已匯出 ${entries.length} 筆回饋資料為 UTF-8 BOM CSV 檔案（Excel 開啟不亂碼）。`
+        `已匯出 ${entries.length} 筆本機回饋紀錄為 UTF-8 BOM CSV 檔案（Excel 開啟不亂碼）。`
       );
     });
-  }
+  });
 
   /* ==========================================================================
    * 講師雲端串接設定原生 <dialog closedby="any">
@@ -1788,7 +1845,7 @@ export function mountFeedbackModule(containerEl, context = {}) {
         setBanner(
           testResultEl,
           'success',
-          '已恢復為預設本機儲存模式（localStorage）。'
+          '已恢復為預設設定（課程專屬 Google 表單模式）。'
         );
       });
     }

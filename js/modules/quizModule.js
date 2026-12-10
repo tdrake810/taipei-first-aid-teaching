@@ -2,7 +2,7 @@
  * 民眾版課堂互動情境測驗模組（8 題）
  * 涵蓋：緊急醫療救護法 14-2 條、手放腹部評估呼吸與瀕死式呼吸、DA-CPR 開擴音與高品質 CPR 速率深度、
  * 2025/2026 最新嬰兒 CPR 取消雙手指法改雙拇指環抱或單手掌根、2026 新版先背擊 5 次再腹壓 5 次、
- * 嬰兒哽塞、消防署「噴濕斷」大出血辨識與軀幹不用止血帶、不可用衛生紙止血。
+ * 清醒嬰兒異物哽塞單手掌根胸壓、消防署「噴濕斷」與軀幹禁用止血帶／到院前不鬆開、不可用衛生紙止血。
  * 遵循 CONTRACT.md 介面契約：導出 mountQuizModule(containerEl, context)
  */
 
@@ -10,12 +10,12 @@ const QUIZ_QUESTIONS = [
   {
     id: 'q1-law',
     tag: 'CPR｜法律免責',
-    scenario: '你在捷運站看見一位陌生長輩突然倒地失去意識，你熱心上前實施民眾版 CPR 並使用 AED 電擊，但最後仍不幸回天乏術。請問你在法律上會因此負擔刑事或民事賠償責任嗎？',
+    scenario: '你在捷運站看見一位陌生長輩突然倒地失去意識，熱心上前實施民眾版 CPR 並使用 AED 電擊，最後仍不幸回天乏術。請問你在法律上是否需負民刑事責任？',
     options: [
-      '會，只要沒有醫護執照就不可幫陌生人急救',
-      '不會，《緊急醫療救護法》第 14-2 條明文適用民刑法緊急避難免責規定',
-      '只要有壓斷肋骨就一定會構成過失傷害罪',
-      '必須先請家屬簽署同意書才能免責'
+      '沒有醫護或救護執照的民眾，不可對陌生人實施急救以免觸法',
+      '不會，依《緊急醫療救護法》第 14-2 條適用緊急避難免責規定',
+      '若壓胸過程中不小心壓斷肋骨，仍會構成過失傷害或民事賠償責任',
+      '必須先找到家屬取得口頭或書面同意，才能享有緊急急救免責保護'
     ],
     answerIndex: 1,
     explanation:
@@ -27,10 +27,10 @@ const QUIZ_QUESTIONS = [
     tag: 'CPR｜腹部評估呼吸與瀕死式呼吸',
     scenario: '發現家人倒在客廳叫喚輕拍皆無反應，你將手放在患者「腹部（肚子）」感受起伏並同時觀察胸腹，發現沒有正常規律起伏，只有每隔幾秒張口抽氣與微弱怪聲。此時應該怎麼做？',
     options: [
-      '這代表還有自主呼吸，先擺成側躺姿勢等待救護車即可',
-      '先拿枕頭墊高頭部，讓他比較好呼吸',
-      '這極可能是「瀕死式呼吸」，視同無正常呼吸，立刻開始持續胸外按壓！',
-      '趕快灌一點溫開水幫助順氣'
+      '代表患者還有微弱自主呼吸，先擺成側躺並保暖等待救護車到場即可',
+      '先找枕頭墊高患者頭部與肩部，讓喉嚨打直比較容易順暢呼吸',
+      '極可能是瀕死式呼吸，視同無正常呼吸，應立刻開始持續胸外按壓',
+      '先拍打背部並餵一點溫開水順氣，觀察三分鐘後再決定是否壓胸'
     ],
     answerIndex: 2,
     explanation:
@@ -42,10 +42,10 @@ const QUIZ_QUESTIONS = [
     tag: 'CPR｜DA-CPR 與高品質按壓',
     scenario: '獨自在家發現家人倒地無反應，關於撥打 119 啟動 DA-CPR（線上指導急救）與成人高品質胸外按壓標準，下列何者完全正確？',
     options: [
-      '用市話講完掛斷再回來，以每分鐘 60–80 次、深度 2–3 公分慢慢壓',
-      '立刻用自己手機撥打 119 並開啟「擴音」邊聽指導邊壓胸；速率每分鐘 100–120 次（每秒約 2 下）、深度 5–6 公分、完全回彈莫中斷',
-      '先上網看教學影片 5 分鐘，再用每分鐘 150 次以上全力急壓且不要回彈',
-      '等救護車抵達現場再開門，避免自己壓錯'
+      '用市內電話講完掛斷再回去急救，每分鐘壓 60–80 下、深度 3 公分',
+      '用自己手機打 119 開擴音邊壓胸，每分鐘 100–120 下、深 5–6 公分',
+      '先上網查完整急救影片再開始，每分鐘壓 150 下以上且手掌不離胸回彈',
+      '撥打 119 後站在門口引導救護車，等救護人員抵達再交給他們壓胸'
     ],
     answerIndex: 1,
     explanation:
@@ -55,27 +55,27 @@ const QUIZ_QUESTIONS = [
   {
     id: 'q4-infant-cpr-2026',
     tag: 'CPR｜2025/2026 最新嬰兒壓胸指引',
-    scenario: '依據最新 2025/2026 AHA 急救指引，針對未滿 1 歲嬰兒實施胸外按壓時，已正式取消傳統「雙手指（兩指法）」，請問目前最新建議的嬰兒壓胸手法為何？',
+    scenario: '保母照顧 6 個月大的寶寶時，發現寶寶突然失去意識、輕拍腳掌無反應且手放腹部感受無正常呼吸。用手機開擴音打 119 後，依最新 2025/2026 指引應如何對嬰兒壓胸？',
     options: [
-      '仍堅持使用食指與中指的「雙手指（兩指法）」按壓',
-      '改採「雙拇指環抱胸廓法（首選）」，或於無法環抱時改用「單手掌根按壓法」，按壓兩乳頭連線正下方胸骨約 4 公分',
-      '雙手交疊用成人全身力氣下壓 6 公分',
-      '只能輕輕拍打背部，絕對不能按壓嬰兒胸骨'
+      '使用食指與中指的「雙手指法」，垂直按壓兩乳頭連線正下方約 4 公分',
+      '首選「雙拇指環抱胸廓法」或「單手掌根按壓法」，深度約 4 公分',
+      '雙手交疊以掌根全身力量垂直下壓，深度 5–6 公分才足以壓到心臟',
+      '未滿 1 歲嬰兒骨骼過於脆弱，應改採拍打背部與腳底刺激直到 119 到場'
     ],
     answerIndex: 1,
     explanation:
-      '最新 2025/2026 AHA 指引已正式取消嬰兒「雙手指（兩指法）」按壓，因雙手指法深度易不足且容易疲勞。最新標準為優先使用「雙拇指環抱胸廓法（首選）」，若無法環抱時則改用「單手掌根按壓法」，位置為兩乳頭連線中點正下方胸骨，深度約胸廓 1/3（約 4 公分）、速率每分鐘 100–120 次。',
+      '最新 2025/2026 AHA 指引已正式取消嬰兒「雙手指（兩指法）」按壓，因雙手指法深度易不足且容易疲勞。平躺進行嬰兒 CPR 時，首選「雙拇指環抱胸廓法」，若單人無法環抱時則改用「單手掌根按壓法」，按壓兩乳頭連線中點正下方胸骨約胸廓厚度 1/3（約 4 公分）、每分鐘 100–120 次。',
     source: '2025/2026 AHA 最新民眾版嬰兒急救指引'
   },
   {
     id: 'q5-choking-2026',
     tag: '哽塞｜2026 新版成人重度哽塞',
-    scenario: '餐廳用餐時，鄰桌成年客人突然站起來雙手掐住脖子、臉色發紺、完全說不出話也咳不出聲音（重度哽塞）。確認他點頭表示噎到並先撥打 119 後，依據 2026 公版教材應立即如何處置？',
+    scenario: '餐廳用餐時，鄰桌成年客人突然雙手掐住脖子、臉色發紫、完全說不出話也咳不出聲音（重度哽塞）。確認他點頭表示噎到並先撥打 119 後，依 2026 公版教材應立即如何處置？',
     options: [
-      '讓患者大口喝水把食物沖下去',
-      '直接拍背 1 下，不行就等待救護車到場',
-      '先執行「背部拍擊 5 次」（兩肩胛骨之間），再執行「腹部快速推壓 5 次」（肚臍稍上方往後上方推擠），交替重複',
-      '不斷大力搖晃患者肩膀'
+      '先讓患者大口喝溫開水或吃一口白飯，協助把卡住的食物順勢沖下食道',
+      '先站在身後連續腹部快速推壓 5 次，若沒吐出再換成背部拍擊 5 次',
+      '先背部拍擊 5 次（兩肩胛骨間），再腹部快速推壓 5 次交替重複',
+      '立刻請患者平躺地面並張開嘴巴，直接用手指伸入喉嚨深處挖出食物'
     ],
     answerIndex: 2,
     explanation:
@@ -84,32 +84,32 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 'q6-infant-choking',
-    tag: '哽塞｜1 歲以下嬰兒哽塞最新指引',
-    scenario: '8 個月大的小寶寶吃副食品時突然臉色發紫、哭不出聲音、呼吸困難（重度哽塞），請問下列哪一項急救方式才符合最新指引？',
+    tag: '哽塞｜1 歲以下清醒嬰兒最新指引',
+    scenario: '8 個月大的寶寶吃副食品時突然臉色發紫、哭不出聲音、呼吸困難（意識清醒但重度哽塞）。請人撥打 119 後，依最新 2025/2026 指引應如何處置？',
     options: [
-      '從背後抱起寶寶，直接做成人式「肚臍上方腹部推壓」',
-      '抓起寶寶雙腳倒吊用力上下搖晃',
-      '立即用手指直接伸進喉嚨深處盲目掏挖',
-      '採「背部拍擊 5 次（俯臥頭低於胸）＋ 胸壓 5 次（仰臥以單手掌根或雙拇指按壓兩乳頭連線正下方胸骨）」交替，並目視檢查口腔可見異物'
+      '從背後抱起寶寶站在身前，以拳眼在肚臍上方快速向內向上推擠 5 次',
+      '俯臥拍背 5 次後翻身仰臥，以食指和中指（雙手指法）胸壓 5 次交替',
+      '將寶寶雙腳抓起倒吊輕輕抖動，同時用手指伸進喉嚨深處把食物掏出來',
+      '俯臥拍背 5 次，再翻身仰臥以「單手掌根」胸壓 5 次交替並目視口腔'
     ],
     answerIndex: 3,
     explanation:
-      '1 歲以下嬰兒腹腔器官極為脆弱，嚴禁做成人腹部推壓！且依最新指引已取消雙手指法，嬰兒重度哽塞應採「背擊 5 次＋以單手掌根或雙拇指胸壓 5 次」交替進行，每輪目視檢查口腔，僅移除清楚可見之固體異物，絕不可盲目伸手掏挖或倒吊搖晃。',
+      '1 歲以下嬰兒嚴禁做成人腹部推壓，且最新 2025/2026 指引已取消雙手指法！意識清醒嬰兒抱於前臂時僅有一手空閒，應採「背部拍擊 5 次＋單手掌根按壓兩乳頭連線正下方胸骨 5 次」交替並目視檢查口腔（僅移除清楚可見異物）。若嬰兒失去意識平放堅硬地面轉為 CPR，才改用雙拇指環抱（首選）或單手掌根。',
     source: '臺北市政府消防局公版教材；2025/2026 最新嬰兒急救指引'
   },
   {
     id: 'q7-bleeding-psd-tourniquet',
     tag: '止血｜消防署「噴、濕、斷」與止血帶部位',
-    scenario: '事故現場如何依據消防署「噴、濕、斷」口訣辨識危及生命大出血？若傷患「鼠蹊部或頸部」出現嚴重出血，是否應該綁上止血帶？',
+    scenario: '車禍現場一名傷患的「鼠蹊部（大腿根部）」鮮血不斷噴湧、褲子瞬間濕透且地面積起血泊。關於消防署大出血辨識與止血處置，何者正確？',
     options: [
-      '只要有流血就一律先在傷口或脖子上綁止血帶',
-      '「噴（動脈噴射湧出）、濕（衣物濕透或地面血泊）、斷（肢體斷裂或加壓無效）」皆屬危及生命大出血；止血帶僅適用「四肢」，鼠蹊部與頸部等軀幹連接處不可用止血帶，須持續強力直接加壓至 119 接手',
-      '看到衣物濕透或地面血泊只要貼上 OK 繃等 119 到場即可',
-      '肢體斷裂不需要止血，直接冰敷即可'
+      '符合「噴、濕、斷」危及生命警訊，應立刻於鼠蹊部上方綁上止血帶並每 15 分鐘放鬆一次',
+      '符合「噴、濕、斷」警訊；但止血帶僅限四肢，鼠蹊部須持續強力直接加壓至 119 接手',
+      '只要傷患意識還算清醒就代表失血量不多，先以彈繃輕微覆蓋等待救護車到場即可',
+      '先將傷患雙腿高高抬起並局部冰敷降溫，同時幫傷口沖洗雙氧水清潔消毒'
     ],
     answerIndex: 1,
     explanation:
-      '內政部消防署以「噴（動脈噴射或持續湧出）、濕（衣物快速濕透或地面血泊）、斷（肢體斷裂或加壓無法止血）」三大口訣協助民眾秒懂危及生命大出血。止血帶「僅適用於四肢」無法控制的動脈大出血；脖子、鼠蹊部、胸腹部等非四肢／軀幹連接處不可使用止血帶，必須持續強力直接加壓直到 119 接手！',
+      '內政部消防署以「噴（動脈噴射或湧出）、濕（衣物濕透或地面血泊）、斷（肢體斷裂或加壓無效）」辨識危及生命大出血。止血帶僅適用「四肢」大出血，且一旦綁上止血，送達醫院前絕對不可自行鬆開或定時放鬆；脖子、鼠蹊部（大腿根部）、胸腹部等軀幹連接處不可用止血帶，必須持續強力直接加壓直到 119 接手！',
     source: '內政部消防署全民止血教材；臺北市政府消防局 2026 公版教材 第 48–51 頁'
   },
   {
@@ -117,14 +117,14 @@ const QUIZ_QUESTIONS = [
     tag: '止血｜靜脈直接加壓與敷料選擇',
     scenario: '民眾在廚房不慎割傷前臂，暗紅色血液穩定流出（靜脈出血），旁邊有紗布、乾淨毛巾與一包抽取式衛生紙。關於直接加壓止血的觀念，何者正確？',
     options: [
-      '用一大疊衛生紙按在傷口上最吸血、最方便',
-      '優先使用「紗布」或「乾淨衣物／布料」直接用力加壓 5–10 分鐘；不可使用衛生紙，且紗布濕透時應直接疊加新紗布切勿移除',
-      '只要紗布濕了就立刻撕下來換新的，才能看清楚傷口',
-      '不管有沒有骨折，一律先把傷患整隻手舉到最高'
+      '先拿厚厚一疊衛生紙用力按住傷口最能吸血，濕掉就立刻撕下換新的衛生紙',
+      '首選紗布或乾淨布料持續加壓 5–10 分鐘，濕透時直接疊加新紗布切勿移除',
+      '先用清水大量沖洗傷口並塗抹厚層藥膏，再貼上大型透氣防水 OK 繃即可',
+      '無論是否有疑似骨折，都應立刻將受傷手臂舉過頭頂並綁上止血帶徹底阻斷'
     ],
     answerIndex: 1,
     explanation:
-      '靜脈直接加壓止血首選醫療紗布，次選乾淨衣物或布料，持續用力加壓 5–10 分鐘；不建議使用衛生紙（遇血易破裂碎裂殘留傷口影響後續處置）。若第一塊紗布濕透請直接疊加新紗布切勿移除，且須確認「沒有骨折」才可抬高患肢輔助止血。',
+      '靜脈直接加壓止血首選醫療紗布，次選乾淨衣物或布料，持續用力加壓 5–10 分鐘；不可使用衛生紙（遇血易破裂碎裂殘留傷口影響後續處置）。若第一塊紗布濕透請直接疊加新紗布切勿移除，且須確認「沒有骨折」才可抬高患肢輔助（抬高時切勿中斷直接加壓）。',
     source: '臺北市政府消防局 2026 基本救命術公版教材 第 46–47 頁'
   }
 ];
@@ -194,7 +194,18 @@ export function mountQuizModule(containerEl, context = {}) {
   const state = {
     mode: 'single', // 'single' 課堂逐題模式 | 'all' 全覽複習模式
     currentIndex: 0,
-    answers: new Array(questions.length).fill(null)
+    answers: new Array(questions.length).fill(null),
+    confirmReset: false
+  };
+
+  let resetConfirmTimer = null;
+
+  const clearConfirmReset = () => {
+    state.confirmReset = false;
+    if (resetConfirmTimer) {
+      window.clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = null;
+    }
   };
 
   const LETTERS = ['A', 'B', 'C', 'D'];
@@ -211,7 +222,7 @@ export function mountQuizModule(containerEl, context = {}) {
     return { answered, correct, total: questions.length };
   };
 
-  const renderQuestionCard = (q, qIndex) => {
+  const renderQuestionCard = (q, qIndex, allDone) => {
     const picked = state.answers[qIndex];
     const isAnswered = picked !== null;
     const isCorrect = isAnswered && picked === q.answerIndex;
@@ -267,6 +278,15 @@ export function mountQuizModule(containerEl, context = {}) {
               <span class="fa-quiz-source">出處：${esc(q.source)}</span>
             </div>
             <p>${esc(q.explanation)}</p>
+            ${
+              allDone && (state.mode === 'single' || qIndex === questions.length - 1)
+                ? `<div class="fa-quiz-finish-cta fa-mt-sm">
+                    <button type="button" class="fa-btn fa-btn--primary" data-quiz-action="open-badge-dialog">
+                      🏆 查看我的完訓徽章
+                    </button>
+                  </div>`
+                : ''
+            }
           </div>
         `
             : ''
@@ -291,9 +311,9 @@ export function mountQuizModule(containerEl, context = {}) {
           <p>${esc(badge.message)}</p>
           <div class="fa-quiz-summary-actions">
             <button type="button" class="fa-btn fa-btn--primary" data-quiz-action="open-badge-dialog">
-              查看專屬成績徽章視窗
+              🏆 查看我的完訓徽章
             </button>
-            <button type="button" class="fa-btn fa-btn--outline" data-quiz-action="reset">
+            <button type="button" class="fa-btn fa-btn--outline" data-quiz-action="reset-direct">
               ↺ 重新測驗（8 題）
             </button>
           </div>
@@ -302,7 +322,7 @@ export function mountQuizModule(containerEl, context = {}) {
     `;
   };
 
-  const render = () => {
+  const render = (scrollToFeedbackQIdx = null) => {
     const stats = getStats();
     const progressPct = Math.round((stats.answered / stats.total) * 100);
     const allDone = stats.answered === stats.total;
@@ -347,8 +367,13 @@ export function mountQuizModule(containerEl, context = {}) {
                   8 題全覽模式
                 </button>
               </div>
-              <button type="button" class="fa-btn fa-btn--outline" data-quiz-action="reset">
-                ↺ 重新測驗
+              <button
+                type="button"
+                class="fa-btn ${state.confirmReset ? 'fa-btn--confirm-reset' : 'fa-btn--outline'}"
+                data-quiz-action="reset"
+                aria-live="polite"
+              >
+                ${state.confirmReset ? '⚠️ 再按一次確認重測' : '↺ 重新測驗'}
               </button>
             </div>
           </div>
@@ -378,7 +403,7 @@ export function mountQuizModule(containerEl, context = {}) {
                 .join('')}
             </nav>
 
-            ${renderQuestionCard(questions[state.currentIndex], state.currentIndex)}
+            ${renderQuestionCard(questions[state.currentIndex], state.currentIndex, allDone)}
 
             <div class="fa-quiz-nav-row">
               <button
@@ -402,7 +427,7 @@ export function mountQuizModule(containerEl, context = {}) {
           `
               : `
             <div class="fa-quiz-all-list">
-              ${questions.map((q, idx) => renderQuestionCard(q, idx)).join('')}
+              ${questions.map((q, idx) => renderQuestionCard(q, idx, allDone)).join('')}
             </div>
           `
           }
@@ -433,6 +458,24 @@ export function mountQuizModule(containerEl, context = {}) {
     `;
 
     bindEvents();
+
+    if (typeof scrollToFeedbackQIdx === 'number') {
+      const feedbackEl = containerEl.querySelector(
+        `[data-question-index="${scrollToFeedbackQIdx}"] .fa-quiz-feedback`
+      );
+      if (feedbackEl && typeof feedbackEl.scrollIntoView === 'function') {
+        window.requestAnimationFrame(() => {
+          feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+  };
+
+  const doReset = () => {
+    clearConfirmReset();
+    state.answers = new Array(questions.length).fill(null);
+    state.currentIndex = 0;
+    render();
   };
 
   const bindEvents = () => {
@@ -444,15 +487,10 @@ export function mountQuizModule(containerEl, context = {}) {
         const qIdx = Number(btn.dataset.qIndex);
         const optIdx = Number(btn.dataset.optIndex);
         if (state.answers[qIdx] !== null) return;
+        clearConfirmReset();
         state.answers[qIdx] = optIdx;
-        const statsAfter = getStats();
-        render();
-        if (statsAfter.answered === statsAfter.total) {
-          const newDialog = containerEl.querySelector('dialog.fa-quiz-dialog');
-          if (newDialog && typeof newDialog.showModal === 'function') {
-            newDialog.showModal();
-          }
-        }
+        // 答完第 8 題不再 0 毫秒強制彈窗遮蓋詳解，先平滑捲動呈現該題即時解析與完訓徽章按鈕
+        render(qIdx);
       });
     });
 
@@ -460,6 +498,7 @@ export function mountQuizModule(containerEl, context = {}) {
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.quizMode;
         if (nextMode === 'single' || nextMode === 'all') {
+          clearConfirmReset();
           state.mode = nextMode;
           render();
         }
@@ -468,6 +507,7 @@ export function mountQuizModule(containerEl, context = {}) {
 
     containerEl.querySelectorAll('[data-jump-index]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        clearConfirmReset();
         state.currentIndex = Number(btn.dataset.jumpIndex);
         render();
       });
@@ -475,6 +515,7 @@ export function mountQuizModule(containerEl, context = {}) {
 
     containerEl.querySelector('[data-quiz-action="prev"]')?.addEventListener('click', () => {
       if (state.currentIndex > 0) {
+        clearConfirmReset();
         state.currentIndex -= 1;
         render();
       }
@@ -482,22 +523,38 @@ export function mountQuizModule(containerEl, context = {}) {
 
     containerEl.querySelector('[data-quiz-action="next"]')?.addEventListener('click', () => {
       if (state.currentIndex < questions.length - 1) {
+        clearConfirmReset();
         state.currentIndex += 1;
         render();
       }
     });
 
-    containerEl.querySelectorAll('[data-quiz-action="reset"]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.answers = new Array(questions.length).fill(null);
-        state.currentIndex = 0;
+    // 工具列重測按鈕：已作答但未全部完成時採兩段確認防手機誤觸
+    containerEl.querySelector('[data-quiz-action="reset"]')?.addEventListener('click', () => {
+      const stats = getStats();
+      if (stats.answered > 0 && stats.answered < stats.total && !state.confirmReset) {
+        state.confirmReset = true;
         render();
-      });
+        resetConfirmTimer = window.setTimeout(() => {
+          if (state.confirmReset) {
+            state.confirmReset = false;
+            render();
+          }
+        }, 4000);
+        return;
+      }
+      doReset();
     });
 
-    containerEl.querySelector('[data-quiz-action="open-badge-dialog"]')?.addEventListener('click', () => {
-      const dlg = containerEl.querySelector('dialog.fa-quiz-dialog');
-      if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    containerEl.querySelectorAll('[data-quiz-action="reset-direct"]').forEach((btn) => {
+      btn.addEventListener('click', doReset);
+    });
+
+    containerEl.querySelectorAll('[data-quiz-action="open-badge-dialog"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dlg = containerEl.querySelector('dialog.fa-quiz-dialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      });
     });
 
     containerEl.querySelector('[data-quiz-action="close-dialog"]')?.addEventListener('click', () => {
@@ -506,9 +563,7 @@ export function mountQuizModule(containerEl, context = {}) {
 
     containerEl.querySelector('[data-quiz-action="reset-close"]')?.addEventListener('click', () => {
       dialog?.close();
-      state.answers = new Array(questions.length).fill(null);
-      state.currentIndex = 0;
-      render();
+      doReset();
     });
   };
 

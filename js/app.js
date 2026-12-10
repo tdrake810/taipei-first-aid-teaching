@@ -58,6 +58,13 @@ function initNavigation() {
         toggleBtn.setAttribute('aria-expanded', 'false');
       });
     });
+
+    navBar.querySelectorAll('.mobile-drawer-tools button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navBar.setAttribute('data-mobile-open', 'false');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
   if (navLinks.length === 0) return;
@@ -168,7 +175,7 @@ function initQuickMetronomeDialog() {
 
   const openDialog = () => {
     if (!dialogMetronomeController) {
-      dialogMetronomeController = mountMetronome(mountEl, { defaultBpm: 110 });
+      dialogMetronomeController = mountMetronome(mountEl, { defaultBpm: 110, compact: true });
     }
     if (!dialogEl.open) {
       dialogEl.showModal();
@@ -324,7 +331,7 @@ async function bootstrap() {
     },
     {
       id: 'mount-choking',
-      label: '單元二：異物梗塞排除法（哈姆立克）',
+      label: '單元二：異物哽塞排除法（哈姆立克）',
       modulePath: './modules/chokingModule.js',
       exportName: 'mountChokingModule'
     },

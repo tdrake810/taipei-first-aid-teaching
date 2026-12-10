@@ -118,17 +118,20 @@
   color: var(--color-secondary, #1b3c73);
 }
 
-/* 徽章系統 */
+/* 徽章系統（允許窄螢幕換行防 390px 手機與放大字體爆版） */
 .fa-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.25rem 0.68rem;
+  padding: 0.28rem 0.72rem;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .fa-badge--danger {
@@ -874,6 +877,54 @@
   line-height: 1.65;
 }
 
+.fa-evidence-details {
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #9fb9db;
+}
+
+.fa-evidence-details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-secondary, #1b3c73);
+  list-style-position: inside;
+}
+
+.fa-evidence-ref {
+  margin: 0.45rem 0 0 !important;
+  font-size: 0.86rem !important;
+  color: var(--color-text-muted, #475569);
+}
+
+.fa-danger-emphasis {
+  font-weight: 800;
+  color: var(--color-primary-dark, #991b1b);
+}
+
+.fa-unit-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fa-btn--compact {
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.fa-btn--confirm-reset {
+  background: var(--color-accent, #d97706);
+  border-color: #b45309;
+  color: #ffffff !important;
+}
+
+.fa-btn--confirm-reset:hover:not(:disabled) {
+  background: #b45309;
+  color: #ffffff !important;
+}
+
 /* WAI-ARIA 無障礙分頁元件（底線指示器，不單靠顏色） */
 .fa-tabs {
   display: flex;
@@ -971,9 +1022,10 @@
   line-height: 1.5;
 }
 
-/* 響應式比較表 */
+/* 響應式比較表（手機支援橫向捲動提示與首欄 sticky 固定） */
 .fa-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md, 12px);
   border: 1px solid var(--color-border, #d8d2c5);
 }
@@ -987,6 +1039,11 @@
 }
 
 .fa-table-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
   text-align: left;
   padding: 0.75rem 1rem;
   font-weight: 800;
@@ -994,6 +1051,17 @@
   background: var(--color-surface-alt, #efece3);
   color: var(--color-secondary-dark, #102542);
   border-bottom: 1px solid var(--color-border, #d8d2c5);
+}
+
+.fa-table-scroll-hint {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-secondary, #1b3c73);
+  background: #e6eef8;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #b5c9e3;
 }
 
 .fa-table th,
@@ -1009,6 +1077,27 @@
   background: #e9eff7;
   font-weight: 800;
   color: var(--color-secondary-dark, #102542);
+}
+
+.fa-table tbody th[scope="row"],
+.fa-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--color-surface-alt, #efece3);
+  box-shadow: 2px 0 6px rgba(16, 37, 66, 0.08);
+}
+
+.fa-table thead th:first-child {
+  background: #e9eff7;
+  z-index: 3;
+}
+
+@media (max-width: 760px) {
+  .fa-table-scroll-hint {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .fa-table tbody tr:last-child th,

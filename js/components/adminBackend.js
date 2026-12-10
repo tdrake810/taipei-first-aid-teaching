@@ -33,7 +33,7 @@ const CONTROLLABLE_UNITS = [
   { id: 'section-instructor', label: '講師簡介｜授課講師與專業資歷' },
   { id: 'section-metronome', label: '互動教具｜CPR 110 BPM 按壓節拍器' },
   { id: 'section-cpr', label: '單元一｜心肺復甦術 (成人 CPR + AED → 小兒 CPR)' },
-  { id: 'section-choking', label: '單元二｜異物梗塞排除法 (成人 → 肥胖／孕婦 → 小兒)' },
+  { id: 'section-choking', label: '單元二｜異物哽塞排除法 (成人 → 肥胖／孕婦 → 小兒)' },
   { id: 'section-bleeding', label: '單元三｜止血與包紮' },
   { id: 'section-quiz', label: '隨堂演練｜急救情境小測驗' },
   { id: 'section-pioneer-app', label: '全民守護｜急救先鋒 App' },
@@ -52,10 +52,10 @@ const KNOWN_SUBSLIDES_CATALOG = {
   ],
   'section-choking': [
     { id: 'choking-signs', title: '哽塞｜輕度與重度辨識（2026 公版）' },
-    { id: 'choking-adult', title: '哽塞｜成人異物梗塞排除（背擊＋腹推）' },
+    { id: 'choking-adult', title: '哽塞｜成人異物哽塞排除（背擊＋腹推）' },
     { id: 'choking-unconscious', title: '哽塞｜患者意識喪失處置流程' },
     { id: 'choking-special', title: '哽塞｜肥胖者與孕婦特殊處置（胸推）' },
-    { id: 'choking-pediatric', title: '哽塞｜小兒與嬰兒異物梗塞（拍背壓胸）' },
+    { id: 'choking-pediatric', title: '哽塞｜小兒與嬰兒異物哽塞（拍背壓胸）' },
     { id: 'choking-video', title: '哽塞｜官方與本機離線教學影片' }
   ],
   'section-bleeding': [
@@ -83,13 +83,13 @@ const COURSE_PRESETS = [
   {
     id: 'nanny',
     title: '保母親子專場',
-    desc: '聚焦 CPR（含獨立小兒 CPR）與異物梗塞（含肥胖／孕婦與小兒嬰兒拍背壓胸），遮蔽大出血止血',
+    desc: '聚焦 CPR（含獨立小兒 CPR）與異物哽塞（含肥胖／孕婦與小兒嬰兒拍背壓胸），遮蔽大出血止血',
     hiddenIds: ['section-bleeding']
   },
   {
     id: 'bleeding',
     title: '韌性台灣止血專場',
-    desc: '聚焦大出血止血包紮、隨堂測驗與急救先鋒，遮蔽節拍器、CPR 與異物梗塞',
+    desc: '聚焦大出血止血包紮、隨堂測驗與急救先鋒，遮蔽節拍器、CPR 與異物哽塞',
     hiddenIds: ['section-metronome', 'section-cpr', 'section-choking']
   }
 ];
@@ -128,7 +128,56 @@ function decodeBase64Url(encoded) {
 }
 
 /**
- * 解析網址中的 ?course=... 分享參數
+ * 展開精簡 diff 編碼的講師資料（同時向下相容舊版完整鍵名）
+ * @param {Record<string, unknown>} rawP
+ */
+function expandCompactProfile(rawP) {
+  if (!rawP || typeof rawP !== 'object') return null;
+  const merged = {
+    name: rawP.n ?? rawP.name ?? DEFAULT_INSTRUCTOR_PROFILE.name,
+    unit: rawP.u ?? rawP.unit ?? DEFAULT_INSTRUCTOR_PROFILE.unit,
+    role: rawP.r ?? rawP.role ?? DEFAULT_INSTRUCTOR_PROFILE.role,
+    quote: rawP.q ?? rawP.quote ?? DEFAULT_INSTRUCTOR_PROFILE.quote,
+    credentials: rawP.c ?? rawP.credentials ?? [...DEFAULT_INSTRUCTOR_PROFILE.credentials],
+    contact: rawP.t ?? rawP.contact ?? DEFAULT_INSTRUCTOR_PROFILE.contact,
+    avatarUrl: rawP.a ?? rawP.avatarUrl ?? DEFAULT_INSTRUCTOR_PROFILE.avatarUrl
+  };
+  return merged;
+}
+
+/**
+ * 將講師資料與預設範本做 diff 精簡編碼，大幅縮短分享網址與 QR Code 密度（P1-6）
+ * @param {Record<string, unknown>} profile
+ */
+function buildCompactProfileDiff(profile) {
+  const diff = {};
+  let omittedLocalAvatar = false;
+
+  if (profile.name && profile.name !== DEFAULT_INSTRUCTOR_PROFILE.name) diff.n = profile.name;
+  if (profile.unit && profile.unit !== DEFAULT_INSTRUCTOR_PROFILE.unit) diff.u = profile.unit;
+  if (profile.role && profile.role !== DEFAULT_INSTRUCTOR_PROFILE.role) diff.r = profile.role;
+  if (profile.quote && profile.quote !== DEFAULT_INSTRUCTOR_PROFILE.quote) diff.q = profile.quote;
+  if (profile.contact && profile.contact !== DEFAULT_INSTRUCTOR_PROFILE.contact) diff.t = profile.contact;
+
+  const defCred = DEFAULT_INSTRUCTOR_PROFILE.credentials.join('\n');
+  const curCred = Array.isArray(profile.credentials) ? profile.credentials.join('\n') : '';
+  if (curCred && curCred !== defCred) {
+    diff.c = profile.credentials;
+  }
+
+  if (profile.avatarUrl) {
+    if (profile.avatarUrl.startsWith('data:')) {
+      omittedLocalAvatar = true;
+    } else if (profile.avatarUrl !== DEFAULT_INSTRUCTOR_PROFILE.avatarUrl) {
+      diff.a = profile.avatarUrl;
+    }
+  }
+
+  return { diff, omittedLocalAvatar };
+}
+
+/**
+ * 解析網址中的 ?course=... 分享參數（支援精簡 diff 鍵名與空陣列 h: []）
  */
 export function parseCourseUrlParam() {
   try {
@@ -138,10 +187,11 @@ export function parseCourseUrlParam() {
     const payload = decodeBase64Url(raw);
     if (!payload) return null;
     return {
+      hasHidden: Array.isArray(payload.h),
       hiddenIds: Array.isArray(payload.h)
         ? payload.h.map((id) => String(id).trim()).filter(Boolean)
-        : null,
-      profile: payload.p && typeof payload.p === 'object' ? payload.p : null
+        : [],
+      profile: payload.p && typeof payload.p === 'object' ? expandCompactProfile(payload.p) : null
     };
   } catch {
     return null;
@@ -250,10 +300,10 @@ export function initAdminBackend(options = {}) {
     ? options.escapeHtml
     : defaultEscapeHtml;
 
-  // 檢查是否由網址 ?course= 帶入本場次分享設定
+  // 檢查是否由網址 ?course= 帶入本場次分享設定（P0-3：開啟分享連結時絕不混入舊 localStorage 遮蔽）
   const urlPayload = parseCourseUrlParam();
   let isViewingSharedCourse = Boolean(urlPayload);
-  let hiddenIds = urlPayload?.hiddenIds
+  let hiddenIds = urlPayload
     ? new Set(urlPayload.hiddenIds)
     : loadSavedHiddenIds();
 
@@ -486,7 +536,7 @@ export function initAdminBackend(options = {}) {
             <div class="admin-tool-card">
               <h3 style="margin: 0;">🔐 簡易講師 PIN 鎖保護（選配，預設關閉）</h3>
               <p style="margin: 0; font-size: var(--text-sm); color: var(--color-text-muted);">
-                若擔心課堂中或手機端學員誤開課程後台，可開啟簡易 PIN 碼鎖定（預設密碼 <code>1190</code>，可自訂 4–8 位數字）。
+                若擔心課堂中或手機端學員誤開課程後台，可開啟簡易 PIN 碼鎖定（4–8 位數字；設定後不會於投影大螢幕明文顯示密碼）。
               </p>
 
               <form data-role="pin-settings-form" class="stack">
@@ -500,11 +550,11 @@ export function initAdminBackend(options = {}) {
                     <label for="admin-pin-custom">自訂講師 PIN 碼（4–8 位數字）</label>
                     <input
                       id="admin-pin-custom"
-                      type="text"
+                      type="password"
                       inputmode="numeric"
                       pattern="[0-9]{4,8}"
                       maxlength="8"
-                      placeholder="例如：1190"
+                      placeholder="輸入 4–8 位數字（預設 1190）"
                       data-role="pin-custom-input"
                     >
                   </div>
@@ -649,6 +699,7 @@ export function initAdminBackend(options = {}) {
 
   /**
    * 套用遮蔽狀態至 DOM、導覽列、首頁快捷卡，並通知簡報模式 refresh()
+   * P0-4：當某大單元底下全部子區塊皆遮蔽時，同步隱藏大單元外框、導覽連結與首頁快捷卡
    */
   function applyHiddenState() {
     const registry = discoverUnitRegistry();
@@ -660,8 +711,12 @@ export function initAdminBackend(options = {}) {
 
     // 套用大單元與子投影片遮蔽
     registry.forEach((unit) => {
-      const isUnitHidden = hiddenIds.has(unit.id);
-      if (isUnitHidden) {
+      const allSubsHidden =
+        unit.subSlides.length > 0 &&
+        unit.subSlides.every((sub) => hiddenIds.has(sub.id));
+      const isUnitEffectivelyHidden = hiddenIds.has(unit.id) || allSubsHidden;
+
+      if (isUnitEffectivelyHidden) {
         unit.el.classList.add('is-hidden-by-admin');
       }
 
@@ -671,7 +726,7 @@ export function initAdminBackend(options = {}) {
           `[data-nav-item="${CSS.escape(unit.id)}"], [data-quick-target="${CSS.escape(unit.id)}"]`
         )
         .forEach((el) => {
-          el.classList.toggle('is-hidden-by-admin', isUnitHidden);
+          el.classList.toggle('is-hidden-by-admin', isUnitEffectivelyHidden);
         });
 
       unit.subSlides.forEach((sub) => {
@@ -722,37 +777,83 @@ export function initAdminBackend(options = {}) {
         persistHiddenChanges();
         applyHiddenState();
         renderPresets();
-        renderUnitTree();
+        syncUnitTreeUi();
         showToast(`已套用「${preset.title}」教案預設！`);
       });
       presetsGridEl.appendChild(btn);
     });
   }
 
-  function renderUnitTree() {
-    const registry = discoverUnitRegistry();
-    unitTreeEl.innerHTML = '';
+  // 原地更新單元樹狀態（P1-2：勾選時不重建 DOM，完整保留鍵盤焦點與捲動位置）
+  let renderedTreeSignature = '';
+  const renderedUnitRefs = [];
 
+  function syncUnitTreeUi() {
     let totalLeafSlides = 0;
     let visibleLeafSlides = 0;
 
-    registry.forEach((unit) => {
-      const isUnitHidden = hiddenIds.has(unit.id);
+    renderedUnitRefs.forEach((ref) => {
+      const isDirectUnitHidden = hiddenIds.has(ref.id);
+      const totalSubs = ref.subRefs.length;
+      const hiddenSubCount = ref.subRefs.filter((s) => hiddenIds.has(s.id)).length;
+      const allSubsHidden = totalSubs > 0 && hiddenSubCount === totalSubs;
+      const someSubsHidden = hiddenSubCount > 0 && hiddenSubCount < totalSubs;
+      const isEffectivelyHidden = isDirectUnitHidden || allSubsHidden;
 
-      if (unit.subSlides.length === 0) {
+      if (totalSubs === 0) {
         totalLeafSlides += 1;
-        if (!isUnitHidden) visibleLeafSlides += 1;
+        if (!isEffectivelyHidden) visibleLeafSlides += 1;
       } else {
-        unit.subSlides.forEach((sub) => {
-          totalLeafSlides += 1;
-          if (!isUnitHidden && !hiddenIds.has(sub.id)) {
-            visibleLeafSlides += 1;
-          }
-        });
+        totalLeafSlides += totalSubs;
+        if (!isDirectUnitHidden) {
+          visibleLeafSlides += totalSubs - hiddenSubCount;
+        }
       }
 
+      ref.groupEl.classList.toggle('is-masked', isEffectivelyHidden);
+      ref.unitCheckbox.checked = !isEffectivelyHidden;
+      ref.unitCheckbox.indeterminate = !isDirectUnitHidden && someSubsHidden;
+
+      if (isEffectivelyHidden) {
+        ref.statusTag.className = 'admin-status-tag admin-status-tag--off';
+        ref.statusTag.textContent = '已遮蔽';
+      } else if (someSubsHidden) {
+        ref.statusTag.className = 'admin-status-tag admin-status-tag--on';
+        ref.statusTag.textContent = `部分顯示 (${totalSubs - hiddenSubCount}/${totalSubs})`;
+      } else {
+        ref.statusTag.className = 'admin-status-tag admin-status-tag--on';
+        ref.statusTag.textContent = '顯示中';
+      }
+
+      ref.subRefs.forEach((subRef) => {
+        const isSubHidden = hiddenIds.has(subRef.id);
+        subRef.checkboxEl.checked = !isSubHidden;
+        subRef.checkboxEl.disabled = isDirectUnitHidden;
+        subRef.labelEl.classList.toggle('is-disabled', isDirectUnitHidden);
+      });
+    });
+
+    visibilityCounterEl.textContent = `目前顯示 ${visibleLeafSlides} / ${totalLeafSlides} 個課程投影片區塊（首頁總覽固定保留）`;
+  }
+
+  function renderUnitTree(forceRebuild = false) {
+    const registry = discoverUnitRegistry();
+    const signature = registry
+      .map((u) => `${u.id}:${u.subSlides.map((s) => s.id).join(',')}`)
+      .join('|');
+
+    if (!forceRebuild && signature === renderedTreeSignature && renderedUnitRefs.length > 0) {
+      syncUnitTreeUi();
+      return;
+    }
+
+    renderedTreeSignature = signature;
+    renderedUnitRefs.length = 0;
+    unitTreeEl.innerHTML = '';
+
+    registry.forEach((unit) => {
       const groupEl = document.createElement('div');
-      groupEl.className = `admin-unit-group${isUnitHidden ? ' is-masked' : ''}`;
+      groupEl.className = 'admin-unit-group';
 
       const headerEl = document.createElement('div');
       headerEl.className = 'admin-unit-header';
@@ -763,17 +864,20 @@ export function initAdminBackend(options = {}) {
       const unitCheckbox = document.createElement('input');
       unitCheckbox.type = 'checkbox';
       unitCheckbox.className = 'admin-toggle-checkbox';
-      unitCheckbox.checked = !isUnitHidden;
       unitCheckbox.addEventListener('change', () => {
         if (unitCheckbox.checked) {
           hiddenIds.delete(unit.id);
+          // 若先前是所有子區塊被逐一遮蔽，勾選父層恢復時一併全數打開
+          if (unit.subSlides.length > 0 && unit.subSlides.every((s) => hiddenIds.has(s.id))) {
+            unit.subSlides.forEach((s) => hiddenIds.delete(s.id));
+          }
         } else {
           hiddenIds.add(unit.id);
         }
         persistHiddenChanges();
         applyHiddenState();
         renderPresets();
-        renderUnitTree();
+        syncUnitTreeUi();
       });
 
       const unitText = document.createElement('span');
@@ -782,36 +886,34 @@ export function initAdminBackend(options = {}) {
       unitLabel.append(unitCheckbox, unitText);
 
       const statusTag = document.createElement('span');
-      statusTag.className = `admin-status-tag ${isUnitHidden ? 'admin-status-tag--off' : 'admin-status-tag--on'}`;
-      statusTag.textContent = isUnitHidden ? '已遮蔽' : '顯示中';
+      statusTag.className = 'admin-status-tag admin-status-tag--on';
 
       headerEl.append(unitLabel, statusTag);
       groupEl.appendChild(headerEl);
 
+      const subRefs = [];
       if (unit.subSlides.length > 0) {
         const subWrap = document.createElement('div');
         subWrap.className = 'admin-subslides-list';
 
         unit.subSlides.forEach((sub) => {
-          const isSubHidden = hiddenIds.has(sub.id);
           const subLabel = document.createElement('label');
-          subLabel.className = `admin-subslide-item${isUnitHidden ? ' is-disabled' : ''}`;
+          subLabel.className = 'admin-subslide-item';
 
           const subCheckbox = document.createElement('input');
           subCheckbox.type = 'checkbox';
           subCheckbox.className = 'admin-subslide-checkbox';
-          subCheckbox.checked = !isSubHidden;
-          subCheckbox.disabled = isUnitHidden;
           subCheckbox.addEventListener('change', () => {
             if (subCheckbox.checked) {
               hiddenIds.delete(sub.id);
+              hiddenIds.delete(unit.id);
             } else {
               hiddenIds.add(sub.id);
             }
             persistHiddenChanges();
             applyHiddenState();
             renderPresets();
-            renderUnitTree();
+            syncUnitTreeUi();
           });
 
           const subText = document.createElement('span');
@@ -819,15 +921,17 @@ export function initAdminBackend(options = {}) {
 
           subLabel.append(subCheckbox, subText);
           subWrap.appendChild(subLabel);
+          subRefs.push({ id: sub.id, labelEl: subLabel, checkboxEl: subCheckbox });
         });
 
         groupEl.appendChild(subWrap);
       }
 
       unitTreeEl.appendChild(groupEl);
+      renderedUnitRefs.push({ id: unit.id, groupEl, unitCheckbox, statusTag, subRefs });
     });
 
-    visibilityCounterEl.textContent = `目前顯示 ${visibleLeafSlides} / ${totalLeafSlides} 個課程投影片區塊（首頁總覽固定保留）`;
+    syncUnitTreeUi();
   }
 
   /* --------------------------------------------------------------------------
@@ -870,19 +974,49 @@ export function initAdminBackend(options = {}) {
     };
   }
 
-  instructorForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  // P1-1：講師表單 300ms debounce 自動儲存，切分頁或關閉視窗亦立即沖刷寫入
+  let instructorAutosaveTimer = null;
+  let instructorDirty = false;
+
+  function flushInstructorAutosave(withToast = false) {
+    if (instructorAutosaveTimer) {
+      window.clearTimeout(instructorAutosaveTimer);
+      instructorAutosaveTimer = null;
+    }
+    if (!instructorDirty && !withToast) return;
+    instructorDirty = false;
     const saved = saveInstructorProfile(collectInstructorForm(), { persist: true });
     updateAvatarPreview(saved.avatarUrl, saved.name);
     updateShareUrl();
-    showToast('✅ 講師簡介已儲存並即時更新至頁面！');
-  });
+    if (withToast) {
+      showToast('✅ 講師簡介已儲存並即時更新至頁面！');
+    }
+  }
 
-  instructorForm.elements.avatarUrl.addEventListener('input', () => {
+  instructorForm.addEventListener('input', () => {
+    instructorDirty = true;
     updateAvatarPreview(
       instructorForm.elements.avatarUrl.value,
       instructorForm.elements.name.value
     );
+    window.clearTimeout(instructorAutosaveTimer);
+    instructorAutosaveTimer = window.setTimeout(() => {
+      flushInstructorAutosave(false);
+    }, 300);
+  });
+
+  instructorForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    instructorDirty = true;
+    flushInstructorAutosave(true);
+  });
+
+  workspaceEl.addEventListener('tabs:change', () => {
+    flushInstructorAutosave(false);
+  });
+
+  dialogEl.addEventListener('close', () => {
+    flushInstructorAutosave(false);
   });
 
   avatarFileInput.addEventListener('change', async (event) => {
@@ -918,7 +1052,7 @@ export function initAdminBackend(options = {}) {
   });
 
   /* --------------------------------------------------------------------------
-     場次專屬分享連結產生器 (?course=...)
+     場次專屬分享連結產生器 (?course=...) — P0-3 + P1-6 diff 精簡編碼
      -------------------------------------------------------------------------- */
   function updateShareUrl() {
     const incHidden = shareIncHiddenEl.checked;
@@ -928,18 +1062,19 @@ export function initAdminBackend(options = {}) {
 
     shareHiddenCountEl.textContent = String(hiddenIds.size);
 
-    if (incHidden && hiddenIds.size > 0) {
+    // P0-3：只要勾選遮蔽設定，即一律寫入 h 陣列（含 0 項遮蔽之空陣列 []），徹底避免學員舊快取汙染
+    if (incHidden) {
       payload.h = Array.from(hiddenIds);
     }
 
+    // P1-6：採用 diff 精簡短鍵編碼，將網址與 QR Code 密度大幅壓縮
     if (incProfile) {
       const profile = loadInstructorProfile();
-      const shareProfile = { ...profile };
-      if (shareProfile.avatarUrl.startsWith('data:')) {
-        shareProfile.avatarUrl = '';
-        omittedLocalAvatar = true;
+      const { diff, omittedLocalAvatar: omitted } = buildCompactProfileDiff(profile);
+      omittedLocalAvatar = omitted;
+      if (Object.keys(diff).length > 0) {
+        payload.p = diff;
       }
-      payload.p = shareProfile;
     }
 
     shareAvatarNoteEl.hidden = !omittedLocalAvatar;
@@ -1020,7 +1155,7 @@ export function initAdminBackend(options = {}) {
     syncPinUi();
     showToast(
       pinConfig.enabled
-        ? `🔐 已啟用講師 PIN 保護（PIN：${pinConfig.pin}）。`
+        ? '🔐 已啟用講師 PIN 保護（請妥善記住您設定的 PIN 碼）。'
         : '🔓 已關閉講師 PIN 鎖保護。'
     );
   });
@@ -1090,7 +1225,7 @@ export function initAdminBackend(options = {}) {
 
   refreshTreeBtn.addEventListener('click', () => {
     renderPresets();
-    renderUnitTree();
+    renderUnitTree(true);
     showToast('已重新掃描所有課程區塊。');
   });
 
@@ -1132,6 +1267,17 @@ export function initAdminBackend(options = {}) {
   if (headerAdminBtn) {
     headerAdminBtn.addEventListener('click', () => open('syllabus'));
   }
+
+  // 支援手機抽屜等處之 [data-action="open-admin"] 觸發按鈕
+  document.addEventListener('click', (event) => {
+    const trigger = event.target instanceof Element
+      ? event.target.closest('[data-action="open-admin"]')
+      : null;
+    if (trigger) {
+      event.preventDefault();
+      open(trigger.getAttribute('data-admin-tab') || 'syllabus');
+    }
+  });
 
   window.addEventListener('firstaid:open-admin', (event) => {
     open(event.detail?.tab || 'syllabus');

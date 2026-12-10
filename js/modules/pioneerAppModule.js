@@ -635,6 +635,8 @@ function renderVideoInto(slotEl, videoItem, context, esc) {
         youtubeUrl,
         youtubeSource: '內政部消防署官方頻道',
         youtubeLabel: '內政部消防署官方 YouTube',
+        localSrc: '',
+        defaultSource: 'youtube',
         description: videoItem.description,
         caption: videoItem.description,
         source: '內政部消防署官方頻道',
@@ -705,6 +707,12 @@ export function mountPioneerAppModule(containerEl, context = {}) {
       : fallbackInitAccessibleTabs;
 
   const data = resolvePioneerData(context?.facts);
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+  const isIosDevice = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroidDevice = /Android/i.test(ua);
+  const iosHeroBtnCls = isIosDevice ? 'pa-btn pa-btn--primary' : 'pa-btn pa-btn--dark';
+  const androidHeroBtnCls = isAndroidDevice ? 'pa-btn pa-btn--primary' : 'pa-btn pa-btn--secondary';
+
   const iosQrSvg = buildQrSvgMarkup(
     data.iosUrl,
     '內政部消防署急救先鋒 App iOS App Store 下載 QR Code',
@@ -735,6 +743,26 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                 加入《${esc(data.appName)}》，<span class="pa-highlight">500 公尺內搶救黃金 4 分鐘</span>
               </h2>
               <p class="pa-hero-sub">${esc(data.subheadline)}</p>
+              <div class="pa-hero-download-row" aria-label="手機直接前往官方商店下載急救先鋒 App">
+                <a
+                  class="${iosHeroBtnCls}"
+                  href="${esc(data.iosUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span aria-hidden="true">🍎</span>
+                  <span>App Store 下載（iPhone）</span>
+                </a>
+                <a
+                  class="${androidHeroBtnCls}"
+                  href="${esc(data.androidUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span aria-hidden="true">▶</span>
+                  <span>Google Play 下載（Android）</span>
+                </a>
+              </div>
             </div>
             <aside class="pa-hero-qr-card" aria-label="內政部消防署急救先鋒官方通用下載 QR Code">
               <img
@@ -745,7 +773,11 @@ export function mountPioneerAppModule(containerEl, context = {}) {
                 data-lightbox-src="assets/slides/pioneer-app-qr.png"
                 data-lightbox-title="內政部消防署《急救先鋒》App 官方下載 QR Code"
                 data-lightbox-caption="手機相機掃描即可自動依系統導向 App Store（iOS）或 Google Play（Android）免費下載。"
+                onerror="this.hidden=true;const fb=this.closest('.pa-hero-qr-card')?.querySelector('[data-pa-hero-qr-fallback]');if(fb)fb.hidden=false;"
               >
+              <div class="pa-hero-qr-fallback" data-pa-hero-qr-fallback hidden>
+                ${iosQrSvg}
+              </div>
               <div class="pa-hero-qr-meta">
                 <strong>手機立即掃碼免費下載</strong>
                 <span>iOS / Android 一碼通用（點擊可放大投影）</span>
@@ -828,10 +860,10 @@ export function mountPioneerAppModule(containerEl, context = {}) {
       >
         <div class="pa-block-head pa-block-head--row">
           <div>
-            <span class="pa-eyebrow pa-eyebrow--blue">課堂實作引導</span>
+            <span class="pa-eyebrow pa-eyebrow--blue">立即行動指南</span>
             <h3 class="pa-block-title">現在就花 1 分鐘，三步驟完成加入</h3>
             <p class="pa-block-desc">
-              講師可點擊右側「放大投影 QR Code」切換為高對比全螢幕掃碼視窗，讓教室後排學員也能輕鬆掃描安裝。
+              使用手機瀏覽可直接點選下方商店按鈕免費安裝；若透過電腦或大螢幕觀看，也可點擊右側按鈕開啟全螢幕高對比 QR Code 掃描下載。
             </p>
           </div>
           <button
@@ -929,49 +961,20 @@ export function mountPioneerAppModule(containerEl, context = {}) {
             </div>
           </section>
         </div>
-
-        <details class="pa-instructor-tip">
-          <summary>給講師的課堂 2 分鐘引導話術（點擊展開）</summary>
-          <div class="pa-instructor-tip-body">
-            <p>
-              「各位學員，今天我們學會了 CPR、AED 與止血技能，如果離開教室後只能帶走一個行動，請現在一起拿出手機，點擊畫面上的『放大投影 QR Code』掃描下載消防署官方的《急救先鋒》App。它平時不記錄行蹤、忙碌時也能關閉不接案，還有《緊急醫療救護法》第 14-2 條免責保障——說不定哪一天，您的 4 分鐘就能救回鄰居或親友一命！」
-            </p>
-          </div>
-        </details>
       </article>
 
-      <!-- 區塊三：消防署官方介紹影片（雙版本切換＋明顯官方 YouTube 超連結按鈕） -->
+      <!-- 區塊三：消防署官方介紹影片（精簡單一官方按鈕＋切換分頁自動停播原影片） -->
       <article
         class="pa-section slide-section"
         data-slide-id="pioneer-video"
         data-slide-title="消防署官方介紹影片：《急救先鋒》"
       >
-        <div class="pa-block-head pa-block-head--row">
-          <div>
-            <span class="pa-eyebrow">內政部消防署官方影音</span>
-            <h3 class="pa-block-title">官方介紹影片：看見急救先鋒的真實運作</h3>
-            <p class="pa-block-desc">
-              影片來源嚴格採用內政部消防署官方頻道；可於下方內嵌播放器直接播放，或點擊官方超連結按鈕另開 YouTube 視窗全螢幕放映。
-            </p>
-          </div>
-          <div class="pa-video-quick-links" aria-label="內政部消防署 YouTube 官方超連結">
-            ${data.videos
-              .map(
-                (v) => `
-              <a
-                class="pa-btn pa-btn--primary"
-                href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span aria-hidden="true">▶</span>
-                <span>YouTube 觀看：${esc(v.tabLabel)}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            `
-              )
-              .join('')}
-          </div>
+        <div class="pa-block-head">
+          <span class="pa-eyebrow">內政部消防署官方影音</span>
+          <h3 class="pa-block-title">官方介紹影片：看見急救先鋒的真實運作</h3>
+          <p class="pa-block-desc">
+            影片來源均為內政部消防署官方頻道；可切換下方分頁於頁內觀看，或點選影片下方官方連結另開 YouTube 視窗播放。
+          </p>
         </div>
 
         <div class="pa-tabs-wrapper" data-pa-video-tabs>
@@ -1007,22 +1010,6 @@ export function mountPioneerAppModule(containerEl, context = {}) {
               ${idx === 0 ? '' : 'hidden'}
             >
               <div class="pa-video-slot" data-pa-video-slot="${esc(v.id)}"></div>
-              <div class="pa-video-official-bar">
-                <div class="pa-video-official-info">
-                  <span class="pa-pill">官方授權來源：${esc(v.sourceAgency || '內政部消防署')}</span>
-                  <span class="pa-video-official-url">
-                    https://www.youtube.com/watch?v=${esc(v.youtubeId)}
-                  </span>
-                </div>
-                <a
-                  class="pa-btn pa-btn--secondary"
-                  href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ↗ 另開內政部消防署 YouTube 官方影片
-                </a>
-              </div>
             </div>
           `
             )
@@ -1130,10 +1117,40 @@ export function mountPioneerAppModule(containerEl, context = {}) {
     }
   });
 
-  // 2. 初始化影片分頁無障礙互動
+  // 2. 初始化影片分頁無障礙互動，並在切換分頁時停止原播放中的 YouTube iframe 避免重音
   const videoTabsRoot = containerEl.querySelector('[data-pa-video-tabs]');
   if (videoTabsRoot) {
     bindTabs(videoTabsRoot);
+
+    const stopHiddenVideos = () => {
+      const panels = videoTabsRoot.querySelectorAll(':scope > [role="tabpanel"]');
+      panels.forEach((panel) => {
+        if (!panel.hidden) return;
+        panel.querySelectorAll('iframe').forEach((frame) => {
+          try {
+            frame.contentWindow?.postMessage(
+              JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }),
+              '*'
+            );
+          } catch {
+            // 跨網域 postMessage 忽略即可
+          }
+          // 重置 iframe src 以徹底中止背景播放音軌
+          const currentSrc = frame.getAttribute('src');
+          if (currentSrc) {
+            frame.setAttribute('src', currentSrc);
+          }
+        });
+      });
+    };
+
+    const outerTablist = videoTabsRoot.querySelector(':scope > [role="tablist"]');
+    if (outerTablist) {
+      outerTablist.addEventListener('tabs:change', stopHiddenVideos);
+      outerTablist.addEventListener('click', () => {
+        window.requestAnimationFrame(stopHiddenVideos);
+      });
+    }
   }
 
   // 3. 綁定原生 <dialog closedby="any"> 放大投影 QR Code 視窗

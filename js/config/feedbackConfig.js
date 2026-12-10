@@ -456,25 +456,25 @@ export function getModeMeta(mode) {
   switch (mode) {
     case 'googleForm':
       return {
-        label: 'Google 表單串接',
+        label: '填寫後將直接送達授課團隊',
         shortLabel: 'Google 表單',
         badgeClass: 'fb-badge--cloud',
-        description: '送出時背景同步傳送至指定 Google 表單，並於本機即時顯示學員留言。',
+        description: '您的回饋會自動送達課程團隊，並於本裝置留存紀錄。',
       };
     case 'firebase':
       return {
-        label: 'Firebase 雲端即時牆',
+        label: '雲端即時留言牆已連線',
         shortLabel: 'Firebase 即時',
         badgeClass: 'fb-badge--realtime',
-        description: '透過 Firestore REST API 跨裝置即時同步，所有學員手機與投影幕共享同一面留言牆。',
+        description: '跨裝置即時同步，所有學員與現場投影共享同一面留言牆。',
       };
     case 'local':
     default:
       return {
-        label: '本機儲存模式',
+        label: '本機課後心得記錄',
         shortLabel: '本機模式',
         badgeClass: 'fb-badge--local',
-        description: '資料儲存於目前裝置瀏覽器（localStorage），免設定即可展示並匯出 CSV。',
+        description: '心得將暫存於目前裝置瀏覽器，供本機檢視與課後整理。',
       };
   }
 }
