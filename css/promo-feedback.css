@@ -1,0 +1,2121 @@
+/* ============================================================================
+ * Pane 4 專屬樣式：內政部消防署《急救先鋒》App 推廣區 (.pa-*) + 課後回饋留言板 (.fb-*)
+ * 完美搭配 Color Hunt 投影黃金配色（60% 暖象牙白 #F6F3EC / 30% 海軍藍 #1B3C73 / 10% 救援緋紅 #C81E1E / 琥珀金 #D97706）
+ * ========================================================================== */
+
+.pa-module,
+.fb-module {
+  --pa-primary: var(--color-primary, #c81e1e);
+  --pa-primary-dark: var(--color-primary-dark, #991b1b);
+  --pa-secondary: var(--color-secondary, #1b3c73);
+  --pa-secondary-dark: var(--color-secondary-dark, #102542);
+  --pa-slate-blue: var(--color-slate-blue, #40679e);
+  --pa-accent: var(--color-accent, #d97706);
+  --pa-accent-soft: var(--color-accent-soft, #fef3c7);
+  --pa-success: var(--color-success, #15803d);
+  --pa-bg: var(--color-bg, #f6f3ec);
+  --pa-surface: var(--color-surface, #fffdf9);
+  --pa-surface-alt: var(--color-surface-alt, #efece3);
+  --pa-text: var(--color-text, #102542);
+  --pa-muted: var(--color-text-muted, #475569);
+  --pa-border: var(--color-border, #d8d1c2);
+  --pa-radius-md: var(--radius-md, 12px);
+  --pa-radius-lg: var(--radius-lg, 20px);
+  --pa-shadow-sm: var(--shadow-sm, 0 2px 10px rgb(16 37 66 / 0.06));
+  --pa-shadow-md: var(--shadow-md, 0 12px 28px rgb(16 37 66 / 0.12));
+
+  display: grid;
+  gap: 2rem;
+  color: var(--pa-text);
+}
+
+/* 通用卡片區塊 */
+.pa-section,
+.fb-section {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: var(--pa-shadow-sm);
+}
+
+/* 標籤膠囊 */
+.pa-eyebrow,
+.fb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: #fee2e2;
+  color: var(--pa-primary-dark);
+}
+
+.pa-eyebrow--gold {
+  background: var(--pa-accent-soft);
+  color: #92400e;
+}
+
+.pa-eyebrow--blue {
+  background: #e6eef8;
+  color: var(--pa-secondary);
+}
+
+/* 按鈕（全面滿足 48px 觸控目標與防縮放字級） */
+.pa-btn,
+.fb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--pa-radius-md);
+  border: 2px solid transparent;
+  font-size: max(1rem, 1em);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.pa-btn:focus-visible,
+.fb-btn:focus-visible,
+.pa-tab:focus-visible,
+.fb-filter-btn:focus-visible,
+.pa-dialog-close:focus-visible,
+.fb-dialog-close:focus-visible {
+  outline: 3px solid var(--pa-secondary);
+  outline-offset: 2px;
+}
+
+.pa-btn:active,
+.fb-btn:active {
+  transform: translateY(1px);
+}
+
+.pa-btn:disabled,
+.fb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pa-btn--primary,
+.fb-btn--primary,
+a.pa-btn--primary,
+a.fb-btn--primary,
+.pa-btn--primary span,
+.fb-btn--primary span,
+.pa-btn--primary strong,
+.fb-btn--primary strong {
+  background: var(--pa-primary);
+  color: #ffffff;
+}
+
+.pa-btn--primary span,
+.fb-btn--primary span,
+.pa-btn--primary strong,
+.fb-btn--primary strong,
+.pa-btn--secondary span,
+.fb-btn--secondary span,
+.pa-btn--secondary strong,
+.fb-btn--secondary strong,
+.pa-btn--dark span,
+.pa-btn--dark strong {
+  background: transparent;
+  color: #ffffff;
+}
+
+.pa-btn--primary:hover,
+.fb-btn--primary:hover,
+a.pa-btn--primary:hover,
+a.fb-btn--primary:hover,
+a.pa-btn--primary:visited,
+a.fb-btn--primary:visited {
+  color: #ffffff;
+}
+
+.pa-btn--primary:hover,
+.fb-btn--primary:hover {
+  background: var(--pa-primary-dark);
+}
+
+.pa-btn--secondary,
+.fb-btn--secondary,
+a.pa-btn--secondary,
+a.fb-btn--secondary {
+  background: var(--pa-secondary);
+  color: #ffffff;
+}
+
+.pa-btn--secondary:hover,
+.fb-btn--secondary:hover,
+a.pa-btn--secondary:hover,
+a.fb-btn--secondary:hover,
+a.pa-btn--secondary:visited,
+a.fb-btn--secondary:visited {
+  color: #ffffff;
+}
+
+.pa-btn--secondary:hover,
+.fb-btn--secondary:hover {
+  background: var(--pa-secondary-dark);
+}
+
+.pa-btn--dark,
+a.pa-btn--dark {
+  background: var(--pa-secondary-dark);
+  color: #ffffff;
+}
+
+.pa-btn--dark:hover,
+a.pa-btn--dark:hover,
+a.pa-btn--dark:visited {
+  color: #ffffff;
+}
+
+.pa-btn--dark:hover {
+  background: var(--pa-secondary);
+}
+
+.pa-btn--outline,
+.fb-btn--outline {
+  background: var(--pa-surface);
+  color: var(--pa-text);
+  border-color: var(--pa-border);
+}
+
+.pa-btn--outline:hover,
+.fb-btn--outline:hover {
+  border-color: var(--pa-secondary);
+  color: var(--pa-secondary);
+  background: #eef3fa;
+}
+
+.fb-btn--ghost {
+  background: transparent;
+  color: var(--pa-muted);
+}
+
+.fb-btn--ghost:hover {
+  background: #f1f5f9;
+  color: var(--pa-text);
+}
+
+.pa-btn--lg,
+.fb-btn--lg {
+  padding: 0.85rem 1.5rem;
+  font-size: max(1.05rem, 1.02em);
+  box-shadow: 0 4px 14px rgb(200 30 30 / 0.24);
+}
+
+/* ============================================================================
+ * 1. 急救先鋒 App 推廣區 (.pa-*)
+ * ========================================================================== */
+
+.pa-hero {
+  background: linear-gradient(135deg, #102542 0%, #1b3c73 56%, #991b1b 100%);
+  color: #ffffff;
+  border-radius: calc(var(--pa-radius-lg) - 4px);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: 2rem;
+  border: 1px solid rgb(255 253 249 / 0.14);
+}
+
+/* 深藍 Hero 內全面強制高對比純白 / 亮雪白 / 亮琥珀金，避免被 base.css 深色標題與連結覆寫 */
+.pa-hero h1,
+.pa-hero h2,
+.pa-hero h3,
+.pa-hero h4 {
+  color: #ffffff;
+}
+
+.pa-hero p,
+.pa-hero li,
+.pa-hero a:not(.pa-btn--outline) {
+  color: #f8fafc;
+}
+
+.pa-hero a:not(.pa-btn--outline):hover {
+  color: #fde68a;
+}
+
+.pa-hero strong {
+  color: #fde68a;
+}
+
+.pa-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pa-hero .pa-eyebrow {
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.pa-hero .pa-eyebrow--gold {
+  background: #fef3c7;
+  color: #78350f;
+  border-color: transparent;
+}
+
+.pa-hero-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.pa-hero-title .pa-highlight,
+.pa-highlight {
+  color: #fde68a;
+  text-decoration: underline;
+  text-decoration-color: #fde68a;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.pa-hero-sub {
+  margin: 0 0 1.5rem;
+  max-width: 72ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  color: #f8fafc;
+}
+
+.pa-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pa-stat-item {
+  background: rgb(16 37 66 / 0.56);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--pa-radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #f8fafc;
+}
+
+.pa-stat-item h1,
+.pa-stat-item h2,
+.pa-stat-item h3,
+.pa-stat-item h4,
+.pa-stat-item strong,
+.pa-stat-value {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  color: #fde68a;
+  line-height: 1.2;
+}
+
+.pa-stat-item p,
+.pa-stat-item span,
+.pa-stat-item a,
+.pa-stat-label {
+  font-size: 0.92rem;
+  color: #f8fafc;
+}
+
+.pa-block + .pa-block {
+  margin-top: 2rem;
+}
+
+.pa-block-head {
+  margin-bottom: 1.25rem;
+}
+
+.pa-block-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pa-block-title {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--pa-text);
+}
+
+.pa-block-desc {
+  margin: 0;
+  color: var(--pa-muted);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* 運作原理 4 階段卡片 */
+.pa-workflow-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pa-workflow-card {
+  position: relative;
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-border);
+  border-top: 4px solid var(--pa-primary);
+  border-radius: var(--pa-radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pa-workflow-step {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--pa-primary);
+}
+
+.pa-workflow-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--pa-text);
+}
+
+.pa-workflow-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--pa-muted);
+}
+
+/* 四大安心保障 */
+.pa-reassurance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pa-reassurance-card {
+  background: var(--pa-surface);
+  border: 1px solid var(--pa-border);
+  border-left: 5px solid var(--pa-secondary);
+  border-radius: var(--pa-radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pa-reassurance-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pa-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e6eef8;
+  color: var(--pa-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pa-icon-circle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pa-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: var(--pa-success);
+}
+
+.pa-reassurance-title {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--pa-text);
+}
+
+.pa-reassurance-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--pa-muted);
+}
+
+/* 三步驟加入指南 */
+.pa-steps-grid {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pa-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  padding: 1.15rem;
+}
+
+.pa-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pa-primary);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pa-step-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.pa-step-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--pa-muted);
+}
+
+/* 雙平台下載與 QR Code 卡片 */
+.pa-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pa-platform-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--pa-bg);
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-lg);
+  padding: 1.35rem;
+}
+
+.pa-platform-card--ios {
+  border-color: #cbd5e1;
+}
+
+.pa-platform-card--android {
+  border-color: #bae6fd;
+}
+
+.pa-platform-tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+.pa-platform-tag--android {
+  background: #e0f2fe;
+  color: var(--pa-secondary);
+}
+
+.pa-platform-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+}
+
+.pa-platform-desc {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--pa-muted);
+}
+
+.pa-platform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pa-url-caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--pa-muted);
+  word-break: break-all;
+}
+
+.pa-qr-frame {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: var(--pa-radius-md);
+  padding: 0.6rem;
+  text-align: center;
+  box-shadow: var(--pa-shadow-sm);
+}
+
+.pa-qr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.pa-qr-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* 講師話術折疊提示 */
+.pa-instructor-tip {
+  margin-top: 1.35rem;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: var(--pa-radius-md);
+  padding: 0.9rem 1.15rem;
+}
+
+.pa-instructor-tip summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #92400e;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.pa-instructor-tip-body p {
+  margin: 0.65rem 0 0;
+  line-height: 1.75;
+  color: #78350f;
+}
+
+/* 標準無障礙分頁（底線指示器，不單靠顏色） */
+.pa-tablist,
+.pa-qr-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 2px solid var(--pa-border);
+  margin-bottom: 1.25rem;
+}
+
+.pa-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.65rem 1.15rem;
+  border: none;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--pa-muted);
+  font-size: max(1rem, 1em);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pa-tab:hover {
+  color: var(--pa-text);
+  background: #f1f5f9;
+}
+
+.pa-tab[aria-selected='true'] {
+  color: var(--pa-primary-dark);
+  font-weight: 800;
+  border-bottom-color: var(--pa-primary);
+  background: #fef2f2;
+}
+
+.pa-tab-badge {
+  font-size: 0.78rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.pa-tab[aria-selected='true'] .pa-tab-badge {
+  background: var(--pa-primary);
+  color: #ffffff;
+}
+
+/* 內建影片保底播放器 */
+.pa-video-fallback {
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  overflow: hidden;
+  background: var(--pa-bg);
+}
+
+.pa-video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+
+.pa-video-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pa-video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.pa-video-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.pa-video-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--pa-muted);
+}
+
+/* 官方 YouTube 超連結快速按鈕列（與內嵌播放器並存） */
+.pa-video-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pa-video-official-bar {
+  margin-top: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--pa-radius-md);
+  border: 2px solid #cbd5e1;
+  background: var(--pa-surface-alt);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.pa-video-official-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pa-video-official-url {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.88rem;
+  color: var(--pa-secondary-dark);
+  word-break: break-all;
+}
+
+/* ============================================================================
+ * 2. 原生 <dialog closedby="any">（QR Code 投影 & 講師雲端設定）
+ * ========================================================================== */
+
+.pa-qr-dialog,
+.fb-settings-dialog {
+  width: min(920px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-lg);
+  background: var(--pa-surface);
+  color: var(--pa-text);
+  box-shadow: 0 24px 64px rgb(15 23 42 / 0.35);
+  overflow: auto;
+  margin: auto;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@starting-style {
+  .pa-qr-dialog[open],
+  .fb-settings-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.pa-qr-dialog::backdrop,
+.fb-settings-dialog::backdrop {
+  background: rgb(15 23 42 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.pa-qr-dialog-inner {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.pa-qr-dialog-head,
+.fb-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pa-qr-dialog-title,
+.fb-dialog-title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.pa-dialog-close,
+.fb-dialog-close {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pa-radius-md);
+  border: 2px solid var(--pa-border);
+  background: var(--pa-bg);
+  color: var(--pa-text);
+  font-size: max(1rem, 1em);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pa-dialog-close:hover,
+.fb-dialog-close:hover {
+  background: #fee2e2;
+  border-color: var(--pa-primary);
+  color: var(--pa-primary-dark);
+}
+
+.pa-qr-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.pa-qr-stage[data-mode='ios'],
+.pa-qr-stage[data-mode='android'] {
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
+}
+
+.pa-qr-stage[data-mode='ios'] [data-platform='android'],
+.pa-qr-stage[data-mode='android'] [data-platform='ios'] {
+  display: none;
+}
+
+.pa-qr-stage-card {
+  margin: 0;
+  padding: 1.25rem;
+  border: 3px solid #0f172a;
+  border-radius: var(--pa-radius-lg);
+  background: #ffffff;
+  text-align: center;
+}
+
+.pa-qr-stage-box {
+  width: min(100%, 340px);
+  margin: 0 auto;
+}
+
+.pa-qr-stage[data-mode='ios'] .pa-qr-stage-box,
+.pa-qr-stage[data-mode='android'] .pa-qr-stage-box {
+  width: min(100%, 380px);
+}
+
+.pa-qr-stage-caption {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pa-qr-stage-caption strong {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.pa-qr-stage-caption span {
+  font-size: 0.85rem;
+  color: var(--pa-muted);
+  word-break: break-all;
+}
+
+.pa-qr-dialog-foot {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: var(--pa-muted);
+  font-size: 0.95rem;
+}
+
+.pa-qr-dialog-foot p {
+  margin: 0;
+}
+
+/* ============================================================================
+ * 3. 課後回饋與提問留言板 (.fb-*)
+ * ========================================================================== */
+
+.fb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fb-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.fb-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.fb-badge--local {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.fb-badge--cloud {
+  background: #e0f2fe;
+  color: var(--pa-secondary);
+}
+
+.fb-badge--realtime {
+  background: #dcfce7;
+  color: var(--pa-success);
+}
+
+.fb-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+.fb-subtitle {
+  margin: 0;
+  color: var(--pa-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.fb-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* 即時統計卡片 */
+.fb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.fb-stat-card {
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fb-stat-card--accent {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.fb-stat-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pa-muted);
+}
+
+.fb-stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fb-stat-number {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--pa-text);
+}
+
+.fb-stat-card--accent .fb-stat-number {
+  color: var(--pa-primary);
+}
+
+.fb-stat-stars {
+  color: var(--pa-accent);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+.fb-stat-unit {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pa-muted);
+}
+
+.fb-stat-sub {
+  font-size: 0.85rem;
+  color: var(--pa-muted);
+}
+
+/* 回饋表單（嚴格現代網頁表單與無障礙規範） */
+.fb-form {
+  border-top: 2px dashed var(--pa-border);
+  padding-top: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fb-form-heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* 反機器人蜜罐（視覺隱藏，不使用 display:none 確保自動化程式可觸發） */
+.fb-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  left: -9999px;
+}
+
+.fb-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fb-fieldset {
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  padding: 1rem 1.15rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fb-fieldset.is-invalid {
+  border-color: var(--pa-primary);
+  background: #fff5f5;
+}
+
+.fb-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fb-label {
+  font-size: max(1rem, 1em);
+  font-weight: 700;
+  color: var(--pa-text);
+}
+
+.fb-required {
+  color: var(--pa-primary);
+  font-weight: 800;
+}
+
+.fb-optional {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--pa-muted);
+}
+
+.fb-char-count {
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pa-muted);
+}
+
+/* 輸入框：強制 48px 高度與 max(1rem, 1em) 防止 iOS 自動縮放 */
+.fb-input,
+.fb-select,
+.fb-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  background: #ffffff;
+  color: var(--pa-text);
+  font-family: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.fb-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.fb-input:focus-visible,
+.fb-select:focus-visible,
+.fb-textarea:focus-visible {
+  outline: 3px solid rgb(15 76 129 / 0.28);
+  outline-offset: 0;
+  border-color: var(--pa-secondary);
+}
+
+/* 現代 :user-invalid 與 :user-valid 驗證樣式（搭配 JS aria-invalid 同步） */
+.fb-input:user-invalid,
+.fb-select:user-invalid,
+.fb-textarea:user-invalid,
+.fb-input.is-invalid,
+.fb-select.is-invalid,
+.fb-textarea.is-invalid {
+  border-color: var(--pa-primary);
+  background-color: #fff5f5;
+}
+
+.fb-input:user-valid,
+.fb-select:user-valid,
+.fb-textarea:user-valid {
+  border-color: var(--pa-success);
+}
+
+.fb-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--pa-muted);
+}
+
+.fb-error {
+  margin: 0;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pa-primary-dark);
+}
+
+.fb-error:empty {
+  display: none;
+}
+
+/* 1–5 星互動評分群組 */
+.fb-star-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.fb-star-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  min-width: 78px;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  background: #ffffff;
+  font-size: max(1rem, 1em);
+  font-weight: 700;
+  color: var(--pa-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.fb-sr-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.fb-star-option:has(input:focus-visible) {
+  outline: 3px solid var(--pa-secondary);
+  outline-offset: 2px;
+}
+
+.fb-star-face {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  transition: color 0.15s ease;
+}
+
+.fb-star-option.is-active {
+  border-color: var(--pa-accent);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.fb-star-option.is-active .fb-star-face {
+  color: var(--pa-accent);
+}
+
+.fb-rating-live {
+  font-weight: 600;
+  color: #92400e;
+}
+
+/* 複選單元晶片 & 單選 App 選項 */
+.fb-chip-grid,
+.fb-radio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fb-chip-option,
+.fb-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.5rem 0.95rem;
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  background: #ffffff;
+  font-size: max(1rem, 1em);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fb-chip-input,
+.fb-radio-input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--pa-secondary);
+  cursor: pointer;
+}
+
+.fb-chip-option:has(input:checked),
+.fb-radio-option:has(input:checked) {
+  border-color: var(--pa-secondary);
+  background: #f0f9ff;
+  color: var(--pa-secondary);
+}
+
+.fb-chip-option:has(input:focus-visible),
+.fb-radio-option:has(input:focus-visible) {
+  outline: 3px solid var(--pa-secondary);
+  outline-offset: 2px;
+}
+
+/* 表單送出列與狀態橫幅 */
+.fb-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fb-status-banner,
+.fb-test-result {
+  flex: 1 1 280px;
+  min-height: 24px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  border-radius: var(--pa-radius-md);
+}
+
+.fb-status-banner:empty,
+.fb-test-result:empty {
+  display: none;
+}
+
+.fb-status-banner.is-success,
+.fb-test-result.is-success {
+  padding: 0.75rem 1rem;
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.fb-status-banner.is-error,
+.fb-test-result.is-error {
+  padding: 0.75rem 1rem;
+  background: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fca5a5;
+}
+
+.fb-status-banner.is-info,
+.fb-test-result.is-info {
+  padding: 0.75rem 1rem;
+  background: #e0f2fe;
+  color: #0c4a6e;
+  border: 1px solid #7dd3fc;
+}
+
+/* ============================================================================
+ * 4. 可篩選學員留言牆
+ * ========================================================================== */
+
+.fb-wall-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fb-wall-title {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.fb-wall-desc {
+  margin: 0;
+  color: var(--pa-muted);
+}
+
+.fb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.fb-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0.5rem 0.95rem;
+  border: 2px solid var(--pa-border);
+  border-radius: 999px;
+  background: var(--pa-surface);
+  color: var(--pa-text);
+  font-size: max(0.95rem, 0.95em);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fb-filter-btn[aria-pressed='true'] {
+  background: var(--pa-secondary);
+  border-color: var(--pa-secondary);
+  color: #ffffff;
+}
+
+.fb-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.fb-filter-btn[aria-pressed='true'] .fb-filter-count {
+  background: rgb(255 255 255 / 0.22);
+  color: #ffffff;
+}
+
+.fb-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.fb-card {
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fb-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fb-card-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.fb-card-name {
+  font-size: 1.05rem;
+  color: var(--pa-text);
+}
+
+.fb-card-role {
+  font-size: 0.85rem;
+  color: var(--pa-muted);
+}
+
+.fb-card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--pa-accent);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.fb-card-rating-num {
+  font-size: 0.88rem;
+  color: #92400e;
+}
+
+.fb-card-comment {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--pa-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fb-card-units {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fb-unit-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: var(--pa-secondary);
+}
+
+.fb-card-foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.fb-app-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.fb-app-pill--yes {
+  background: #dcfce7;
+  color: var(--pa-success);
+}
+
+.fb-app-pill--no {
+  background: #f1f5f9;
+  color: var(--pa-muted);
+}
+
+.fb-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--pa-muted);
+}
+
+.fb-src-tag {
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.fb-src--demo {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.fb-src--local {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.fb-src--cloud {
+  background: #e0f2fe;
+  color: var(--pa-secondary);
+}
+
+.fb-src--realtime {
+  background: #dcfce7;
+  color: var(--pa-success);
+}
+
+.fb-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  color: var(--pa-muted);
+}
+
+/* ============================================================================
+ * 5. 講師雲端串接設定視窗內部排版
+ * ========================================================================== */
+
+.fb-settings-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fb-dialog-head {
+  padding: 1.25rem 1.5rem 0;
+}
+
+.fb-dialog-body {
+  padding: 0.5rem 1.5rem 1.25rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.fb-mode-cards {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.fb-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  cursor: pointer;
+}
+
+.fb-mode-option input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--pa-primary);
+}
+
+.fb-mode-option:has(input:checked) {
+  border-color: var(--pa-primary);
+  background: #fef2f2;
+}
+
+.fb-mode-option strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.fb-mode-option small {
+  color: var(--pa-muted);
+  line-height: 1.5;
+}
+
+.fb-cfg-panel {
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-border);
+  border-radius: var(--pa-radius-md);
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.fb-cfg-panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.fb-cfg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+/* Google 表單預填連結一鍵自動解析精靈框 */
+.fb-prefill-box {
+  background: var(--pa-surface);
+  border: 2px solid var(--pa-secondary);
+  border-radius: var(--pa-radius-md);
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fb-textarea--compact {
+  min-height: 76px;
+}
+
+.fb-prefill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* 10 秒自動建立 Google 表單（Apps Script）折疊精靈 */
+.fb-script-wizard {
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: var(--pa-radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.fb-script-wizard summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #92400e;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.fb-script-wizard-body {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fb-script-steps {
+  margin: 0;
+  padding-left: 1.35rem;
+  color: #78350f;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
+
+.fb-script-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fb-script-code {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #102542;
+  color: #f8fafc;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.fb-script-code code,
+.fb-script-code span,
+.fb-script-code strong {
+  color: #f8fafc;
+  background: transparent;
+}
+
+/* 預綁定專屬 Google 表單狀態標籤與置頂 2 步驟啟用卡 */
+.fb-bound-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+
+.fb-bound-badge.is-active {
+  background: #dcfce7;
+  color: #14532d;
+  border-color: #86efac;
+}
+
+.fb-bound-card {
+  background: linear-gradient(135deg, #102542 0%, #1b3c73 100%);
+  color: #f8fafc;
+  border: 2px solid #40679e;
+  border-radius: var(--pa-radius-md);
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fb-bound-card h1,
+.fb-bound-card h2,
+.fb-bound-card h3,
+.fb-bound-card h4,
+.fb-bound-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.fb-bound-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fb-bound-card code {
+  background: rgb(255 255 255 / 0.16);
+  color: #fde68a;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+}
+
+.fb-bound-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.fb-bound-state.is-ready {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.fb-bound-card-note {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+
+.fb-bound-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+
+.fb-bound-steps strong {
+  color: #fde68a;
+}
+
+.fb-bound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.2rem;
+}
+
+.fb-bound-card .fb-btn--outline {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 0.45);
+}
+
+.fb-bound-card .fb-btn--outline:hover {
+  background: rgb(255 255 255 / 0.24);
+  color: #fde68a;
+  border-color: #fde68a;
+}
+
+/* 自動解析填入欄位時的柔金高亮回饋 */
+@keyframes fbParsedFlash {
+  0% {
+    background-color: #fef3c7;
+    border-color: #d97706;
+  }
+  100% {
+    background-color: #ffffff;
+    border-color: var(--pa-success);
+  }
+}
+
+.fb-input.is-parsed-highlight {
+  animation: fbParsedFlash 1.2s ease-out forwards;
+}
+
+.fb-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem 1.35rem;
+  border-top: 1px solid var(--pa-border);
+  background: var(--pa-bg);
+}
+
+.fb-dialog-foot-spacer {
+  flex: 1 1 auto;
+}
+
+/* ============================================================================
+ * 6. 課堂簡報投影模式（body.presentation-mode）最佳化與 16:9 畫框適配
+ * ========================================================================== */
+
+/* 巢狀 .slide-section 相容保護：
+ * 外層容器保持透明且不覆寫寬高比，讓內部 .pa-section.is-active-slide / .fb-section.is-active-slide
+ * 完整繼承 presentation.css 的 16:9 簡報畫框比例！ */
+body.presentation-mode .slide-section:has(.pa-section.is-active-slide),
+body.presentation-mode .slide-section:has(.fb-section.is-active-slide) {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+body.presentation-mode .slide-section:has(.pa-section.is-active-slide) > .container,
+body.presentation-mode .slide-section:has(.fb-section.is-active-slide) > .container {
+  max-width: none;
+  padding: 0;
+}
+
+body.presentation-mode .slide-section.is-active-slide .pa-section.slide-section,
+body.presentation-mode .slide-section.is-active-slide .fb-section.slide-section {
+  display: block;
+}
+
+body.presentation-mode .pa-section,
+body.presentation-mode .fb-section {
+  background: #fffdf8;
+  color: #102542;
+  border-width: 2px;
+  border-color: #40679e;
+  box-shadow: var(--pa-shadow-md);
+}
+
+/* 16:9 簡報畫框內部精簡留白與垂直節奏（不覆寫破壞 presentation.css 的寬高比） */
+body.presentation-mode .pa-section.is-active-slide,
+body.presentation-mode .fb-section.is-active-slide {
+  padding: clamp(1rem, 2.2vw, 1.65rem) clamp(1.25rem, 2.8vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-hero {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  margin-bottom: 1rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-hero-title {
+  font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+  margin-bottom: 0.5rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-hero-sub {
+  margin-bottom: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-hero-layout {
+  margin-bottom: 0.85rem;
+  gap: 1rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-hero-qr-img {
+  max-width: 190px;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-block + .pa-block {
+  margin-top: 1rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-block-head {
+  margin-bottom: 0.75rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-workflow-grid,
+body.presentation-mode .pa-section.is-active-slide .pa-reassurance-grid,
+body.presentation-mode .pa-section.is-active-slide .pa-steps-grid,
+body.presentation-mode .pa-section.is-active-slide .pa-download-grid,
+body.presentation-mode .fb-section.is-active-slide .fb-stats-grid,
+body.presentation-mode .fb-section.is-active-slide .fb-wall-grid {
+  gap: 0.75rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-workflow-card,
+body.presentation-mode .pa-section.is-active-slide .pa-reassurance-card,
+body.presentation-mode .pa-section.is-active-slide .pa-step-card,
+body.presentation-mode .pa-section.is-active-slide .pa-platform-card,
+body.presentation-mode .fb-section.is-active-slide .fb-stat-card,
+body.presentation-mode .fb-section.is-active-slide .fb-card {
+  padding: 0.85rem 1rem;
+}
+
+body.presentation-mode .pa-section.is-active-slide .pa-video-frame-wrap,
+body.presentation-mode .pa-section.is-active-slide .video-frame-wrap {
+  max-height: 44vh;
+}
+
+body.presentation-mode .fb-section.is-active-slide .fb-header {
+  margin-bottom: 0.85rem;
+}
+
+body.presentation-mode .fb-section.is-active-slide .fb-stats-grid {
+  margin-bottom: 1rem;
+}
+
+body.presentation-mode .fb-section.is-active-slide .fb-form {
+  padding-top: 1rem;
+  gap: 0.85rem;
+}
+
+body.presentation-mode .pa-block-title,
+body.presentation-mode .fb-title,
+body.presentation-mode .fb-wall-title {
+  color: #102542;
+}
+
+body.presentation-mode .pa-workflow-title,
+body.presentation-mode .pa-reassurance-title,
+body.presentation-mode .pa-step-title,
+body.presentation-mode .pa-platform-title {
+  font-size: 1.15rem;
+}
+
+body.presentation-mode .pa-workflow-desc,
+body.presentation-mode .pa-reassurance-desc,
+body.presentation-mode .pa-step-desc,
+body.presentation-mode .fb-card-comment {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+body.presentation-mode .pa-platform-card {
+  grid-template-columns: minmax(0, 1fr) 185px;
+  border-width: 2px;
+}
+
+body.presentation-mode .pa-instructor-tip {
+  display: none;
+}
+
+/* ============================================================================
+ * 7. 響應式斷點與動態減敏支援
+ * ========================================================================== */
+
+@media (max-width: 960px) {
+  .pa-workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pa-steps-grid,
+  .pa-download-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .pa-stat-strip,
+  .pa-workflow-grid,
+  .pa-reassurance-grid,
+  .fb-stats-grid,
+  .fb-form-row,
+  .fb-cfg-grid-2,
+  .pa-qr-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .pa-platform-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .pa-platform-actions {
+    justify-content: center;
+  }
+
+  .pa-qr-frame {
+    width: min(220px, 80%);
+    margin: 0 auto;
+  }
+
+  .fb-dialog-foot-spacer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-btn,
+  .fb-btn,
+  .pa-tab,
+  .fb-filter-btn,
+  .pa-qr-dialog,
+  .fb-settings-dialog {
+    transition: none;
+  }
+}
+
+@media print {
+  .pa-qr-dialog,
+  .fb-settings-dialog,
+  .fb-header-actions,
+  .pa-instructor-tip,
+  .fb-form {
+    display: none !important;
+  }
+}
+
+
+/* 急救先鋒 Hero 官方通用 QR Code 卡片 */
+.pa-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 320px);
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.pa-hero .pa-hero-qr-card {
+  background: #ffffff;
+  color: var(--color-text, #102542);
+  border-radius: 16px;
+  padding: 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 28px rgba(16, 37, 66, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.pa-hero .pa-hero-qr-card p,
+.pa-hero .pa-hero-qr-card h1,
+.pa-hero .pa-hero-qr-card h2,
+.pa-hero .pa-hero-qr-card h3,
+.pa-hero .pa-hero-qr-card h4 {
+  color: #102542;
+}
+
+.pa-hero-qr-img {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  border-radius: 10px;
+  cursor: zoom-in;
+  display: block;
+}
+
+.pa-hero-qr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pa-hero .pa-hero-qr-meta strong {
+  font-size: 1rem;
+  color: #102542;
+}
+
+.pa-hero .pa-hero-qr-meta span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.pa-btn--sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  min-height: 40px;
+}
+
+@media (max-width: 820px) {
+  .pa-hero-layout {
+    grid-template-columns: 1fr;
+  }
+}

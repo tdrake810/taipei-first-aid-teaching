@@ -1,0 +1,2173 @@
+{
+  "metadata": {
+    "version": "3.0.0",
+    "generatedAt": "2026-12-10",
+    "language": "zh-TW",
+    "guidelineVersion": "AHA 2025/2026 民眾版急救指引同步（取消嬰兒雙手指法、改採雙拇指環抱胸廓法／單手掌根按壓法；腹部感受呼吸起伏；消防署噴濕斷口訣；純 110 BPM 節拍器）",
+    "sourcePolicy": "僅限臺北市政府消防局／臺北市政府臺北e大、內政部消防署（含臺北市2026公版教材第27頁指定之衛福部民眾版 CPR+AED 影片），已全面清除其他縣市單位字樣與非民眾版專業術語。",
+    "preparedBy": "Pane 1（1-教材考據與官方影音）",
+    "deckCount": 4,
+    "totalSlides": 160,
+    "blsNotesXmlCount": 53,
+    "blsNonEmptyNotesCount": 52
+  },
+  "sourceDecks": [
+    {
+      "key": "bls_2026",
+      "filename": "2026基本救命術公版教材-局內教學.pptx",
+      "title": "2026 基本救命術公版教材（民眾版 CPR、異物哽塞排除法及包紮止血）",
+      "organization": "臺北市政府消防局（整合內政部消防署、衛福部、AHA、ERC、臺北e大教材）",
+      "slideCount": 54,
+      "notesXmlCount": 53,
+      "nonEmptyNotesCount": 52,
+      "topics": [
+        "民眾版 CPR+AED",
+        "DA-CPR 線上指導",
+        "異物哽塞排除法（5背擊+5腹壓）",
+        "包紮止血與止血帶",
+        "急救先鋒 App"
+      ]
+    },
+    {
+      "key": "nanny_115",
+      "filename": "115年保母成長促進會急救宣導.pptx",
+      "title": "115年保母成長促進會急救宣導",
+      "organization": "講師：曾科翰／教官：許超盈",
+      "slideCount": 41,
+      "nonEmptyNotesCount": 0,
+      "topics": [
+        "成人 CPR+AED（快快壓/用力壓/胸回彈/莫中斷、開貼插電）",
+        "兒童與嬰兒 CPR（依最新 AHA 2025/2026 指引採雙拇指環抱／單手掌根按壓）",
+        "成人與嬰兒哈姆立克法（背擊5次+胸壓5次）",
+        "加壓止血與繃帶/三角巾包紮",
+        "急救先鋒 App"
+      ]
+    },
+    {
+      "key": "resilient_tw",
+      "filename": "1150107_韌性台灣，從一雙手開始.pptx",
+      "title": "韌性台灣，從一雙手開始：全民止血的關鍵能力",
+      "organization": "臺北市政府消防局 永吉高級救護分隊 小隊長 褚偉基（EMT-P 高級救護技術員／內政部消防署緊急救護教官）",
+      "slideCount": 29,
+      "nonEmptyNotesCount": 0,
+      "topics": [
+        "致命失血時間（2–4分鐘 / 4–6分鐘）",
+        "失血程度與休克分級（成人約 5 公升血量）",
+        "消防署大出血辨識「噴、濕、斷」口訣與動靜脈壓差原理",
+        "緊急止血四步驟（安全、求救、辨識、止血）",
+        "戰術止血帶操作四步驟與綁高綁緊原則",
+        "實證存活率（休克前 90% vs 休克後 10%，Kragh 2009）",
+        "軀幹非四肢加壓與彈繃/三角巾包紮"
+      ]
+    },
+    {
+      "key": "police_aid",
+      "filename": "警察自救互救急救訓練.pptx",
+      "title": "警察自救互救急救訓練 No.98（信義／大安／婦幼聯訓）",
+      "organization": "計畫主持人：羅光廷／主講人：曾科翰（臺北市政府警察局）",
+      "slideCount": 36,
+      "nonEmptyNotesCount": 1,
+      "topics": [
+        "大出血 2–6 分鐘可能休克致命 vs 救護車平均 6–8 分鐘到場",
+        "拯救生命第一優先（自救、互救、救人）",
+        "美國自 2008 年起警員配發止血帶與隨車急救包經驗",
+        "超過 3,000 份問卷建立養成教育、常訓與裝備系統"
+      ]
+    }
+  ],
+  "teachingSchedule": {
+    "source": "2026基本救命術公版教材-局內教學.pptx 第 1 頁講師備忘錄",
+    "rules": [
+      "先講解民眾版心肺復甦術簡報約 30 分鐘，再帶學員實際操作 CPR+AED 練習。",
+      "原則上每位學員都要練習，單次練習時間不超過 2 分鐘，每位學員應練習 1 次以上。",
+      "民眾版 CPR 教學及練習完畢且有剩餘時間時，再繼續講授學習目標 2（異物哽塞、包紮止血、救護新知宣導）。",
+      "若時間不足，可請場所另約一場教授異物哽塞及後續課程。",
+      "所有技術課程均附課後複習 QR Code，教官課前務必先複習影片內容，以免造成學員混亂。",
+      "無論有沒有教到後續單元，課程最後一定要介紹「急救先鋒」App 並預留時間給民眾掃碼下載。"
+    ]
+  },
+  "cpr": {
+    "video": {
+      "id": "cpr-aed-mohw",
+      "unit": "cpr",
+      "category": "CPR+AED",
+      "title": "民眾版CPR+AED教學影片",
+      "source": "臺北市2026公版教材第27頁指定｜衛生福利部官方宣導影片",
+      "channel": "衛生福利部（臺北市2026公版教材指定）",
+      "youtubeId": "CKqW5FScAD8",
+      "url": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "watchUrl": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/CKqW5FScAD8",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 27 頁 QR Code 實測解碼（https://youtu.be/CKqW5FScAD8?si=qIMaysVs8hi6r06O）",
+      "verified": true,
+      "description": "臺北市政府消防局 2026 公版教材第 27 頁指定之衛福部官方標準示範，涵蓋叫叫壓電步驟、壓胸姿勢與 AED 操作要領，供民眾課後複習觀看。"
+    },
+    "videos": [
+      {
+        "id": "cpr-aed-mohw",
+        "unit": "cpr",
+        "category": "CPR+AED",
+        "title": "民眾版CPR+AED教學影片",
+        "source": "臺北市2026公版教材第27頁指定｜衛生福利部官方宣導影片",
+        "channel": "衛生福利部（臺北市2026公版教材指定）",
+        "youtubeId": "CKqW5FScAD8",
+        "url": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+        "watchUrl": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/CKqW5FScAD8",
+        "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 27 頁 QR Code 實測解碼（https://youtu.be/CKqW5FScAD8?si=qIMaysVs8hi6r06O）",
+        "verified": true,
+        "description": "臺北市政府消防局 2026 公版教材第 27 頁指定之衛福部官方標準示範，涵蓋叫叫壓電步驟、壓胸姿勢與 AED 操作要領，供民眾課後複習觀看。"
+      },
+      {
+        "id": "da-cpr-nfa",
+        "unit": "cpr",
+        "category": "DA-CPR",
+        "title": "內政部消防署 DA-CPR（線上指導CPR）",
+        "source": "內政部消防署官方頻道",
+        "channel": "內政部消防署",
+        "youtubeId": "QdFlxrXaaxQ",
+        "url": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+        "watchUrl": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/QdFlxrXaaxQ",
+        "discoveredFrom": "內政部消防署公開 YouTube 官方頻道查證",
+        "verified": true,
+        "description": "內政部消防署官方宣導影片，介紹撥打 119 並開啟手機擴音後，119 派遣員如何即時線上指導報案者判斷呼吸並施行高品質 CPR。"
+      },
+      {
+        "id": "cpr-metronome-110bpm",
+        "unit": "cpr",
+        "category": "CPR節拍練習",
+        "title": "110 BPM Metronome（CPR 按壓節拍輔助）",
+        "source": "115年保母成長促進會教材第 24 頁嵌入教學資源",
+        "channel": "YouTube 節拍器教學資源",
+        "youtubeId": "IxCDUZcCeZg",
+        "url": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+        "watchUrl": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/IxCDUZcCeZg",
+        "discoveredFrom": "115年保母成長促進會急救宣導.pptx 第 24 頁 XML 超連結（https://www.youtube.com/embed/IxCDUZcCeZg?feature=oembed）與已知參考 ID 核驗",
+        "verified": true,
+        "description": "每分鐘 110 下標準 CPR 胸外按壓節拍（符合每分鐘 100–120 下建議區間），供課堂實作操作時間練習。"
+      }
+    ],
+    "purpose": "有效的 CPR 可將氧氣與血液運送至腦部與心肌，暫時建立體外人工循環，減緩細胞死亡速度，增加救活機率並減少成為植物人之可能。",
+    "goldenTime": {
+      "within4Min": "4 分鐘內為黃金時間，組織仍可忍受缺氧；4 分鐘內儘速 CPR 可使電擊成功率提升為未施作 CPR 者的 3 倍。",
+      "min4to6": "4–6 分鐘腦細胞可能開始產生不可逆損傷。",
+      "over6Min": "6 分鐘以上有不同程度之腦部損傷。",
+      "over10Min": "10 分鐘以上腦細胞與心肌缺氧壞死、死亡率極高；但講師備忘錄特別強調：超過 10 分鐘仍有存活可能，務必鼓勵民眾持續急救。",
+      "ambulanceArrival": "臺北市救護車出勤至現場平均約 4 分鐘（尖峰塞車或跨轄調派可達 20 多分鐘）；全國／警政訓練教材統計平均約 6–8 分鐘，因此黃金 4 分鐘內身邊的「你」就是關鍵。"
+    },
+    "fourFearsDebunked": [
+      {
+        "fear": "怕被感染（B肝、C肝、愛滋病）",
+        "fact": "此類血液與體液傳染病主要經由不安全性行為、共用針頭及針扎傳播；除非接觸部位剛好有傷口，否則單純壓胸接觸不會傳染。"
+      },
+      {
+        "fear": "怕壓斷肋骨",
+        "fact": "壓胸按壓的是胸骨中心點，過程可能壓斷肋骨與胸骨交界的肋軟骨，但斷裂的肋骨不會刺到內臟，病人存活出院後會自行復原；放棄按壓則等同死亡，肋骨骨折的傷害遠比不上死亡。"
+      },
+      {
+        "fear": "怕壓錯活人",
+        "fact": "除長期臥床對痛無反應者外，活人接受 CPR 壓胸時臉部會有痛苦表情、手腳會明顯反抗撥開；只要仔細觀察反應就不會壓錯。"
+      },
+      {
+        "fear": "怕沒救活被告（法律責任）",
+        "fact": "依《緊急醫療救護法》第 14-2 條：救護人員以外之人，為免除他人生命之急迫危險，使用緊急救護設備或施予急救措施者，適用民法、刑法緊急避難免責之規定。"
+      }
+    ],
+    "chainOfSurvivalOHCA": [
+      "1. 儘早求救（撥打 119，啟動緊急應變系統）",
+      "2. 儘早高品質 CPR（旁觀者關鍵環節）",
+      "3. 儘早 AED 電擊去顫（旁觀者關鍵環節）",
+      "4. 儘早進階緊急醫療救護（專業救護與醫療團隊接手）",
+      "5. 整合性心臟停止後照護",
+      "6. 復健與復原"
+    ],
+    "stepsMnemonic": "確認環境安全 → 叫（確認反應）→ 叫（用手機打 119 開擴音、取得 AED）→ 確認正常呼吸 → 壓（胸部按壓）→ 電（AED 電擊）",
+    "breathingCheck": {
+      "method": "把手放在患者腹部（肚子）感受呼吸是否上下起伏（比單純目測更準確判斷有無正常換氣）。",
+      "agonalBreathing": "約 40% 心臟驟停患者在第一時間會出現「瀕死式呼吸（Agonal Breathing / Gasping）」：腹部與胸部無規律起伏、張口呼吸、頻率異常緩慢、常伴隨異常呼吸聲。凡無呼吸或慢的不正常呼吸，應立即開始壓胸。"
+    },
+    "compressionStandards": {
+      "surface": "平躺於堅硬地面、移除枕頭；若在硬床板或暫無法搬下床，先拿掉枕頭直接在床上開壓，待人手充足且能在 30 秒內移至地面再搬動。",
+      "position": "兩乳頭連線與胸骨交叉中點（手掌掌根置於胸骨上，雙手交疊、手肘打直，雙肩與手掌呈倒三角形垂直下壓）。",
+      "depth": "5–6 公分（民眾記住用全身重量垂直用力向下壓）。",
+      "rate": "每分鐘 100–120 次（每秒約 2 下），實作練習建議搭配 110 BPM 節拍器維持穩定按壓節奏。",
+      "metronomeBpm": 110,
+      "mantra6": "兩乳連線 壓胸骨｜每秒 2 下 用力壓｜壓胸回彈 莫中斷",
+      "mantra4": "快快壓（100–120/分）、用力壓（至少 5 公分）、胸回彈（完全回彈）、莫中斷"
+    },
+    "aed": {
+      "steps": "開（打開電源）→ 貼（依圖示貼上電極貼片）→ 插（插入插頭，若已預接則略過）→ 電（聽從語音指示確認無人碰觸後按電擊鈕）",
+      "padPlacementAdult": "右上片貼右胸鎖骨下方；左下片貼左乳房外側，貼片中線須對齊左腋中線。",
+      "padPlacementPediatric": "兒童若胸口面積較小避免貼片重疊，改貼前胸（胸骨正中央）與後背（兩肩胛骨之間）。",
+      "femaleNote": "女性患者不需移除內衣，僅需稍微調整內衣位置使電極貼片確實貼合於正確皮膚位置。",
+      "postShock": "電擊是將亂跳心律電停讓心臟重新開機，電擊後必須「立刻繼續 CPR」2 分鐘，直到 AED 再次自動分析心律。",
+      "illustration": "assets/slides/aed-pads-human.png"
+    },
+    "daCpr": {
+      "title": "DA-CPR（119 線上指導急救）",
+      "points": [
+        "叫患者無反應時，立即用自己手機撥打 119（免付費），119 執勤員會線上指導判斷與急救，並同步派遣救護車。",
+        "按下手機螢幕喇叭符號開啟「擴音」，邊聽指導邊壓胸。",
+        "市話雖可立即定位地址，但手機可省去回撥與往返電話的時間、搶奪黃金時間；若以市話撥打，119 會詢問手機號碼後回撥。",
+        "119 執勤員會持續線上陪伴直到救護人員抵達接手。"
+      ]
+    },
+    "stopCriteria": [
+      "病人已恢復自然呼吸及循環（如壓胸時出現痛苦表情或手來撥開，停下把手放腹部確認呼吸頻率正常且有規律起伏）",
+      "119 救護人員抵達接手",
+      "施救者筋疲力盡無法繼續"
+    ],
+    "pediatricAndInfant": {
+      "source": "AHA 2025/2026 最新急救指引＆115年保母成長促進會急救宣導",
+      "guidelineUpdate": "依最新 AHA 2025/2026 急救指引，嬰兒胸外按壓已取消雙手指（兩指法），統一改採「雙拇指環抱胸廓法（首選）」或「單手掌根按壓法（無法環抱時）」，以提供更穩定足夠的按壓深度。",
+      "childPosition": "兒童（1 歲以上至青春期）：兩乳頭連線中央胸骨處，依體型採單手或雙手掌根垂直按壓（深度約胸廓厚度 1/3、約 5 公分），速率每分鐘 100–120 次。",
+      "infantPosition": "嬰兒（1 歲以下）：兩乳頭連線正下方胸骨處，採「雙拇指環抱胸廓法（首選）」或「單手掌根按壓法（無法環抱時）」，已取消雙手指（兩指法）；按壓深度約胸廓厚度 1/3（約 4 公分），速率每分鐘 100–120 次。",
+      "illustration": "assets/slides/cpr-infant-2thumb.png"
+    }
+  },
+  "choking": {
+    "video": {
+      "id": "choking-heimlich-tfd",
+      "unit": "choking",
+      "category": "異物梗塞/哈姆立克",
+      "title": "兒童及嬰兒急救及異物哽塞處置（含 5+5 背部拍擊與腹部推壓／嬰兒拍背壓胸）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "EGHG6p_JcCQ",
+      "url": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "watchUrl": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/EGHG6p_JcCQ",
+      "localVideoPath": "assets/video/heimlich-local.mp4",
+      "officialGuideUrl": "https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07",
+      "discoveredFrom": "臺北市政府消防局 2026 公版教材第 29 頁講師備忘錄指定臺北e大課程，實測查證公開 YouTube 官方影片 ID EGHG6p_JcCQ，並搭配本機離線成人哈姆立克影片 assets/video/heimlich-local.mp4",
+      "verified": true,
+      "description": "臺北市政府消防局製作、上架於臺北市政府臺北e大數位學習網之官方教學影片，涵蓋成人與一歲以上兒童 5 次背部拍擊＋5 次腹部推壓（哈姆立克法）及一歲以下嬰兒 5 背擊＋5 壓胸處置，搭配本機離線成人示範影片切換播放。"
+    },
+    "videos": [
+      {
+        "id": "choking-heimlich-tfd",
+        "unit": "choking",
+        "category": "異物梗塞/哈姆立克",
+        "title": "兒童及嬰兒急救及異物哽塞處置（含 5+5 背部拍擊與腹部推壓／嬰兒拍背壓胸）",
+        "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局",
+        "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+        "youtubeId": "EGHG6p_JcCQ",
+        "url": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+        "watchUrl": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/EGHG6p_JcCQ",
+        "localVideoPath": "assets/video/heimlich-local.mp4",
+        "officialGuideUrl": "https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07",
+        "discoveredFrom": "臺北市政府消防局 2026 公版教材第 29 頁講師備忘錄指定臺北e大課程，實測查證公開 YouTube 官方影片 ID EGHG6p_JcCQ，並搭配本機離線成人哈姆立克影片 assets/video/heimlich-local.mp4",
+        "verified": true,
+        "description": "臺北市政府消防局製作、上架於臺北市政府臺北e大數位學習網之官方教學影片，涵蓋成人與一歲以上兒童 5 次背部拍擊＋5 次腹部推壓（哈姆立克法）及一歲以下嬰兒 5 背擊＋5 壓胸處置，搭配本機離線成人示範影片切換播放。"
+      }
+    ],
+    "officialGuideUrl": "https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07",
+    "localVideo": {
+      "path": "assets/video/heimlich-local.mp4",
+      "title": "哈姆立克急救法（本機離線教學影片）"
+    },
+    "firstAction": "發現重度異物哽塞時，先問「你噎到了嗎？」若點頭或無法發聲，務必先撥打 119，並告知患者即將協助排除異物。",
+    "mild": {
+      "signs": "意識清醒且能用力咳嗽、呼吸仍有氣流通過。",
+      "action": "鼓勵患者持續用力咳嗽與呼吸，絕對不要拍背或干擾自發性咳嗽。"
+    },
+    "severe": {
+      "signs": [
+        "咳嗽聲音逐漸微弱或無聲咳嗽",
+        "呼吸更加困難或無法呼吸",
+        "吸氣時出現高頻雜音（喘鳴聲）",
+        "臉色發紺、無法說話或全身軟弱",
+        "雙手掐住脖子（國際異物哽塞求救手勢）"
+      ],
+      "adultAndChildProtocol": "「5+5 循環」：先執行 5 次背部拍擊，再執行 5 次腹部快速推壓（哈姆立克法），持續交替直到異物排出或患者失去意識。",
+      "backBlows": "讓患者身體前傾，施救者一手支撐患者胸部、前腳微彎站穩於患者前方，另一手掌根在兩肩胛骨之間用力拍擊 5 次。",
+      "abdominalThrusts": "站於患者後方採弓箭步（防患者昏迷倒地時可緩衝承接）；一手握拳、拳眼朝向患者腹部置於肚臍上方上腹正中線，另一手包住拳頭，用力向內、向上快速瞬間重複推壓 5 次。",
+      "pregnantOrObese": "孕婦及明顯肥胖者不可壓迫腹部，推壓位置上移至胸骨下半段（約劍突上方／兩乳頭連線處），方式相同。"
+    },
+    "unconscious": {
+      "lowering": "若患者失去意識癱軟，弓箭步後腳往後退，小心迅速讓患者仰躺於地上。",
+      "cprClearance": "若患者失去意識且無正常呼吸，立即撥打 119 並開始胸部按壓（每分鐘 100–120 次）；每次按壓 30 下後檢查口腔，僅在目視看到明顯固體異物時以手指小心清除（切忌盲目深挖），持續循環至異物排出或 119 接手。"
+    },
+    "infant": {
+      "source": "AHA 2025/2026 最新急救指引＆115年保母成長促進會急救宣導（第 33–34 頁）",
+      "guidelineUpdate": "依最新 AHA 2025/2026 指引，嬰兒異物哽塞胸部按壓已取消雙手指（兩指法），改採「單手掌根按壓法」或「雙拇指環抱胸廓法」執行 5 次胸部按壓。",
+      "protocol": "一歲以下嬰兒禁止腹部推壓！改採「5 次背部拍擊＋5 次胸部按壓」交替循環，每次循環後檢查嘴巴有無可見異物。",
+      "backBlows": "嬰兒臉朝下俯臥於施救者前臂（手托住下顎與頭頸，保持頭低腳高），以掌根在兩肩胛骨間拍擊 5 次。",
+      "chestThrusts": "夾穩頭頸翻面仰躺（仍保持頭低腳高），依最新 AHA 2025/2026 指引改採單手掌根按壓法（或雙拇指環抱胸廓法，已取消雙手指法）於兩乳頭連線正下方胸骨處按壓 5 次，再目視檢查口腔有無異物。"
+    }
+  },
+  "bleeding": {
+    "video": {
+      "id": "bleeding-trauma-tfd",
+      "unit": "bleeding",
+      "category": "止血帶/包紮止血",
+      "title": "創傷初步評估與處置新知（含靜脈加壓止血與動脈止血帶操作）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局（2026公版教材第52頁指定）",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "ztEZ9B298FY",
+      "url": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "watchUrl": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ztEZ9B298FY",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 52 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=ztEZ9B298FY）",
+      "verified": true,
+      "description": "臺北市政府消防局公版教材第 52 頁指定課後複習影片，完整講解創傷出血辨識、直接加壓止血、敷料選擇、四肢動脈出血止血帶操作與頸椎保護（畫面以傷妝呈現）。"
+    },
+    "videos": [
+      {
+        "id": "bleeding-trauma-tfd",
+        "unit": "bleeding",
+        "category": "止血帶/包紮止血",
+        "title": "創傷初步評估與處置新知（含靜脈加壓止血與動脈止血帶操作）",
+        "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局（2026公版教材第52頁指定）",
+        "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+        "youtubeId": "ztEZ9B298FY",
+        "url": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+        "watchUrl": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/ztEZ9B298FY",
+        "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 52 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=ztEZ9B298FY）",
+        "verified": true,
+        "description": "臺北市政府消防局公版教材第 52 頁指定課後複習影片，完整講解創傷出血辨識、直接加壓止血、敷料選擇、四肢動脈出血止血帶操作與頸椎保護（畫面以傷妝呈現）。"
+      }
+    ],
+    "traumaPrinciple": "創傷處置首重「控制大出血」：儘快控制明顯可見的大出血，避免組織缺氧、休克與死亡；大出血是最有機會在現場由民眾即時處置並大幅提升存活率的關鍵環節。",
+    "goldenTimeData": {
+      "fatalBleeding": "大出血在 2–4 分鐘（《韌性台灣》第 8 頁）至 2–6 分鐘內（《警察自救互救》第 10 頁）即可能導致休克甚至致命。",
+      "ambulanceArrival": "救護車平均 6–8 分鐘抵達現場（臺北市平均約 4 分鐘、尖峰時段可長達 20 多分鐘），不能乾等救護車。",
+      "tourniquetSurvival": "實證研究（Kragh et al., 2009, Annals of Surgery, PMID: 19106667, DOI: 10.1097/SLA.0b013e31818842ba）：休克前使用止血帶存活率達 90%，進入休克後才使用驟降至 10%。"
+    },
+    "shockStages": [
+      {
+        "stage": "第一級（代償性休克）",
+        "bloodLoss": "< 750 ml（< 15%）",
+        "remaining": "> 4250 ml",
+        "signs": "輕微焦慮"
+      },
+      {
+        "stage": "第二級（代償性休克）",
+        "bloodLoss": "750–1500 ml（15–30%）",
+        "remaining": "3500–4250 ml",
+        "signs": "焦慮、心跳加速（> 100 次/分）"
+      },
+      {
+        "stage": "第三級（失償性休克）",
+        "bloodLoss": "1500–2000 ml（30–40%）",
+        "remaining": "3000–3500 ml",
+        "signs": "神智不清、血壓降低（關鍵目標是在進入此階段前止血）"
+      },
+      {
+        "stage": "第四級（不可逆休克）",
+        "bloodLoss": "> 2000 ml（> 40%）",
+        "remaining": "< 3000 ml",
+        "signs": "昏迷、死亡"
+      }
+    ],
+    "fourSteps": "安全（環境安全與防水手套防護）→ 求救（撥打 119）→ 辨識（消防署口訣「噴、濕、斷」及出血位置）→ 止血（直接加壓或止血帶）",
+    "recognitionMnemonic": {
+      "title": "內政部消防署大出血辨識口訣：噴、濕、斷",
+      "illustration": "assets/slides/bleeding-pen-shi-duan.png",
+      "items": [
+        {
+          "key": "噴",
+          "label": "噴射湧出",
+          "detail": "動脈隨脈搏噴射狀或持續大量湧出鮮血"
+        },
+        {
+          "key": "濕",
+          "label": "大量浸濕",
+          "detail": "衣物快速被血液濕透，或地面積聚大片血泊"
+        },
+        {
+          "key": "斷",
+          "label": "肢體斷裂",
+          "detail": "手臂或腿部創傷性斷裂，或徒手／敷料加壓仍無法止血"
+        }
+      ]
+    },
+    "lifeThreateningSigns": [
+      "噴（噴射湧出）：鮮紅色血液隨脈搏噴射或持續大量湧出",
+      "濕（大量浸濕）：衣物快速濕透或地面積聚大片血泊",
+      "斷（肢體斷裂）：肢體創傷性斷裂，或直接加壓仍無法止血"
+    ],
+    "bleedingTypes": [
+      {
+        "type": "動脈出血",
+        "appearance": "鮮紅色、隨脈搏噴湧、血管深且壓力大",
+        "management": "四肢無法控制之動脈大出血應使用止血帶；非四肢部位持續強力直接加壓。"
+      },
+      {
+        "type": "靜脈出血",
+        "appearance": "暗紅色、流速較穩不隨脈搏噴湧",
+        "management": "直接加壓止血 5–10 分鐘（無骨折時可抬高患肢輔助）；血濕透時疊加新紗布，切勿移除原紗布。"
+      },
+      {
+        "type": "微血管出血",
+        "appearance": "慢慢滲出",
+        "management": "清潔傷口後覆蓋紗布加壓包紮即可。"
+      }
+    ],
+    "dressingRules": {
+      "preferred": "優先選擇無菌紗布；若現場無紗布可用乾淨衣物或布料替代。",
+      "avoid": "不建議使用衛生紙，因沾血濕潤後易碎裂殘留傷口，影響後續醫療處置。",
+      "neverRemoveFirst": "若第一塊紗布已滲血濕潤，直接再疊加新紗布持續施壓，切勿撕除第一塊紗布以免破壞已形成的血塊。",
+      "nonLifeThreatening": "非致命性出血或已止血傷口，可使用彈性繃帶或三角巾包紮固定。"
+    },
+    "tourniquet": {
+      "indication": "僅適用於「四肢」無法以直接加壓控制之大出血或創傷性截肢。",
+      "placement": "綁在傷口上方（近心端），口訣「High and Tight（綁高綁緊）」，可直接綁在衣物上，但務必避開關節處並移除口袋內硬物。",
+      "steps": [
+        "1. 穿過：於患處近心端套上止血帶並穿過扣環，旋桿朝向肢體外側避免影響活動。",
+        "2. 拉緊：將魔鬼氈束帶確實用力拉緊（這是最關鍵的第一步止血，不可單靠旋桿）。",
+        "3. 旋轉：旋轉旋桿直到出血明顯減緩或完全停止（正確使用時會很痛，需安撫傷患這是為了救命）。",
+        "4. 固定與記錄：將旋桿卡入 C 形固定槽、收好束帶並寫上打上止血帶的時間；若仍出血再旋緊或於更近心端打第二條，交接 119 時明確告知位置與時間，到院前切勿自行鬆綁。"
+      ],
+      "nonLimbRule": "軀幹或交界連接部位（頸部、腋下、胸腹部、鼠蹊部）絕對不可使用止血帶，應以紗布或乾淨布料持續用力直接加壓（或填塞加壓）直到 119 救護人員接手。"
+    },
+    "infectionSafety": "施救前注意環境與自身安全，戴防水手套最佳；若施救者手部剛好有開放性傷口，建議避免直接徒手接觸他人血液。"
+  },
+  "pioneerApp": {
+    "name": "急救先鋒（First On Scene）",
+    "publisher": "內政部消防署",
+    "headline": "成為黃金 4 分鐘的關鍵推手：下載內政部消防署「急救先鋒」App",
+    "description": "由內政部消防署推出，事先招募具急救能力之志願者註冊。當公共場所發生突發性心跳停止（OHCA）案件時，119 派遣救護車同時推播通知周邊急救先鋒先行趕赴現場，儘早介入 CPR 與 AED 電擊，爭取黃金救援時間。",
+    "iosId": "id1631525287",
+    "iosUrl": "https://apps.apple.com/tw/app/id1631525287",
+    "androidPackage": "tw.gov.nfa.firstonscene",
+    "androidUrl": "https://play.google.com/store/apps/details?id=tw.gov.nfa.firstonscene",
+    "oneLinkUrl": "https://onelink.to/pt58hz",
+    "oneLinkSource": "2026基本救命術公版教材第 53 頁及 115 年保母教材第 11 頁 QR Code 實測解碼",
+    "qrImage": "assets/slides/pioneer-app-qr.png",
+    "features": [
+      "119 OHCA 案件即時定位推播，可選擇協助 CPR 或攜帶 AED 前往",
+      "內建鄰近 AED 地圖位置與即時導航",
+      "內建 110 BPM CPR 節拍器與 119 報案快速鍵",
+      "整合官方急救教學影片供平時複習",
+      "受《緊急醫療救護法》第 14-2 條緊急避難免責條款保障"
+    ],
+    "videos": [
+      {
+        "id": "pioneer-app-mario",
+        "unit": "pioneer",
+        "category": "急救先鋒App",
+        "title": "急救時刻先鋒救援！跟著馬力歐前往拯救世界吧！",
+        "source": "內政部消防署官方頻道（2026公版教材第53頁指定）",
+        "channel": "內政部消防署",
+        "youtubeId": "kO9N330b0i8",
+        "url": "https://www.youtube.com/watch?v=kO9N330b0i8",
+        "watchUrl": "https://www.youtube.com/watch?v=kO9N330b0i8",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/kO9N330b0i8",
+        "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 53 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=kO9N330b0i8）",
+        "verified": true,
+        "description": "內政部消防署官方宣導影片，介紹「急救先鋒」App 如何在 119 接獲 OHCA 報案時同步召喚周邊志願者先行施予 CPR/AED。"
+      },
+      {
+        "id": "pioneer-app-guide",
+        "unit": "pioneer",
+        "category": "急救先鋒App",
+        "title": "消防署「急救先鋒APP」使用介紹(完整版)",
+        "source": "內政部消防署官方頻道",
+        "channel": "內政部消防署",
+        "youtubeId": "JUp6JPd5V5U",
+        "url": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+        "watchUrl": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/JUp6JPd5V5U",
+        "discoveredFrom": "已知參考 ID 核驗與內政部消防署官方頻道查證",
+        "verified": true,
+        "description": "內政部消防署官方完整教學，介紹「急救先鋒」App 註冊流程、接案推播、導航至現場與尋找鄰近 AED 等實務操作介面。"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "id": "cpr-aed-mohw",
+      "unit": "cpr",
+      "category": "CPR+AED",
+      "title": "民眾版CPR+AED教學影片",
+      "source": "臺北市2026公版教材第27頁指定｜衛生福利部官方宣導影片",
+      "channel": "衛生福利部（臺北市2026公版教材指定）",
+      "youtubeId": "CKqW5FScAD8",
+      "url": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "watchUrl": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/CKqW5FScAD8",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 27 頁 QR Code 實測解碼（https://youtu.be/CKqW5FScAD8?si=qIMaysVs8hi6r06O）",
+      "verified": true,
+      "description": "臺北市政府消防局 2026 公版教材第 27 頁指定之衛福部官方標準示範，涵蓋叫叫壓電步驟、壓胸姿勢與 AED 操作要領，供民眾課後複習觀看。"
+    },
+    {
+      "id": "da-cpr-nfa",
+      "unit": "cpr",
+      "category": "DA-CPR",
+      "title": "內政部消防署 DA-CPR（線上指導CPR）",
+      "source": "內政部消防署官方頻道",
+      "channel": "內政部消防署",
+      "youtubeId": "QdFlxrXaaxQ",
+      "url": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+      "watchUrl": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/QdFlxrXaaxQ",
+      "discoveredFrom": "內政部消防署公開 YouTube 官方頻道查證",
+      "verified": true,
+      "description": "內政部消防署官方宣導影片，介紹撥打 119 並開啟手機擴音後，119 派遣員如何即時線上指導報案者判斷呼吸並施行高品質 CPR。"
+    },
+    {
+      "id": "cpr-metronome-110bpm",
+      "unit": "cpr",
+      "category": "CPR節拍練習",
+      "title": "110 BPM Metronome（CPR 按壓節拍輔助）",
+      "source": "115年保母成長促進會教材第 24 頁嵌入教學資源",
+      "channel": "YouTube 節拍器教學資源",
+      "youtubeId": "IxCDUZcCeZg",
+      "url": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+      "watchUrl": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/IxCDUZcCeZg",
+      "discoveredFrom": "115年保母成長促進會急救宣導.pptx 第 24 頁 XML 超連結（https://www.youtube.com/embed/IxCDUZcCeZg?feature=oembed）與已知參考 ID 核驗",
+      "verified": true,
+      "description": "每分鐘 110 下標準 CPR 胸外按壓節拍（符合每分鐘 100–120 下建議區間），供課堂實作操作時間練習。"
+    },
+    {
+      "id": "choking-heimlich-tfd",
+      "unit": "choking",
+      "category": "異物梗塞/哈姆立克",
+      "title": "兒童及嬰兒急救及異物哽塞處置（含 5+5 背部拍擊與腹部推壓／嬰兒拍背壓胸）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "EGHG6p_JcCQ",
+      "url": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "watchUrl": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/EGHG6p_JcCQ",
+      "localVideoPath": "assets/video/heimlich-local.mp4",
+      "officialGuideUrl": "https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07",
+      "discoveredFrom": "臺北市政府消防局 2026 公版教材第 29 頁講師備忘錄指定臺北e大課程，實測查證公開 YouTube 官方影片 ID EGHG6p_JcCQ，並搭配本機離線成人哈姆立克影片 assets/video/heimlich-local.mp4",
+      "verified": true,
+      "description": "臺北市政府消防局製作、上架於臺北市政府臺北e大數位學習網之官方教學影片，涵蓋成人與一歲以上兒童 5 次背部拍擊＋5 次腹部推壓（哈姆立克法）及一歲以下嬰兒 5 背擊＋5 壓胸處置，搭配本機離線成人示範影片切換播放。"
+    },
+    {
+      "id": "bleeding-trauma-tfd",
+      "unit": "bleeding",
+      "category": "止血帶/包紮止血",
+      "title": "創傷初步評估與處置新知（含靜脈加壓止血與動脈止血帶操作）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局（2026公版教材第52頁指定）",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "ztEZ9B298FY",
+      "url": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "watchUrl": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ztEZ9B298FY",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 52 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=ztEZ9B298FY）",
+      "verified": true,
+      "description": "臺北市政府消防局公版教材第 52 頁指定課後複習影片，完整講解創傷出血辨識、直接加壓止血、敷料選擇、四肢動脈出血止血帶操作與頸椎保護（畫面以傷妝呈現）。"
+    },
+    {
+      "id": "pioneer-app-mario",
+      "unit": "pioneer",
+      "category": "急救先鋒App",
+      "title": "急救時刻先鋒救援！跟著馬力歐前往拯救世界吧！",
+      "source": "內政部消防署官方頻道（2026公版教材第53頁指定）",
+      "channel": "內政部消防署",
+      "youtubeId": "kO9N330b0i8",
+      "url": "https://www.youtube.com/watch?v=kO9N330b0i8",
+      "watchUrl": "https://www.youtube.com/watch?v=kO9N330b0i8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/kO9N330b0i8",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 53 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=kO9N330b0i8）",
+      "verified": true,
+      "description": "內政部消防署官方宣導影片，介紹「急救先鋒」App 如何在 119 接獲 OHCA 報案時同步召喚周邊志願者先行施予 CPR/AED。"
+    },
+    {
+      "id": "pioneer-app-guide",
+      "unit": "pioneer",
+      "category": "急救先鋒App",
+      "title": "消防署「急救先鋒APP」使用介紹(完整版)",
+      "source": "內政部消防署官方頻道",
+      "channel": "內政部消防署",
+      "youtubeId": "JUp6JPd5V5U",
+      "url": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+      "watchUrl": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/JUp6JPd5V5U",
+      "discoveredFrom": "已知參考 ID 核驗與內政部消防署官方頻道查證",
+      "verified": true,
+      "description": "內政部消防署官方完整教學，介紹「急救先鋒」App 註冊流程、接案推播、導航至現場與尋找鄰近 AED 等實務操作介面。"
+    }
+  ],
+  "officialVideos": [
+    {
+      "id": "cpr-aed-mohw",
+      "unit": "cpr",
+      "category": "CPR+AED",
+      "title": "民眾版CPR+AED教學影片",
+      "source": "臺北市2026公版教材第27頁指定｜衛生福利部官方宣導影片",
+      "channel": "衛生福利部（臺北市2026公版教材指定）",
+      "youtubeId": "CKqW5FScAD8",
+      "url": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "watchUrl": "https://www.youtube.com/watch?v=CKqW5FScAD8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/CKqW5FScAD8",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 27 頁 QR Code 實測解碼（https://youtu.be/CKqW5FScAD8?si=qIMaysVs8hi6r06O）",
+      "verified": true,
+      "description": "臺北市政府消防局 2026 公版教材第 27 頁指定之衛福部官方標準示範，涵蓋叫叫壓電步驟、壓胸姿勢與 AED 操作要領，供民眾課後複習觀看。"
+    },
+    {
+      "id": "da-cpr-nfa",
+      "unit": "cpr",
+      "category": "DA-CPR",
+      "title": "內政部消防署 DA-CPR（線上指導CPR）",
+      "source": "內政部消防署官方頻道",
+      "channel": "內政部消防署",
+      "youtubeId": "QdFlxrXaaxQ",
+      "url": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+      "watchUrl": "https://www.youtube.com/watch?v=QdFlxrXaaxQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/QdFlxrXaaxQ",
+      "discoveredFrom": "內政部消防署公開 YouTube 官方頻道查證",
+      "verified": true,
+      "description": "內政部消防署官方宣導影片，介紹撥打 119 並開啟手機擴音後，119 派遣員如何即時線上指導報案者判斷呼吸並施行高品質 CPR。"
+    },
+    {
+      "id": "cpr-metronome-110bpm",
+      "unit": "cpr",
+      "category": "CPR節拍練習",
+      "title": "110 BPM Metronome（CPR 按壓節拍輔助）",
+      "source": "115年保母成長促進會教材第 24 頁嵌入教學資源",
+      "channel": "YouTube 節拍器教學資源",
+      "youtubeId": "IxCDUZcCeZg",
+      "url": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+      "watchUrl": "https://www.youtube.com/watch?v=IxCDUZcCeZg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/IxCDUZcCeZg",
+      "discoveredFrom": "115年保母成長促進會急救宣導.pptx 第 24 頁 XML 超連結（https://www.youtube.com/embed/IxCDUZcCeZg?feature=oembed）與已知參考 ID 核驗",
+      "verified": true,
+      "description": "每分鐘 110 下標準 CPR 胸外按壓節拍（符合每分鐘 100–120 下建議區間），供課堂實作操作時間練習。"
+    },
+    {
+      "id": "choking-heimlich-tfd",
+      "unit": "choking",
+      "category": "異物梗塞/哈姆立克",
+      "title": "兒童及嬰兒急救及異物哽塞處置（含 5+5 背部拍擊與腹部推壓／嬰兒拍背壓胸）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "EGHG6p_JcCQ",
+      "url": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "watchUrl": "https://www.youtube.com/watch?v=EGHG6p_JcCQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/EGHG6p_JcCQ",
+      "localVideoPath": "assets/video/heimlich-local.mp4",
+      "officialGuideUrl": "https://www.disasterlearning.gov.taipei/tw/News_Content.aspx?n=38&s=A6E78EC841EEAA07",
+      "discoveredFrom": "臺北市政府消防局 2026 公版教材第 29 頁講師備忘錄指定臺北e大課程，實測查證公開 YouTube 官方影片 ID EGHG6p_JcCQ，並搭配本機離線成人哈姆立克影片 assets/video/heimlich-local.mp4",
+      "verified": true,
+      "description": "臺北市政府消防局製作、上架於臺北市政府臺北e大數位學習網之官方教學影片，涵蓋成人與一歲以上兒童 5 次背部拍擊＋5 次腹部推壓（哈姆立克法）及一歲以下嬰兒 5 背擊＋5 壓胸處置，搭配本機離線成人示範影片切換播放。"
+    },
+    {
+      "id": "bleeding-trauma-tfd",
+      "unit": "bleeding",
+      "category": "止血帶/包紮止血",
+      "title": "創傷初步評估與處置新知（含靜脈加壓止血與動脈止血帶操作）",
+      "source": "臺北市政府臺北e大數位學習網／臺北市政府消防局（2026公版教材第52頁指定）",
+      "channel": "臺北市政府臺北e大數位學習網（@taipeiecampus）",
+      "youtubeId": "ztEZ9B298FY",
+      "url": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "watchUrl": "https://www.youtube.com/watch?v=ztEZ9B298FY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ztEZ9B298FY",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 52 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=ztEZ9B298FY）",
+      "verified": true,
+      "description": "臺北市政府消防局公版教材第 52 頁指定課後複習影片，完整講解創傷出血辨識、直接加壓止血、敷料選擇、四肢動脈出血止血帶操作與頸椎保護（畫面以傷妝呈現）。"
+    },
+    {
+      "id": "pioneer-app-mario",
+      "unit": "pioneer",
+      "category": "急救先鋒App",
+      "title": "急救時刻先鋒救援！跟著馬力歐前往拯救世界吧！",
+      "source": "內政部消防署官方頻道（2026公版教材第53頁指定）",
+      "channel": "內政部消防署",
+      "youtubeId": "kO9N330b0i8",
+      "url": "https://www.youtube.com/watch?v=kO9N330b0i8",
+      "watchUrl": "https://www.youtube.com/watch?v=kO9N330b0i8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/kO9N330b0i8",
+      "discoveredFrom": "2026基本救命術公版教材-局內教學.pptx 第 53 頁 QR Code 實測解碼（https://www.youtube.com/watch?v=kO9N330b0i8）",
+      "verified": true,
+      "description": "內政部消防署官方宣導影片，介紹「急救先鋒」App 如何在 119 接獲 OHCA 報案時同步召喚周邊志願者先行施予 CPR/AED。"
+    },
+    {
+      "id": "pioneer-app-guide",
+      "unit": "pioneer",
+      "category": "急救先鋒App",
+      "title": "消防署「急救先鋒APP」使用介紹(完整版)",
+      "source": "內政部消防署官方頻道",
+      "channel": "內政部消防署",
+      "youtubeId": "JUp6JPd5V5U",
+      "url": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+      "watchUrl": "https://www.youtube.com/watch?v=JUp6JPd5V5U",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/JUp6JPd5V5U",
+      "discoveredFrom": "已知參考 ID 核驗與內政部消防署官方頻道查證",
+      "verified": true,
+      "description": "內政部消防署官方完整教學，介紹「急救先鋒」App 註冊流程、接案推播、導航至現場與尋找鄰近 AED 等實務操作介面。"
+    }
+  ],
+  "qrAndLinkAudit": {
+    "decodedQrCodes": [
+      {
+        "deck": "2026基本救命術公版教材-局內教學.pptx",
+        "slide": 27,
+        "label": "民眾版CPR+AED教學影片（衛生福利部）",
+        "decodedUrl": "https://youtu.be/CKqW5FScAD8?si=qIMaysVs8hi6r06O",
+        "youtubeId": "CKqW5FScAD8",
+        "status": "verified"
+      },
+      {
+        "deck": "2026基本救命術公版教材-局內教學.pptx",
+        "slide": 52,
+        "label": "創傷評估與處置（臺北市政府臺北e大數位學習網）",
+        "decodedUrl": "https://www.youtube.com/watch?v=ztEZ9B298FY&ab_channel=%E8%87%BA%E5%8C%97%E5%B8%82%E6%94%BF%E5%BA%9C%E8%87%BA%E5%8C%97e%E5%A4%A7%E6%95%B8%E4%BD%8D%E5%AD%B8%E7%BF%92%E7%B6%B2",
+        "youtubeId": "ztEZ9B298FY",
+        "status": "verified"
+      },
+      {
+        "deck": "2026基本救命術公版教材-局內教學.pptx",
+        "slide": 53,
+        "label": "急救先鋒 App 影片介紹（內政部消防署）",
+        "decodedUrl": "https://www.youtube.com/watch?v=kO9N330b0i8&ab_channel=%E5%85%A7%E6%94%BF%E9%83%A8%E6%B6%88%E9%98%B2%E7%BD%B2",
+        "youtubeId": "kO9N330b0i8",
+        "status": "verified"
+      },
+      {
+        "deck": "2026基本救命術公版教材-局內教學.pptx",
+        "slide": 53,
+        "label": "急救先鋒 App 官方統一下載 QR Code（同時見於保母教材第 11 頁）",
+        "decodedUrl": "https://onelink.to/pt58hz",
+        "status": "verified"
+      },
+      {
+        "deck": "警察自救互救急救訓練.pptx",
+        "slide": 36,
+        "label": "警察自救互救訓練課後回饋問卷（Google 表單）",
+        "decodedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd-VY5b4RCi4nWlpY88hgWbAH8Cr-vKB5_N8R-WIFKIfqWqXg/viewform?vc=0&c=0&w=1&flr=0",
+        "status": "decoded"
+      }
+    ],
+    "slideHyperlinks": [
+      {
+        "deck": "115年保母成長促進會急救宣導.pptx",
+        "slide": 24,
+        "url": "https://www.youtube.com/embed/IxCDUZcCeZg?feature=oembed",
+        "notes": "110 BPM Metronome 嵌入影片"
+      },
+      {
+        "deck": "1150107_韌性台灣，從一雙手開始.pptx",
+        "slide": 21,
+        "url": "https://doi.org/10.1097/sla.0b013e31818842ba",
+        "notes": "Kragh et al., 2009, Annals of Surgery (PMID: 19106667) 止血帶存活率實證文獻"
+      },
+      {
+        "deck": "2026基本救命術公版教材-局內教學.pptx",
+        "slide": 17,
+        "url": "NULL",
+        "notes": "投影片原為本機嵌入瀕死式呼吸影片（ppt/media/media1.mp4），外部關係為佔位字元 NULL"
+      }
+    ],
+    "referenceIdVerification": [
+      {
+        "youtubeId": "IxCDUZcCeZg",
+        "status": "verified",
+        "title": "110 BPM Metronome",
+        "note": "存在且同時見於《115年保母成長促進會急救宣導.pptx》第 24 頁嵌入連結，收錄於 CPR 節拍輔助清單。"
+      },
+      {
+        "youtubeId": "JUp6JPd5V5U",
+        "status": "verified",
+        "title": "消防署「急救先鋒APP」使用介紹(完整版)",
+        "note": "內政部消防署官方公開影片，驗證有效並收錄。"
+      },
+      {
+        "youtubeId": "kYJv8XU7v4Y",
+        "status": "unavailable_or_unindexed",
+        "title": null,
+        "note": "查無公開索引之有效影片（可能已下架、設為不公開或代碼異常）；已補齊並改用經 QR Code 解碼與搜尋核驗之臺北市與內政部消防署官方影片（CKqW5FScAD8、QdFlxrXaaxQ、EGHG6p_JcCQ、ztEZ9B298FY）。"
+      },
+      {
+        "youtubeId": "A3-WlZx_Xv8",
+        "status": "unconfirmed_official",
+        "title": null,
+        "note": "搜尋未回傳對應政府或消防官方標題與說明，為確保教材嚴謹性未列入主播放清單，已改以經核驗之官方影片取代。"
+      }
+    ]
+  },
+  "instructorNotes": [
+    {
+      "slide": 1,
+      "unit": "cpr",
+      "slideTexts": [
+        "民眾版心肺復甦術、異物哽塞排除法及包紮止血",
+        "1"
+      ],
+      "instructorNote": "1.授課時間分配規則：先講解民眾版心肺復甦術簡報約30分鐘，再帶學員實際操作CPR+AED練習，原則上每位學員都要練習，1位學員單次練習時間不超過2分鐘，每位學員應練習1次以上。\n2.民眾版CPR教學及練習完畢，如果還有剩餘時間，才繼續教學習目標2:異物哽塞，包紮止血，救護新知宣導等。\n3.若時間不足，可請場所下次再約一場教異物哽塞及後面的課程。\n4.所有的技術課程均有給民眾複習的網址(QR CODE)，請教官務必上課前先複習影片的內容，以免造成學員的混亂。\n5.無論有沒有教到後面的課程，最後都要講P.70的急救先鋒App。",
+      "hasNote": true
+    },
+    {
+      "slide": 2,
+      "unit": "cpr",
+      "slideTexts": [
+        "學習目標1",
+        "瞭解心肺復甦術的重要基本概念",
+        "學習民眾版心肺復甦術",
+        "2"
+      ],
+      "instructorNote": "1.先讓民眾知道接下的學習目標有兩項，首先是瞭解心肺復甦術的重要基本概念，用平易近人的學理知識引導參與者有初步的認識。接著要讓參與者操作民眾版心肺復甦術，並能身體力行。",
+      "hasNote": true
+    },
+    {
+      "slide": 3,
+      "unit": "cpr",
+      "slideTexts": [
+        "心肺復甦術 (CPR)的目的",
+        "CPR：Cardiopulmonary Resuscitation",
+        "有效的CPR可以將氧氣與血液運送至腦部、心肌，減緩細胞死亡的速度，增加救活機率以及減少變成植物人之可能性",
+        "3"
+      ],
+      "instructorNote": "1.向民眾解釋 CPR 的全名，Cardiopulmonary Resuscitation 就意指心肺復甦術，針對心臟及呼吸停止的患者進行急救。\n2.進行胸外按壓可以暫時形成體外的人工循環，以恢復心臟自主搏動和血液循環，藉此達到恢復甦醒和挽救生命的目的。若在第一時間有良好的 CPR 更能增加患者的存活率。",
+      "hasNote": true
+    },
+    {
+      "slide": 4,
+      "unit": "cpr",
+      "slideTexts": [
+        "為什麼很多人學過還是不敢壓?",
+        "怕感染",
+        "怕壓斷肋骨",
+        "怕壓錯活人",
+        "怕被告",
+        "4"
+      ],
+      "instructorNote": "1.這張 slide 要先告訴參與者，為什麼有些人學了心肺復甦術後卻不敢執行或壓胸的效果不好。\n2.我們列舉了以下四個可能的原因：感染、壓斷肋骨、壓錯活人、怕被告，針對以上問題等下會一一破解恐懼，以期望民眾能真正不害怕的執行 CPR。",
+      "hasNote": true
+    },
+    {
+      "slide": 5,
+      "unit": "cpr",
+      "slideTexts": [
+        "不知道患者有什麼疾病?怕被感染",
+        "常見會經由血液、體液傳染的疾病有B肝、C肝和愛滋病，傳染途徑主要是不安全的性行為、共用針頭及針扎等，除非接觸部位剛好有傷口，否則不會經由單純的接觸傳染的。",
+        "5",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.要告訴民眾上述的疾病主要是由不安全的性行為、共用針頭及針扎等，可以放心進行CPR的急救，不用擔心有被傳染的風險。",
+      "hasNote": true
+    },
+    {
+      "slide": 6,
+      "unit": "cpr",
+      "slideTexts": [
+        "壓斷肋骨怎麼辦?",
+        "正確的壓胸可提升正確率",
+        "斷裂的肋骨不會刺到內臟",
+        "病人存活出院會自行復原",
+        "6",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.胸外按壓造成肋骨斷裂常見，還是要繼續按壓，因為放棄按壓就代表終止急救與死亡。肋骨骨折的傷害遠比不上死亡 (要強調的重點)。\n2.CPR按壓的是胸口的中心點，也就是「胸骨柄」的位置，且需要足夠的力道才能壓到心臟擠出血液，過程中，肋骨與胸骨柄連結的「肋軟骨」經常會被壓斷，但只要修養幾天即可自行恢復，不須驚慌。",
+      "hasNote": true
+    },
+    {
+      "slide": 7,
+      "unit": "cpr",
+      "slideTexts": [
+        "怕壓錯活人?",
+        "只要對象不是長期臥床原本就對痛沒有反應的患者，活人一接受到CPR壓胸時，臉部會有痛苦的表情，手腳會有明顯想反抗的表現，只要仔細觀察患者反應，就不會壓錯。",
+        "7",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.要強調活人一旦接受到CPR壓胸時，臉部會有痛苦的表情，手腳會有明顯想反抗的表現，所以不用怕壓錯活人。\n2.若進行壓胸時，患者若無上述反應，那極有可能患者已是心肺功能停止。",
+      "hasNote": true
+    },
+    {
+      "slide": 8,
+      "unit": "cpr",
+      "slideTexts": [
+        "萬一沒救活會有法律責任嗎？",
+        "救護人員以外之人，為免除他人生命之急迫危險，使用緊急救護設備或施予急救措施者，適用民法、刑法緊急避難免責之規定。",
+        "緊急醫療救護法  第14-2條",
+        "8"
+      ],
+      "instructorNote": "1.要告訴民眾不會有任何的刑、民法責任，因為緊急醫療救護法第14-2已有明文規定，保護及鼓勵民眾能參與急救。",
+      "hasNote": true
+    },
+    {
+      "slide": 9,
+      "unit": "cpr",
+      "slideTexts": [
+        "緊緊相扣的救命行動",
+        "OHCA生命之鏈",
+        "9",
+        "圖擷取AHA救命行動"
+      ],
+      "instructorNote": "1.生存鏈指的是環環相扣的救命行動。 鏈中的前三個環節僅能透過旁觀者執行，若進行得當，可以降低與心臟驟停相關的死亡率。(要強調前三環的重要性)\n2.再向民眾說明這六環分別的代表意義為：\n(1)儘早求救（打119）。\n(2)儘早高品質CPR。\n(3)儘早AED電擊去顫。\n(4)儘早進階緊急醫療救護。\n(5)整合性復甦後照護。\n(6)復健、復原。",
+      "hasNote": true
+    },
+    {
+      "slide": 10,
+      "unit": "cpr",
+      "slideTexts": [
+        "10"
+      ],
+      "instructorNote": "1.執行CPR的重要性：\n（1）當人體因呼吸心跳終止時，心臟腦部及器官組織將因缺乏氧氣之供應而漸趨壞死。\n（2）在4分鐘內，組織還能夠忍受缺氧所帶來的傷害，但之後就可能產生不可逆的細胞傷害，並導致細胞死亡。\n（3）在4分鐘內儘速CPR可以減少細胞受傷與死亡，因此相較於沒有CPR的病患，有三倍的電擊成功率。\n（4）若自病患倒下後10分鐘以上才進行CPR，則因為腦細胞與心肌已經受損，搶救不易，死亡率相當高。\n（5）上述病患即使幸運救回，通常也因腦部缺氧時間過長已造成神經學永久受損，導致各種程度的失能，如語言障礙及肢體活動受到影響，甚至昏迷不醒，變成植物人長期臥床。\n2.這張要跟民眾強調儘早求救、儘早CPR及儘早電擊的重要性。\n3.若民眾有問，若10分鐘後是不是就比較沒有存活的可能性？請務必要說明仍有存活的可能，故勵民眾進行急救才是正確的作法。",
+      "hasNote": true
+    },
+    {
+      "slide": 11,
+      "unit": "cpr",
+      "slideTexts": [
+        "誰能在4分鐘內開始CPR+AED",
+        "一般民眾(家人、朋友或路人)",
+        "第一線反應員(first responder)",
+        "救護人員",
+        "緊急救護技術員(EMT)",
+        "醫師或護理人員",
+        "11",
+        "你就是關鍵!!!"
+      ],
+      "instructorNote": "1.北市救護車出勤至現場平均需要4分鐘，遇附近救護車都已出勤要從其他轄區派過來，或尖峰時段路況壅塞時也可能長達20幾分鐘才到達現場，因此黃金4分鐘內能立即開始幫患者CPR的人就只有他身邊的你。\n2.你(指民眾或身邊的人)就是關鍵。",
+      "hasNote": true
+    },
+    {
+      "slide": 12,
+      "unit": "cpr",
+      "slideTexts": [
+        "民眾版-心肺復甦術口訣",
+        "12"
+      ],
+      "instructorNote": "1.民眾版心肺復甦術的口訣：確認現場安全、叫叫壓電",
+      "hasNote": true
+    },
+    {
+      "slide": 13,
+      "unit": "cpr",
+      "slideTexts": [
+        "確認環境安全",
+        "急救之前，確認自身及傷病患安全",
+        "13"
+      ],
+      "instructorNote": "1.要告訴民眾，在進行急救之前，先查看周遭的環境，並務必確認自身及傷病患安全",
+      "hasNote": true
+    },
+    {
+      "slide": 14,
+      "unit": "cpr",
+      "slideTexts": [
+        "急救流程",
+        "叫 (確認反應)",
+        "以呼喚、輕拍方式檢查有無反應",
+        "14"
+      ],
+      "instructorNote": "1.先大聲呼喚，叫沒反應，再雙手輕拍患者的肩膀。",
+      "hasNote": true
+    },
+    {
+      "slide": 15,
+      "unit": "cpr",
+      "slideTexts": [
+        "急救流程",
+        "叫 (求救)",
+        "用自己的手機打119求救",
+        "只要沒有反應就求救",
+        "設法取得AED(自動體外心臟電擊器)",
+        "15"
+      ],
+      "instructorNote": "1.用自己的手機打119，因為119執勤員要立刻進行線上急救指導。\n2.119執勤員會幫忙尋找AED位置，並去電請AED場所管理員協助送至現場，或請旁邊其他人協助去取亦可。",
+      "hasNote": true
+    },
+    {
+      "slide": 16,
+      "unit": "cpr",
+      "slideTexts": [
+        "確認是否有正常呼吸?",
+        "把手放在患者腹部（肚子）感受呼吸起伏",
+        "慢的不正常呼吸就CPR:不確定有沒有呼吸、非常微弱、若有似無、呼吸頻率異常緩慢…",
+        "大多數心臟停止病人，呈現瀕死式呼吸",
+        "瀕死式呼吸:",
+        "呼吸時腹部／胸部無正常起伏",
+        "張口呼吸",
+        "呼吸頻率緩慢",
+        "時常伴隨異常呼吸聲"
+      ],
+      "instructorNote": "1. 依授課講師最新臨床教學重點，請把手放在患者「腹部（肚子）」感受呼吸是否上下起伏（避免只靠目測誤判）。\n2. 說明「不正常呼吸」及「瀕死式呼吸」（下一張簡報有影片可供民眾學習辨識）。\n3. 若無呼吸或慢的不正常呼吸便立即開始壓胸。",
+      "hasNote": true
+    },
+    {
+      "slide": 17,
+      "unit": "cpr",
+      "slideTexts": [
+        "瀕死式呼吸",
+        "17"
+      ],
+      "instructorNote": "1.Agonal Breathing、Gaspin 意指瀕死式呼吸。\n2.在心臟驟停的患者約有40%，在第一時間會出現這樣的呼吸。\n3. 00:51:26 會有“正常呼吸” 及“瀕死式呼吸” 的比較，可重複再讓民眾看一次。\n4.辨別出“瀕死式呼吸”就要立即進行壓胸急救。",
+      "hasNote": true
+    },
+    {
+      "slide": 18,
+      "unit": "cpr",
+      "slideTexts": [
+        "急救流程",
+        "壓 胸部按壓",
+        "(Continue Chest compressions)",
+        "將患者搬到地上躺平",
+        "不要墊枕頭",
+        "床板是硬的就在床上壓",
+        "搬不下來就直接開始壓",
+        "18"
+      ],
+      "instructorNote": "1.最好將患者擺在堅硬地面上做胸部按壓的效能較佳，按壓的力量才不會被床墊的彈性抵銷。\n2.若床是軟的，也是先拿掉枕頭，讓患者躺平面部朝天，就開始在床上壓。\n3.壓胸穩定了，評估身邊人手充足能在30秒內將患者搬至地面，才考慮搬動患者。",
+      "hasNote": true
+    },
+    {
+      "slide": 19,
+      "unit": "cpr",
+      "slideTexts": [
+        "急救流程",
+        "壓 胸部按壓",
+        "(Continue Chest compressions)",
+        "按壓位置:胸骨與兩乳頭連線中點",
+        "下壓深度:5-6公分(全身力氣往下壓)",
+        "按壓速率:1秒壓2下",
+        "手肘打直",
+        "垂直向下壓",
+        "19"
+      ],
+      "instructorNote": "1.手臂垂直患者身體，用身體的重量垂直向下壓。\n2.可用圖片的示範來解釋說明按壓姿勢及按壓位置。\n3.可先提及按壓深度及按壓速率，後面的簡報會有說明。\n4.下壓深度民眾只要記得用全身力氣向下壓。",
+      "hasNote": true
+    },
+    {
+      "slide": 20,
+      "unit": "cpr",
+      "slideTexts": [
+        "20"
+      ],
+      "instructorNote": "1.可用圖片的示範來解釋說明按壓姿勢及按壓位置。\n2.按壓位置：胸骨與兩乳頭連線中點。\n3.手臂打直，雙手交疊於患者的胸骨上，此時雙肩與交疊的手掌便會成為倒三角的形狀。\n4.按壓時，手臂要垂直於患者，若手臂傾斜的按壓效果就不好。",
+      "hasNote": true
+    },
+    {
+      "slide": 21,
+      "unit": "cpr",
+      "slideTexts": [
+        "按壓速率:約每分鐘100-120次 (每秒2下)",
+        "110 BPM 節拍器輔助（每分鐘 100–120 次，每秒約 2 下）"
+      ],
+      "instructorNote": "1. 按壓速率：每分鐘 100–120 次（每秒約 2 下）。\n2. 課堂實作可直接使用內建 110 BPM 節拍器引導學員維持穩定按壓節奏。",
+      "hasNote": true
+    },
+    {
+      "slide": 22,
+      "unit": "cpr",
+      "slideTexts": [
+        "電 電擊病人",
+        "1.打開AED電源，依AED語音指示操作",
+        "右胸前",
+        "鎖骨下",
+        "左乳房外側，需通過左腋中線"
+      ],
+      "instructorNote": "1.跟著語音指示操作，依照圖示貼上貼片。\n2.右上方貼片貼在鎖骨下即可，左下方貼片的位置，貼片中線一定要對齊腋中線。\n3.女性患者不需移除內衣，只要稍微調整內衣位置使電極貼片能貼到正確位置。",
+      "hasNote": true
+    },
+    {
+      "slide": 23,
+      "unit": "cpr",
+      "slideTexts": [
+        "電 電擊病人",
+        "2.AED說不要碰觸病患時，停止CPR",
+        "3.電擊後，立刻繼續CPR，繼續急救2分鐘至AED語音再次分析心律"
+      ],
+      "instructorNote": "1. 若需要電擊時，勿觸碰患者，但要解釋不要離開患者太遠。\n2. 電擊的目的是將亂跳的心律電停後讓心臟重開機，所以電擊後要立刻CPR(強調電擊後立即壓胸)，把心跳壓回來。\n3.兩分鐘後會自動再進行分析。",
+      "hasNote": true
+    },
+    {
+      "slide": 24,
+      "unit": "cpr",
+      "slideTexts": [
+        "高品質的CPR",
+        "口訣：兩乳連線 壓胸骨",
+        "每秒2下 用力壓",
+        "壓胸回彈 莫中斷",
+        "兩乳連線(按壓位置為兩乳連線的中點)",
+        "壓胸骨(手掌掌根壓在兩乳連線及胸骨交叉點)",
+        "每秒2下(約每分鐘100-120次的速率)",
+        "用力壓(全身力氣向下壓，深度5-6公分)",
+        "壓胸回彈(每次按壓後完全回彈)",
+        "莫中斷(連續按壓不中斷)",
+        "24"
+      ],
+      "instructorNote": "1.教民眾維持高品質CPR的口訣：兩乳連線 壓胸骨，每秒2下 用力壓，壓胸回彈 莫中斷\n2.解釋口訣的意義。",
+      "hasNote": true
+    },
+    {
+      "slide": 25,
+      "unit": "cpr",
+      "slideTexts": [
+        "DA-CPR線上指導急救",
+        "叫患者沒有反應，立即用自己手機撥打119",
+        "119執勤員會線上指導報案者判斷與急救，且同步派遣救護車前往現場",
+        "手機請先開啟擴音，便於一邊聽119的指導一邊進行壓胸急救",
+        "若用市話打119，119會問手機號碼後回撥",
+        "25"
+      ],
+      "instructorNote": "1.撥打119可用市話或手機皆可。\n2.若使用市話可讓執勤員方便即刻定位地址。\n3.若使用手機可節省119回撥的時間，以及從市內電話來回患者身邊評估的時間，可搶黃金時間盡快開始CPR。\n4.撥打119不用付費，請民眾放心。\n5.電話開啟擴音: 螢幕上有一個喇叭符號按下去。",
+      "hasNote": true
+    },
+    {
+      "slide": 26,
+      "unit": "cpr",
+      "slideTexts": [
+        "何時停止CPR",
+        "病人已恢復自然呼吸及循環",
+        "救護人員接手時",
+        "施救者筋疲力盡",
+        "26"
+      ],
+      "instructorNote": "1.患者被壓胸會呈現痛苦的表情，或者手會來撥，才停止CPR檢查患者是否恢復呼吸。\n2.檢查患者呼吸:呼吸要頻率正常且胸部有起伏才算恢復，才可停止壓胸。\n3.119執勤員線上指導急救(DA-CPR)都會一直陪著急救者CPR直到救護人員接手為止。",
+      "hasNote": true
+    },
+    {
+      "slide": 27,
+      "unit": "cpr",
+      "slideTexts": [
+        "相關教學影片\u000b(歡迎拍照，課後複習觀看)",
+        "民眾版CPR+AED教學影片",
+        "27"
+      ],
+      "instructorNote": "1.衛生福利部宣導影片「民眾版CPR+AED教學影片」。\n2.教官不需於課堂播放影片可請民眾拍照，課後再觀看影片",
+      "hasNote": true
+    },
+    {
+      "slide": 28,
+      "unit": "choking",
+      "slideTexts": [
+        "學習目標2",
+        "異物哽塞排除法",
+        "包紮止血",
+        "28"
+      ],
+      "instructorNote": "1.讓民眾知道接下的學習目標有兩項，第一是異物哽塞排除法並能操作。第二是要能操作基本的包紮止血。",
+      "hasNote": true
+    },
+    {
+      "slide": 29,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞排除法",
+        "29"
+      ],
+      "instructorNote": "建議教官先把臺北E大數位課程學習網-兒童及嬰兒急救及異物哽塞處置，先行複習",
+      "hasNote": true
+    },
+    {
+      "slide": 30,
+      "unit": "choking",
+      "slideTexts": [
+        "30"
+      ],
+      "instructorNote": "1.讓民眾先看影片。\n2.說明影片中的警察會先有咳嗽，隨即就癱軟倒地。\n3.請民眾注意影片中的警察有掐脖子的動作以及不斷的咳嗽。\n4.強調正確及有力的哈姆立克是能有效排除異物哽塞。",
+      "hasNote": true
+    },
+    {
+      "slide": 31,
+      "unit": "choking",
+      "slideTexts": [
+        "學習目標",
+        "瞭解異物哽塞急救法",
+        "各年齡層哽塞急救法",
+        "31"
+      ],
+      "instructorNote": "1.認識異物哽塞急救法\n2.要能操作各年齡層哽塞急救法",
+      "hasNote": true
+    },
+    {
+      "slide": 32,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法",
+        "意識清楚：",
+        "輕度哽塞：鼓勵咳嗽和用力呼吸",
+        "重度哽塞：5次背部拍擊與5次腹部快速推壓",
+        "意識喪失：",
+        "胸部按壓排除",
+        "先:撥打119",
+        "32"
+      ],
+      "instructorNote": "1.務必強調：在進行急救前一定要“先打119” 。\n2.說明意識清楚及意識喪失的排除法分別為何。\n3.說明輕度哽塞跟重度哽塞的差別是在哪。(下面兩張簡報會有說明)",
+      "hasNote": true
+    },
+    {
+      "slide": 33,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法1",
+        "患者意識清醒：",
+        "若患者因輕度哽塞而正在用力咳嗽時，絕不要去干擾病人自發性的咳嗽和出力呼吸。",
+        "33"
+      ],
+      "instructorNote": "1.認識若異物哽塞時，自主求救的國際手勢。\n2.若見此手勢，請民眾詢問患者：「你噎到了嗎？」。\n3.教民眾辨識輕度哽塞：患者意識清醒且用力咳嗽。\n4.患者輕度哽塞時，鼓勵患者持續咳嗽和出力呼吸，絕不干擾(拍背)患者。",
+      "hasNote": true
+    },
+    {
+      "slide": 34,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法2",
+        "患者意識清醒：",
+        "但呈現重度哽塞症候",
+        "如咳嗽聲音逐漸微弱或沒有咳嗽",
+        "呼吸更加困難",
+        "不能呼吸",
+        "吸氣時有高頻率的雜音（喘鳴聲）",
+        "發紺、不能說話或全身軟弱等症狀",
+        "病人可能會將兩手掐住自己的脖子",
+        "此時，你該介入處置了",
+        "34"
+      ],
+      "instructorNote": "1.教民眾學會辨識重度異物哽塞。\n2.提醒學習的民眾，在介入處置時要先告知患者，我現在要幫你進行異物哽塞排除，請別擔心。",
+      "hasNote": true
+    },
+    {
+      "slide": 35,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法2",
+        "患者意識清醒：",
+        "立即詢問患者「你噎到了嗎？」",
+        "若患者點頭或無法說話時，先:撥打119",
+        "先背部拍擊:讓患者身體前傾，施救者用一隻手支撐其胸部，前方腳微彎於患者前方，另一隻手的掌根在兩肩胛骨之間用力拍擊5次。",
+        "35"
+      ],
+      "instructorNote": "",
+      "hasNote": false
+    },
+    {
+      "slide": 36,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法2",
+        "4.先背部拍擊後，再腹部快速推壓",
+        "36"
+      ],
+      "instructorNote": "1.這張簡報要強調的是在患者後面使用弓箭步。\n2.說明使用弓箭步的原因為何。",
+      "hasNote": true
+    },
+    {
+      "slide": 37,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法2",
+        "3.一手握拳（大拇指",
+        "與食指形成拳眼，",
+        "面向病患腹部）放",
+        "於上腹部正中線，",
+        "位置稍高於肚臍，",
+        "另一手抱住就位之",
+        "拳頭。",
+        "37",
+        "腹部快速推壓"
+      ],
+      "instructorNote": "1. 強調按壓時，務必用力、向內、向上、快速瞬間重複推壓。\n2. 重複操作背部拍擊5下與腹部快速推壓5次，查看異物是否吐出，若無則重覆步驟。",
+      "hasNote": true
+    },
+    {
+      "slide": 38,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法2",
+        "4.雙手用力向患者的",
+        "後上方快速瞬間重",
+        "複推擠。",
+        "38",
+        "5.重複操作背部扣擊與腹部快速推壓動作。",
+        "腹部快速推壓"
+      ],
+      "instructorNote": "1. 強調按壓時，務必用力、向內、向上、快速瞬間重複推壓。\n2. 重複操作背部拍擊5下與腹部快速推壓5次，查看異物是否吐出，若無則重覆步驟。",
+      "hasNote": true
+    },
+    {
+      "slide": 39,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法3",
+        "患者意識喪失：",
+        "若異物無法排除且患者意識喪失而癱在施救者身上時",
+        "弓箭步之後腳應往後退，小心迅速將患者仰躺於地上。",
+        "39"
+      ],
+      "instructorNote": "1.說明患者意識喪失且癱軟時，如何運用弓箭步讓患者仰躺於地上。",
+      "hasNote": true
+    },
+    {
+      "slide": 40,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法3",
+        "患者意識喪失：",
+        "以壓額抬下巴法打開患者的呼吸道，同時間若發現病人嘴內有可見的固體異物時，應先實施手指清除。",
+        "若已被手指清除後或無可見的固體異物時，給予吹氣1次。",
+        "若氣吹不進去或胸部沒有升起時，重新打開呼吸道，再吹氣1次。吹氣時，拇指與食指應捏住病患鼻孔(若不願意吹氣時，直接壓胸位置)",
+        "40"
+      ],
+      "instructorNote": "呼吸道的檢查：\n1.這張要說明如何查看呼吸道是否有異物，以及如何用手清除。\n2.說明如何進行口對口的通氣測試。",
+      "hasNote": true
+    },
+    {
+      "slide": 41,
+      "unit": "choking",
+      "slideTexts": [
+        "異物哽塞的排除法3",
+        "患者意識喪失：",
+        "5.若氣仍吹不進去或胸部仍沒有升起時，應立即給予胸部按壓30次（約100次/分鐘的速率），同時要目視是否有異物排出或阻塞解除的現象。",
+        "6.重複步驟2~5，直到阻塞解除或119救護人員接手為止。",
+        "41"
+      ],
+      "instructorNote": "進行異物的排出\n1.施作方式跟CPR的壓胸模式一樣，但要注意此時目的是做異物排除。\n2.可向民眾說明為什麼壓胸可以使異物排除。\n3.強調壓胸30下後，要再次檢查呼吸道。\n4.強調直到阻塞解除或119救護人員接手為止。",
+      "hasNote": true
+    },
+    {
+      "slide": 42,
+      "unit": "choking",
+      "slideTexts": [
+        "孕婦及肥胖者:腹部推壓位置較肚子上方",
+        "Photo by TFD",
+        "42"
+      ],
+      "instructorNote": "1.孕婦及肥胖者的腹部推壓位置，較肚子上方約劍突的位置。\n2.推壓的方式一樣，只是位置改變。",
+      "hasNote": true
+    },
+    {
+      "slide": 43,
+      "unit": "bleeding",
+      "slideTexts": [
+        "包紮止血",
+        "43"
+      ],
+      "instructorNote": "1.建議教官先把臺北E大數位課程學習網-創傷初步評估與處置新知，先行複習",
+      "hasNote": true
+    },
+    {
+      "slide": 44,
+      "unit": "bleeding",
+      "slideTexts": [
+        "X-控制出血 :\u000b盡快設法控制住明顯可見的大出血",
+        "創傷處置指引",
+        "44",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.嚴重的出血會導致組織缺氧、休克甚至死亡，相對的，出血也是事故傷害致命原因中，有機會在現場立即處置，並提高傷患存活率的關鍵處置之一。\n2.這張要強調的只有控制出血，切勿花時間在講解流程。",
+      "hasNote": true
+    },
+    {
+      "slide": 45,
+      "unit": "bleeding",
+      "slideTexts": [
+        "注意環境及自身安全",
+        "怕接觸陌生人血液會受感染 :",
+        "常見會經由血液、體液傳染的疾病有B肝、C肝和愛滋病，傳染途徑主要是不安全的性行為、共用針頭及針扎等，除非接觸部位剛好有傷口，否則不會經由單純的接觸傳染的。      假如民眾手上剛好有傷口，建議就不要碰觸病患，就算手上沒有傷口，能戴防水手套保護是最好的!",
+        "45",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.注意環境及自身安全。\n2.建議民眾如能戴上防水手套其保護是最好的。",
+      "hasNote": true
+    },
+    {
+      "slide": 46,
+      "unit": "bleeding",
+      "slideTexts": [
+        "靜脈出血處置-加壓止血",
+        "靜脈出血比較容易處理，通常加壓即可止血，沒有骨折時也可抬高患肢幫助止血 (患部有骨折時，不可使用)",
+        "直接加壓5-10分鐘，直到出血改善或119到達交接",
+        "#傷口及出血畫面為傷妝呈現",
+        "46",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.強調靜脈出血就是先加壓止血。\n2.考慮抬高換肢，但要提醒民眾，若患者骨折時千萬不可這麼做，會有加劇傷害的可能性。\n3.使用紗布用力壓，約5~10分鐘就會改善，若無改善則繼續施壓。\n4.若第一塊紗布已濕潤，可再拿新的紗布蓋上施壓，提醒民眾切勿移除。",
+      "hasNote": true
+    },
+    {
+      "slide": 47,
+      "unit": "bleeding",
+      "slideTexts": [
+        "靜脈出血處置-加壓止血",
+        "加壓止血的敷料優先選擇紗布，假如手邊沒有紗布，也可使用乾淨的衣物或布料，不建議使用衛生紙，因為濕掉很容易破裂，會影響後續傷口的處置",
+        "#傷口及出血畫面為傷妝呈現",
+        "47",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.強調不建議使用衛生紙，因為濕掉很容易破裂，會影響後續傷口的處置。\n2.首選紗布，可提醒民眾家裡的醫藥箱可以準備紗布以備不時之需。",
+      "hasNote": true
+    },
+    {
+      "slide": 48,
+      "unit": "bleeding",
+      "slideTexts": [
+        "動脈出血處置-止血帶",
+        "動脈出血處置，因位置比較深，而且血管內壓力比較大，就很難使用單純的徒手加壓來控制，若是肢體無法控制的動脈出血，可以考慮使用止血帶。",
+        "48",
+        "#傷口及出血畫面為傷妝呈現"
+      ],
+      "instructorNote": "1.動脈出血較難以徒手加壓來控制。\n2.最有效的止血方式為：止血帶。\n3.可先介紹止血帶的構造，以利民眾學習。\n4.強調只適用於四肢。",
+      "hasNote": true
+    },
+    {
+      "slide": 49,
+      "unit": "bleeding",
+      "slideTexts": [
+        "止血帶如何使用?",
+        "1、首先找到傷患患處上方(近心端)套上止血帶，將束帶確實拉緊。",
+        "2、旋桿朝肢體外側，避免影響到活動。",
+        "49",
+        "#傷口及出血畫面為傷妝呈現",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.施打的位置：患肢的上方(近心端)。\n2.口訣：High and Tight\n3.強調束帶確實拉緊，此舉可以有效的止血，而非單純靠旋桿轉緊止血。\n4.注意旋桿是朝肢體的外側。",
+      "hasNote": true
+    },
+    {
+      "slide": 50,
+      "unit": "bleeding",
+      "slideTexts": [
+        "止血帶如何使用?",
+        "3、將旋桿旋緊直到出血減緩。",
+        "4、旋桿固定於固定槽內，將束帶收置於固定槽，若傷口處無法減緩出血，將繼續旋桿旋緊，或考慮近心端使用第2條止血帶，於119到場時，記得交接打上(止血帶)位置與時間。",
+        "50",
+        "#傷口及出血畫面為傷妝呈現",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.強調旋轉桿為第二步止血。\n2.若第一條無法止血，則在往上端打上第二條止血帶。\n3.強調要寫上打上止血帶的時間，並與119交接。",
+      "hasNote": true
+    },
+    {
+      "slide": 51,
+      "unit": "bleeding",
+      "slideTexts": [
+        "非四肢的出血 : 建議持續加壓止血",
+        "軀幹或連接部位(例如:脖子、鼠蹊部、胸腹部)的出血，不適用止血帶，建議持續加壓止血，直到救護人員抵達為止",
+        "51",
+        "#傷口及出血畫面為傷妝呈現",
+        "#傷口及出血畫面為傷妝呈現",
+        "圖擷取台北E大"
+      ],
+      "instructorNote": "1.提醒民眾非四肢的出血就持續加壓止血，不可使用止血帶。",
+      "hasNote": true
+    },
+    {
+      "slide": 52,
+      "unit": "bleeding",
+      "slideTexts": [
+        "相關教學影片\u000b(歡迎拍照，課後複習觀看)",
+        "創傷評估與處置",
+        "52"
+      ],
+      "instructorNote": "臺北e大數位學習網-創傷初步評估與處置新知\n教官不需於課堂播放影片\n可請民眾拍照，課後再觀看影片",
+      "hasNote": true
+    },
+    {
+      "slide": 53,
+      "unit": "pioneer",
+      "slideTexts": [
+        "歡迎您下載App",
+        "「急救先鋒」App | 影片介紹",
+        "53"
+      ],
+      "instructorNote": "1.「急救先鋒」App為內政部消防署所推出，透過App事先召募有急救能力的志願者(以下簡稱急救先鋒)註冊加入，當有人在公共場所倒下且為突發性心跳停止時，消防局119接獲報案後，除了派遣救護車馳援，同時通知病患周遭的急救先鋒先行前往，儘早介入CPR和AED急救。\n2.鼓勵民眾加入急救先鋒，可留點時間給民眾掃碼。",
+      "hasNote": true
+    },
+    {
+      "slide": 54,
+      "unit": "pioneer",
+      "slideTexts": [
+        "看見重生的力量與希望",
+        "臺北有您真好",
+        "54"
+      ],
+      "instructorNote": "",
+      "hasNote": false
+    }
+  ],
+  "supplementalDecksSummary": {
+    "nanny_115": [
+      {
+        "slide": 1,
+        "texts": [
+          "1",
+          "講師：曾科翰",
+          "教官：許超盈",
+          "保母成長促進會急救教學"
+        ]
+      },
+      {
+        "slide": 2,
+        "texts": [
+          "2"
+        ]
+      },
+      {
+        "slide": 3,
+        "texts": [
+          "CPR+AED",
+          "3"
+        ]
+      },
+      {
+        "slide": 4,
+        "texts": [
+          "4"
+        ]
+      },
+      {
+        "slide": 5,
+        "texts": [
+          "5"
+        ]
+      },
+      {
+        "slide": 6,
+        "texts": [
+          "6"
+        ]
+      },
+      {
+        "slide": 7,
+        "texts": [
+          "7",
+          "環境安全"
+        ]
+      },
+      {
+        "slide": 8,
+        "texts": [
+          "8"
+        ]
+      },
+      {
+        "slide": 9,
+        "texts": [
+          "9"
+        ]
+      },
+      {
+        "slide": 10,
+        "texts": [
+          "AED",
+          "10",
+          "叫：撥打 119 與取 AED"
+        ]
+      },
+      {
+        "slide": 11,
+        "texts": [
+          "急救先鋒",
+          "11"
+        ]
+      },
+      {
+        "slide": 12,
+        "texts": [
+          "12"
+        ]
+      },
+      {
+        "slide": 13,
+        "texts": [
+          "13"
+        ]
+      },
+      {
+        "slide": 14,
+        "texts": [
+          "壓：高品質按壓",
+          "14",
+          "位置：將患者平躺於堅硬的平面並跪於患者旁邊",
+          "手掌位置：將一隻手的掌根放在患者胸骨的中間，另一隻手疊放在上面，雙手交叉",
+          "手臂姿勢：手肘打直，肩膀位於手掌正上方，手臂垂直於地板"
+        ]
+      },
+      {
+        "slide": 15,
+        "texts": [
+          "胸部按壓",
+          "15",
+          "按壓回彈：",
+          "確保每次胸部回彈至正常位置",
+          "按壓深度：",
+          "使胸部下陷約5-6公分",
+          "按壓速度：",
+          "每分鐘按壓100-120次"
+        ]
+      },
+      {
+        "slide": 16,
+        "texts": [
+          "16",
+          "CPR口訣 | ",
+          "快快壓 | 100-120每分鐘",
+          "用力壓 | 至少5公分",
+          "胸回彈 | 要放開",
+          "莫中斷 | 不要停"
+        ]
+      },
+      {
+        "slide": 17,
+        "texts": [
+          "17",
+          "胸回彈"
+        ]
+      },
+      {
+        "slide": 18,
+        "texts": [
+          "AED電擊器",
+          "18",
+          "開：將電擊器開機",
+          "貼：依照圖示貼牢電擊貼片",
+          "插：將插頭插入插孔內",
+          "電：依照指示按下電擊鈕後進行心肺復甦術"
+        ]
+      },
+      {
+        "slide": 19,
+        "texts": [
+          "19"
+        ]
+      },
+      {
+        "slide": 20,
+        "texts": [
+          "小兒版本",
+          "20"
+        ]
+      },
+      {
+        "slide": 21,
+        "texts": [
+          "按壓位置",
+          "21",
+          "嬰兒(2乳中間正下方)",
+          "兒童(2乳中間)"
+        ]
+      },
+      {
+        "slide": 22,
+        "texts": [
+          "嬰兒版本",
+          "22"
+        ]
+      },
+      {
+        "slide": 24,
+        "texts": [
+          "操作時間",
+          "24"
+        ]
+      },
+      {
+        "slide": 25,
+        "texts": [
+          "哈姆立克急救法",
+          "25"
+        ]
+      },
+      {
+        "slide": 26,
+        "texts": [
+          "26"
+        ]
+      },
+      {
+        "slide": 27,
+        "texts": [
+          "27"
+        ]
+      },
+      {
+        "slide": 28,
+        "texts": [
+          "嚴重程度？",
+          "28"
+        ]
+      },
+      {
+        "slide": 29,
+        "texts": [
+          "輕度梗塞",
+          "29",
+          "咳嗽"
+        ]
+      },
+      {
+        "slide": 30,
+        "texts": [
+          "重度異物梗塞",
+          "背部叩擊 (Back Blows)",
+          "讓患者身體前傾，施救者一手支撐其胸部，前方腳微彎於患者前方，另一手的掌根在兩肩胛骨之間用力叩擊5次。",
+          "請同時請人撥打119求救"
+        ]
+      },
+      {
+        "slide": 31,
+        "texts": [
+          "重度異物梗塞",
+          "請同時請人撥打119求救",
+          "腹部衝擊 (Abdominal Thrusts)\u000b施救者站在患者身後，雙臂環抱其腰部。一手握拳，拳眼置於肚臍上方。另一手包住拳頭，快速向內、向上衝擊5次。"
+        ]
+      },
+      {
+        "slide": 32,
+        "texts": [
+          "重度梗塞",
+          "32"
+        ]
+      },
+      {
+        "slide": 33,
+        "texts": [
+          "嬰兒版本",
+          "33",
+          "背擊五次"
+        ]
+      },
+      {
+        "slide": 34,
+        "texts": [
+          "嬰兒版本",
+          "34",
+          "胸戳五次",
+          "檢查嘴巴有無異物"
+        ]
+      },
+      {
+        "slide": 35,
+        "texts": [
+          "操作時間",
+          "35"
+        ]
+      },
+      {
+        "slide": 36,
+        "texts": [
+          "包紮止血",
+          "36"
+        ]
+      },
+      {
+        "slide": 37,
+        "texts": [
+          "37"
+        ]
+      },
+      {
+        "slide": 38,
+        "texts": [
+          "38"
+        ]
+      },
+      {
+        "slide": 39,
+        "texts": [
+          "39"
+        ]
+      },
+      {
+        "slide": 40,
+        "texts": [
+          "40",
+          "今年重點回顧"
+        ]
+      },
+      {
+        "slide": 41,
+        "texts": [
+          "–曾科翰",
+          "41"
+        ]
+      }
+    ],
+    "resilient_tw": [
+      {
+        "slide": 1,
+        "texts": [
+          "韌性台灣，從一雙手開始",
+          "全民止血的關鍵能力",
+          "臺北市政府消防局",
+          "永吉高救隊",
+          "小隊長 褚偉基"
+        ]
+      },
+      {
+        "slide": 2,
+        "texts": [
+          "個人簡歷 & 急救證照",
+          "87年07月 警專消防安全科第15期畢業",
+          "94年11月 內政部消防署中級救護技術員結訓",
+          "97年08月 臺北市政府消防局高級救護技術員結訓",
+          "97年08月 臺北市政府消防局永吉高級救護分隊隊員",
+          "98年01月 臺北市政府消防局救護助教班結訓",
+          "99年08月 臺北市政府消防局永吉高級救護分隊小隊長(迄今)",
+          "102年01月 內政部消防署緊急救護教官班結訓",
+          "急救證照：EMT-P（高級救護技術員）",
+          "ETTC（急診創傷救命術）",
+          "內政部消防署緊急救護教官證",
+          "臺北市政府消防局救護助教證",
+          "救生員證"
+        ]
+      },
+      {
+        "slide": 3,
+        "texts": [
+          "瞭解「韌性台灣」與全民止血的關聯",
+          "辨識需要立即止血的危險出血情境",
+          "如何快速止血"
+        ]
+      },
+      {
+        "slide": 4,
+        "texts": [
+          "韌性與止血"
+        ]
+      },
+      {
+        "slide": 5,
+        "texts": [
+          "當危機無預警來臨時"
+        ]
+      },
+      {
+        "slide": 6,
+        "texts": [
+          "高危險場域"
+        ]
+      },
+      {
+        "slide": 8,
+        "texts": [
+          "您知道這些狀況，多久會致命?",
+          "2–4分鐘",
+          "4–6分鐘"
+        ]
+      },
+      {
+        "slide": 9,
+        "texts": [
+          "認識失血程度與休克"
+        ]
+      },
+      {
+        "slide": 10,
+        "texts": [
+          "辨視危及生命的出血",
+          "脈動性或持續出血",
+          "手臂或腳的截肢",
+          "彈繃加壓無效持續出血",
+          "衣服上或地上積有亮紅色的血"
+        ]
+      },
+      {
+        "slide": 11,
+        "texts": [
+          "致命出血?",
+          "動脈出血",
+          "鮮紅色",
+          "隨脈搏噴湧",
+          "靜脈出血",
+          "暗紅色",
+          "血流較慢不隨脈搏噴湧",
+          "微血管出血",
+          "慢慢滲出",
+          "能否止住出血的關鍵",
+          "血管內外壓差=血管內的壓力-血管外面的壓力"
+        ]
+      },
+      {
+        "slide": 12,
+        "texts": [
+          "你會怎麼處置?",
+          "等119到達，來得及嗎?"
+        ]
+      },
+      {
+        "slide": 13,
+        "texts": [
+          "以下畫面會有點血腥",
+          "!!!!!!!",
+          "警告"
+        ]
+      },
+      {
+        "slide": 17,
+        "texts": [
+          "掌控現場，您只需要記住4個步驟"
+        ]
+      },
+      {
+        "slide": 18,
+        "texts": [
+          "該怎麼使用止血帶呢?",
+          "綁高綁緊",
+          "可直接",
+          "綁在衣服上",
+          "避開關節處",
+          "移除口袋內的物品"
+        ]
+      },
+      {
+        "slide": 19,
+        "texts": [
+          "我們來看看止血帶怎麼操作"
+        ]
+      },
+      {
+        "slide": 21,
+        "texts": [
+          "止血時機，決定生死",
+          "PMID: 19106667   DOI: 10.1097/SLA.0b013e31818842ba"
+        ]
+      },
+      {
+        "slide": 22,
+        "texts": [
+          "身體軀幹出血怎麼辦?",
+          "加壓直到119到達接手"
+        ]
+      },
+      {
+        "slide": 23,
+        "texts": [
+          "靜脈出血?  動脈出血?",
+          "3"
+        ]
+      },
+      {
+        "slide": 24,
+        "texts": [
+          "如果出血沒那麼嚴重呢?",
+          "彈繃",
+          "非致命性出血或出血處已止血後處置",
+          "三角巾"
+        ]
+      },
+      {
+        "slide": 25,
+        "texts": [
+          "止血\u000b包紥",
+          "彈繃",
+          "三角巾",
+          "止血帶"
+        ]
+      },
+      {
+        "slide": 26,
+        "texts": [
+          "總結"
+        ]
+      },
+      {
+        "slide": 27,
+        "texts": [
+          "總結"
+        ]
+      }
+    ],
+    "police_aid": [
+      {
+        "slide": 1,
+        "texts": [
+          "計畫主持人:羅光廷",
+          "臺北市政府警察局",
+          "信義/大安/婦幼聯訓",
+          "警察自救互救\u000b急救訓練\u000bNo.98",
+          "主講人:曾科翰"
+        ]
+      },
+      {
+        "slide": 2,
+        "texts": [
+          "三真一假",
+          "跆拳道縣運第三名",
+          "跟姿儀是國小同學",
+          "已經三位同學殉職",
+          "當過維安特勤教官"
+        ]
+      },
+      {
+        "slide": 3,
+        "texts": [
+          "三真一假",
+          "跆拳道縣運第三名",
+          "跟姿儀是國小同學",
+          "已經三位同學殉職",
+          "當過維安特勤教官"
+        ]
+      },
+      {
+        "slide": 4,
+        "texts": [
+          "現在39人，到退休時還是39人……"
+        ]
+      },
+      {
+        "slide": 5,
+        "texts": [
+          "連祢的份一起努力好好活下去…"
+        ]
+      },
+      {
+        "slide": 6,
+        "texts": [
+          "我們不想忘記\u000b   我們還想改變"
+        ]
+      },
+      {
+        "slide": 9,
+        "texts": [
+          "當第一線員警遭受到無情傷害時…",
+          "有能力自救互救嗎？",
+          "救護車多久才到場？"
+        ]
+      },
+      {
+        "slide": 10,
+        "texts": [
+          "大出血2~6分鐘內",
+          "1.可能休克",
+          "2.甚至致命",
+          "救護車平均6~8分鐘",
+          "才會抵達現場"
+        ]
+      },
+      {
+        "slide": 15,
+        "texts": [
+          "Saving lives priority #1\u000b拯救生命 第一優先",
+          "民眾",
+          "員警",
+          "嫌犯",
+          "*外傷止血.包紮",
+          "*CPR+AED",
+          "*傷患搬運",
+          "自救、互救、救人"
+        ]
+      },
+      {
+        "slide": 16,
+        "texts": [
+          "「點.線.面」創建訓練系統",
+          "在某一天，某一位員警\u000b會因為這樣的訓練，而存活下來。\u000b~員警參訓後心得~",
+          "降低外勤執法風險"
+        ]
+      },
+      {
+        "slide": 17,
+        "texts": [
+          "集眾人之力，成就眾人之事。",
+          "計畫主持人",
+          "警政署.消防署外聘訓練教官",
+          "羅光廷",
+          "急診專科醫師",
+          "外科專科醫師",
+          "高級救護技術員",
+          "檢察官",
+          "訓練科科長",
+          "技術教官.助教",
+          "特殊任務警力",
+          "第一線同仁"
+        ]
+      },
+      {
+        "slide": 18,
+        "texts": [
+          "執勤安全的希望工程…"
+        ]
+      },
+      {
+        "slide": 19,
+        "texts": [
+          "計畫贊助企業【崇友實業】"
+        ]
+      },
+      {
+        "slide": 26,
+        "texts": [
+          "【養成教育】\u000b【常年訓練】",
+          "【溝通降階】",
+          "【危機處理】",
+          "【自救互救】",
+          "【戰術救護】",
+          "安全"
+        ]
+      },
+      {
+        "slide": 28,
+        "texts": [
+          "「點.線.面」創建訓練體制",
+          "如果你想救一些人，就在第一線執勤，",
+          "如果你想救一群人，那就建立一個救命系統。"
+        ]
+      },
+      {
+        "slide": 29,
+        "texts": [
+          "納入警察養成",
+          "教育必修課程",
+          "正式編列學術科",
+          "常年訓練內容",
+          "配置止血帶",
+          "隨車急救包",
+          "養成教育",
+          "保持訓練",
+          "應勤裝備",
+          "01",
+          "02",
+          "03",
+          "心聲From:超過3,000份各式問卷調查"
+        ]
+      },
+      {
+        "slide": 30,
+        "texts": [
+          "【臺灣警察專科學校】\u000b\u000b【臺北市政府警察局】\u000b\u000b【反恐訓練中心】",
+          "組合警力課程",
+          "組合警力訓練",
+          "學科常年訓練",
+          "教官/助教複訓",
+          "儲備助教訓練",
+          "特殊警力初/複訓",
+          "跨單位/國際協訓",
+          "訓練體制的完善建立"
+        ]
+      },
+      {
+        "slide": 31,
+        "texts": [
+          "訓練+裝備可以拯救無數生命",
+          "美國自2008年起",
+          "警員開始用止血帶",
+          "並普及隨車急救包",
+          "不僅有效自救互救",
+          "也為民眾施予急救",
+          "美國/台灣警察使用止血帶自救救人畫面"
+        ]
+      },
+      {
+        "slide": 32,
+        "texts": [
+          "第一線的大家，都能平安回家",
+          "希望全台灣的警察都應該上一次這堂課，可以救自己，也可以救同事。",
+          "~員警參訓後心得~"
+        ]
+      },
+      {
+        "slide": 33,
+        "texts": [
+          "「我們一路奮戰，\u000b不是為了改變世界，\u000b而是為了不讓世界改變我們。」",
+          "-電影熔爐台詞"
+        ]
+      },
+      {
+        "slide": 34,
+        "texts": [
+          "希望全台灣的警察都應該上一次這堂課，可以救自己，也可以救同事。",
+          "~員警參訓後心得~"
+        ]
+      },
+      {
+        "slide": 35,
+        "texts": [
+          "現在39人，到退休時還是39人……"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,679 @@
+/**
+ * 單元二：民眾版異物哽塞排除法（2026 新版公版教材）
+ * 教學順序：① choking-signs（輕重度辨識）→ ② choking-adult（成人 5 背擊＋5 腹推）→ ③ choking-unconscious（成人意識喪失）
+ * → ④ choking-special（肥胖者與孕婦）→ ⑤ choking-pediatric（小兒與嬰兒）→ ⑥ choking-video（臺北e大 EGHG6p_JcCQ ＋ 本機離線影片）
+ * 遵循 CONTRACT.md 介面契約：導出 mountChokingModule(containerEl, context)
+ */
+
+const DEFAULT_CHOKING_DATA = {
+  unitTitle: '單元二：異物哽塞排除法（哈姆立克急救法）',
+  unitSubtitle: '先完整掌握成人重度哽塞「先 5 次背擊 → 再 5 次腹推」與意識喪失處置，再獨立延伸肥胖／孕婦及小兒嬰兒手法',
+  sources: [
+    '臺北市政府消防局 2026 基本救命術公版教材（第 29–42 頁）',
+    '臺北市政府臺北 e 大《兒童及嬰兒急救及異物哽塞處置》',
+    '2025/2026 最新民眾版嬰幼兒急救指引'
+  ],
+  severity: {
+    mild: {
+      title: '輕度哽塞（意識清楚・用力咳嗽）',
+      badge: '鼓勵咳嗽・絕不干擾',
+      signs: [
+        '患者意識清醒，仍能發出聲音或說話',
+        '正在用力自發性咳嗽、仍能呼吸換氣'
+      ],
+      actionTitle: '正確處置原則',
+      action:
+        '鼓勵患者持續「用力咳嗽」與「出力呼吸」，絕對不要拍打背部或進行腹部推壓，以免干擾人體最有效的自然咳嗽排異物機制；並留在身旁密切觀察是否惡化。'
+    },
+    severe: {
+      title: '重度哽塞（立即介入＋先撥打 119）',
+      badge: '危及生命・立刻處置',
+      signs: [
+        '雙手掐住自己脖子（國際異物哽塞求救手勢）',
+        '咳嗽聲音逐漸微弱或完全咳不出聲',
+        '呼吸更加困難、完全不能呼吸或不能說話',
+        '吸氣時發出高頻率雜音（喘鳴聲）',
+        '嘴唇或臉色發紺（發紫）、全身逐漸軟弱'
+      ],
+      actionTitle: '第一句話與第一步',
+      action:
+        '立即詢問患者「你噎到了嗎？」若患者點頭或無法出聲，立刻先撥打 119，並安撫告知「我現在要幫你排除異物，請別擔心」，隨即開始 5 次背擊＋5 次腹推！'
+    }
+  },
+  slides: {
+    backblows: {
+      src: 'assets/slides/choking-backblows.png',
+      title: '2026 新版第一步：背部拍擊 5 次',
+      caption: '讓患者身體前傾，一手支撐其胸部、前腳站穩，另一手掌根在兩肩胛骨之間用力拍擊 5 次。'
+    },
+    heimlich: {
+      src: 'assets/slides/choking-heimlich.png',
+      title: '2026 新版第二步：腹部快速推壓 5 次',
+      caption: '站在患者身後採弓箭步，拳眼置於肚臍稍上方，另一手包住拳頭向內向上快速推擠 5 次。'
+    },
+    infant: {
+      src: 'assets/slides/choking-infant.png',
+      title: '1 歲以下嬰兒：背擊 5 次＋胸壓 5 次',
+      caption: '先俯臥頭低於胸拍背 5 次，再翻身仰臥以「單手掌根或雙拇指」按壓兩乳頭連線正下方胸骨 5 次並目視口腔。'
+    }
+  },
+  adult: {
+    backblowSteps: [
+      {
+        code: 'STEP 1',
+        title: '確認並「先撥打 119」',
+        desc: '詢問「你噎到了嗎？」患者點頭或無法發聲時，立刻請旁人或自行撥打 119 求救，切勿延誤。'
+      },
+      {
+        code: 'STEP 2',
+        title: '先做「背部拍擊 5 次」',
+        desc: '讓患者身體微向前傾，施救者以一手支撐其胸部、前腳微彎站穩於患者前方，另一手掌根在「兩肩胛骨之間」由下而上用力拍擊 5 次。'
+      }
+    ],
+    abdominalSteps: [
+      {
+        code: 'STEP 3',
+        title: '再做「腹部快速推壓 5 次」',
+        desc: '站於患者身後採「弓箭步」（前腳置於患者雙腳之間以防突然癱軟滑倒）；一手握拳（大拇指與食指形成之「拳眼」面向患者腹部），放於上腹部正中線、肚臍稍上方，另一手包住拳頭，用力「向內、向上（後上方）」快速瞬間推擠 5 次。'
+      },
+      {
+        code: 'STEP 4',
+        title: '交替重複並檢視排異',
+        desc: '重複操作「背部拍擊 5 下＋腹部快速推壓 5 次」，每次交替觀察異物是否吐出，直到異物排除、患者意識喪失或 119 救護人員接手。'
+      }
+    ],
+    note: '為什麼一定要採「弓箭步」？萬一患者在過程中因缺氧突然失去意識癱軟，施救者大腿能穩穩托住並順勢安全下放至地面，避免頭部撞擊受傷。'
+  },
+  unconsciousSteps: [
+    {
+      num: 1,
+      title: '弓箭步後退・安全仰躺於地',
+      desc: '若異物無法排除且患者意識喪失癱軟在身上時，施救者弓箭步之後腳往後退，順勢緩衝並小心迅速讓患者仰躺於堅硬地面。'
+    },
+    {
+      num: 2,
+      title: '確認撥打 119 並開啟手機擴音',
+      desc: '若尚未求救立即用自己手機撥打 119 並按下擴音，同步接受 119 執勤員線上指導並請旁人取得 AED。'
+    },
+    {
+      num: 3,
+      title: '壓額抬下巴・清除「清楚可見」固體異物',
+      desc: '以壓額抬下巴法打開呼吸道，同時目視檢查口腔；若發現嘴內有清楚可見的固體異物，先以手指小心清除（切忌盲目深挖）。'
+    },
+    {
+      num: 4,
+      title: '立即胸部按壓 30 次並目視口腔循環',
+      desc: '立即給予胸部按壓 30 次（每分鐘 100–120 次速率，手勢同民眾版 CPR，藉胸腔壓力推擠出異物），壓完 30 下務必再次目視檢查口腔有無異物排出，重複循環直到阻塞解除或 119 救護人員接手。'
+    }
+  ],
+  specialGroup: {
+    steps: [
+      {
+        code: 'STEP 1',
+        title: '先撥打 119 並執行背部拍擊 5 次',
+        desc: '確認為重度異物哽塞後先啟動 119 求救，讓患者身體前傾並支撐胸部，於兩肩胛骨之間用力拍擊 5 次。'
+      },
+      {
+        code: 'STEP 2',
+        title: '推壓位置改至「胸骨下半部（兩乳頭連線中點）」',
+        desc: '因孕婦腹中有胎兒或肥胖者雙手無法環抱肚臍上方，環抱推壓點改移至「胸骨下半部／兩乳頭連線中點」，完全避開隆起腹部與胎兒。'
+      },
+      {
+        code: 'STEP 3',
+        title: '水平向內快速推壓 5 次並與背擊交替',
+        desc: '拳眼貼於胸骨下半部、另一手包覆，快速水平向內（往身體中心）瞬間推壓 5 次，與 5 次背部拍擊交替直到異物排出或 119 到場。'
+      }
+    ],
+    note: '核心禁忌：切勿對孕婦隆起之腹部施力，也不可壓迫肋骨最下緣軟組織，以免造成子宮、胎兒或腹腔內臟受損。'
+  },
+  pediatric: {
+    childSummary: {
+      title: '1 歲以上兒童重度異物哽塞',
+      badge: '同成人 5 背擊＋5 腹推（依身高調整姿勢）',
+      desc: '先撥打 119，採「背部拍擊 5 次 → 腹部快速推壓 5 次」交替。施救者可採單膝跪地或雙膝跪姿配合兒童身高，力道依兒童體型適度調整。'
+    },
+    infantSteps: [
+      {
+        code: 'STEP 1',
+        title: '確認重度哽塞並立即請人撥打 119',
+        desc: '未滿 1 歲嬰兒無法哭出聲、微弱咳嗽、臉色發紫或呼吸困難時立即處置（嚴禁做成人腹部推壓，以免傷及脆弱肝臟與腹腔器官）。'
+      },
+      {
+        code: 'STEP 2',
+        title: '背部拍擊 5 次（俯臥頭低於胸）',
+        desc: '將嬰兒臉朝下俯臥於施救者前臂並靠在大腿上支撐，一手穩固托住嬰兒下顎與胸骨（勿壓到脖子氣管），保持頭部略低於胸部，另一手掌根在兩肩胛骨之間拍擊 5 次。'
+      },
+      {
+        code: 'STEP 3',
+        title: '翻身仰臥・單手掌根或雙拇指胸壓 5 次',
+        desc: '夾護嬰兒後腦勺與背部穩穩翻轉為仰臥（頭仍略低於胸），於「兩乳頭連線中點正下方胸骨」，以「單手掌根」或「雙拇指」快速向下按壓 5 次（最新 2025/2026 指引已取消雙手指法）。'
+      },
+      {
+        code: 'STEP 4',
+        title: '目視檢查口腔有無可見異物',
+        desc: '每輪完成後打開嬰兒嘴巴查看：僅在「清楚看見」固體異物時小心取出，絕不可盲目伸手掏挖以免推入更深！重複 5 背擊＋5 胸壓直到異物排出或失去意識。'
+      }
+    ],
+    note: '若嬰兒於處置中失去意識無反應，立即將嬰兒平放於堅硬平面、確認已打 119 並開擴音，開始以「雙拇指環抱胸廓法」或「單手掌根按壓法」進行民眾版持續胸外按壓，每輪檢查口腔僅移除清楚可見之異物。'
+  },
+  video: {
+    id: 'choking-dual-video',
+    title: '異物哽塞排除法官方示範與本機離線影片（臺北 e 大／臺北市政府消防局）',
+    description: '雙模式播放器：內嵌臺北市政府臺北 e 大／臺北市政府消防局官方教學影片（EGHG6p_JcCQ），並同時支援本機課堂離線影片（assets/video/heimlich-local.mp4）切換，教室無網路也能順暢播放。',
+    sourceLabel: '臺北市政府臺北 e 大／臺北市政府消防局官方影片 ＋ 本機離線影片',
+    youtubeId: 'EGHG6p_JcCQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=EGHG6p_JcCQ',
+    nfaChannelUrl: 'https://www.youtube.com/results?search_query=%E5%85%A7%E6%94%BF%E9%83%A8%E6%B6%88%E9%98%B2%E7%BD%B2+%E7%95%B0%E7%89%A9%E5%93%BD%E5%A1%9E+%E5%93%88%E5%A7%86%E7%AB%8B%E5%85%8B',
+    localSrc: 'assets/video/heimlich-local.mp4',
+    localFallbackSrc: '../哈姆立克急救法_v01_1204.mp4',
+    localLabel: '本機離線影片（哈姆立克教學）',
+    youtubeLabel: '臺北 e 大／消防局官方 YouTube 影片',
+    defaultTab: 'youtube'
+  }
+};
+
+function defaultEscapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function fallbackInitTabs(rootEl) {
+  const tablists = rootEl.querySelectorAll('[role="tablist"]');
+  tablists.forEach((tablist) => {
+    if (tablist.dataset.tabsBound === 'true') return;
+    tablist.dataset.tabsBound = 'true';
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const activate = (targetTab, shouldFocus = false) => {
+      tabs.forEach((tab) => {
+        const isSelected = tab === targetTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        const panelId = tab.getAttribute('aria-controls');
+        if (panelId) {
+          const panel = rootEl.querySelector(`#${CSS.escape(panelId)}`);
+          if (panel) panel.hidden = !isSelected;
+        }
+      });
+      if (shouldFocus) targetTab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activate(tabs[(index + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate(tabs[(index - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+  });
+}
+
+function fallbackLightDismissDialog(dialogEl) {
+  if (!dialogEl || dialogEl.dataset.lightDismissBound === 'true') return;
+  dialogEl.dataset.lightDismissBound = 'true';
+  dialogEl.addEventListener('click', (e) => {
+    if (e.target === dialogEl) dialogEl.close();
+  });
+}
+
+function extractYoutubeId(urlOrId) {
+  if (!urlOrId) return '';
+  const str = String(urlOrId).trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+  const match = str.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : '';
+}
+
+// 僅允許臺北市政府消防局／臺北e大與內政部消防署之官方驗證影片
+const ALLOWED_OFFICIAL_SOURCE_RE = /臺北|台北|內政部消防署|消防署|EGHG6p_JcCQ/i;
+
+function isAllowedOfficialVideo(item) {
+  if (!item || typeof item !== 'object') return false;
+  const checkStr = `${item.title || ''} ${item.source || ''} ${item.channel || ''} ${item.youtubeId || ''} ${item.url || ''}`;
+  return ALLOWED_OFFICIAL_SOURCE_RE.test(checkStr);
+}
+
+function resolveChokingVideo(facts, fallbackVideo) {
+  if (!facts || typeof facts !== 'object') return fallbackVideo;
+  const pools = [];
+  if (facts.choking?.video) pools.push(facts.choking.video);
+  if (Array.isArray(facts.choking?.videos)) pools.push(...facts.choking.videos);
+  if (Array.isArray(facts.videos)) pools.push(...facts.videos);
+  if (facts.videos && typeof facts.videos === 'object' && !Array.isArray(facts.videos)) {
+    Object.entries(facts.videos).forEach(([k, v]) => {
+      if (v && typeof v === 'object') pools.push({ _key: k, ...v });
+    });
+  }
+  if (Array.isArray(facts.officialVideos)) pools.push(...facts.officialVideos);
+
+  const safePools = pools.filter(isAllowedOfficialVideo);
+  const found =
+    safePools.find((item) => extractYoutubeId(item.youtubeId || item.videoId || item.url || item.youtubeUrl) === 'EGHG6p_JcCQ') ||
+    safePools.find((item) => {
+      const hay = `${item._key || ''} ${item.id || ''} ${item.unit || ''} ${item.category || ''} ${item.title || ''}`.toLowerCase();
+      return ['choking', 'heimlich', '哽塞', '梗塞', '哈姆立克'].some((k) => hay.includes(k));
+    });
+
+  if (!found) return fallbackVideo;
+  const ytId = extractYoutubeId(found.youtubeId || found.videoId || found.url || found.youtubeUrl) || fallbackVideo.youtubeId;
+  return {
+    ...fallbackVideo,
+    title: found.title || fallbackVideo.title,
+    description: found.description || found.notes || fallbackVideo.description,
+    sourceLabel: found.source || found.channel || found.org || fallbackVideo.sourceLabel,
+    youtubeId: ytId,
+    youtubeUrl: found.url || found.youtubeUrl || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : fallbackVideo.youtubeUrl),
+    localSrc: found.localSrc || found.localVideoPath || found.localPath || fallbackVideo.localSrc,
+    defaultTab: ytId ? 'youtube' : 'local'
+  };
+}
+
+function renderSplitFigure(slide, esc, badgeText = '') {
+  return `
+    <figure class="fa-split-figure">
+      <button
+        type="button"
+        class="fa-figure-trigger"
+        data-lightbox-src="${esc(slide.src)}"
+        data-lightbox-title="${esc(slide.title)}"
+        data-lightbox-caption="${esc(slide.caption)}"
+        data-lightbox-alt="${esc(slide.title)}"
+        data-src="${esc(slide.src)}"
+        data-alt="${esc(slide.title)}"
+        data-title="${esc(slide.title)}"
+        data-caption="${esc(slide.caption)}"
+        aria-label="點擊放大檢視：${esc(slide.title)}"
+      >
+        <img
+          src="${esc(slide.src)}"
+          alt="${esc(slide.title)}"
+          loading="lazy"
+          onerror="this.closest('figure').hidden=true"
+        />
+        ${badgeText ? `<span class="fa-img-badge">${esc(badgeText)}</span>` : ''}
+        <span class="fa-zoom-hint">🔍 點擊放大</span>
+      </button>
+      <figcaption>
+        <strong>${esc(slide.title)}</strong>
+        <span>${esc(slide.caption)}</span>
+      </figcaption>
+    </figure>
+  `;
+}
+
+function renderStepList(steps, esc, startIndex = 1) {
+  return `
+    <ol class="fa-steps">
+      ${steps
+        .map(
+          (s, i) => `
+        <li class="fa-step-item">
+          <div class="fa-step-marker">
+            <span class="fa-step-index">${startIndex + i}</span>
+            <span class="fa-step-code">${esc(s.code)}</span>
+          </div>
+          <div class="fa-step-content">
+            <h4 class="fa-step-title">${esc(s.title)}</h4>
+            <p class="fa-step-desc">${esc(s.desc)}</p>
+          </div>
+        </li>
+      `
+        )
+        .join('')}
+    </ol>
+  `;
+}
+
+function renderDualFallbackPlayer(video, esc, initTabs) {
+  const wrap = document.createElement('div');
+  wrap.className = 'fa-video-fallback';
+  const ytId = extractYoutubeId(video.youtubeId || video.youtubeUrl);
+  const watchUrl = video.youtubeUrl || (ytId ? `https://www.youtube.com/watch?v=${ytId}` : '#');
+  const preferLocal = video.defaultTab === 'local' || !ytId;
+
+  wrap.innerHTML = `
+    <div class="fa-video-header">
+      <div>
+        <span class="fa-badge fa-badge--info">${esc(video.sourceLabel)}</span>
+        <h4 class="fa-video-title">${esc(video.title)}</h4>
+      </div>
+      <a class="fa-btn fa-btn--outline" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">
+        前往官方 YouTube 觀看 ↗
+      </a>
+    </div>
+    ${video.description ? `<p class="fa-video-desc">${esc(video.description)}</p>` : ''}
+    <div class="fa-tabs fa-mt-sm">
+      <div class="fa-tablist" role="tablist" aria-label="異物哽塞影片來源切換">
+        <button
+          type="button"
+          class="fa-tab"
+          role="tab"
+          id="choking-vid-tab-yt"
+          aria-selected="${preferLocal ? 'false' : 'true'}"
+          aria-controls="choking-vid-panel-yt"
+          tabindex="${preferLocal ? '-1' : '0'}"
+        >
+          ${esc(video.youtubeLabel || '官方 YouTube 影片')}
+        </button>
+        <button
+          type="button"
+          class="fa-tab"
+          role="tab"
+          id="choking-vid-tab-local"
+          aria-selected="${preferLocal ? 'true' : 'false'}"
+          aria-controls="choking-vid-panel-local"
+          tabindex="${preferLocal ? '0' : '-1'}"
+        >
+          ${esc(video.localLabel || '本機離線影片')}
+        </button>
+      </div>
+
+      <div class="fa-tabpanel" role="tabpanel" id="choking-vid-panel-yt" aria-labelledby="choking-vid-tab-yt" ${preferLocal ? 'hidden' : ''}>
+        ${
+          ytId
+            ? `<div class="fa-video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/${esc(ytId)}?rel=0"
+                  title="${esc(video.title)}"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>`
+            : `<div class="fa-video-placeholder">
+                <p>點擊下方按鈕即可開啟臺北市政府臺北 e 大／內政部消防署官方異物哽塞教學影片。</p>
+                <a class="fa-btn fa-btn--primary" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">
+                  開啟官方異物哽塞教學影片 ↗
+                </a>
+              </div>`
+        }
+      </div>
+
+      <div class="fa-tabpanel" role="tabpanel" id="choking-vid-panel-local" aria-labelledby="choking-vid-tab-local" ${preferLocal ? '' : 'hidden'}>
+        <div class="fa-video-frame fa-video-frame--local">
+          <video controls playsinline preload="metadata" class="fa-local-video">
+            <source src="${esc(video.localSrc)}" type="video/mp4" />
+            您的瀏覽器不支援 HTML5 影片播放。
+          </video>
+        </div>
+        <p class="fa-local-error" hidden>
+          偵測到目前環境未包含大型本機影片檔（例如雲端靜態部署模式），請切換至「官方 YouTube 影片」分頁或點擊上方按鈕線上觀看。
+        </p>
+      </div>
+    </div>
+  `;
+
+  const videoEl = wrap.querySelector('video');
+  const errEl = wrap.querySelector('.fa-local-error');
+  videoEl?.addEventListener('error', () => {
+    if (errEl) errEl.hidden = false;
+  });
+  initTabs(wrap);
+  return wrap;
+}
+
+function bindGalleryLightbox(rootEl, setupLightDismissDialog, context) {
+  if (typeof context?.openLightbox === 'function') return;
+  const dialog = rootEl.querySelector('dialog.fa-lightbox');
+  if (!dialog) return;
+  if (typeof setupLightDismissDialog === 'function') setupLightDismissDialog(dialog);
+  else fallbackLightDismissDialog(dialog);
+
+  const imgEl = dialog.querySelector('.fa-lightbox-img');
+  const titleEl = dialog.querySelector('.fa-lightbox-title');
+  const captionEl = dialog.querySelector('.fa-lightbox-caption');
+  dialog.querySelector('.fa-lightbox-close')?.addEventListener('click', () => dialog.close());
+
+  rootEl.querySelectorAll('.fa-figure-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (imgEl) {
+        imgEl.src = btn.dataset.src || '';
+        imgEl.alt = btn.dataset.alt || '';
+      }
+      if (titleEl) titleEl.textContent = btn.dataset.title || '';
+      if (captionEl) captionEl.textContent = btn.dataset.caption || '';
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+    });
+  });
+}
+
+export function mountChokingModule(containerEl, context = {}) {
+  if (!containerEl) return;
+  const esc = typeof context.escapeHtml === 'function' ? context.escapeHtml : defaultEscapeHtml;
+  const initTabs = typeof context.initAccessibleTabs === 'function' ? context.initAccessibleTabs : fallbackInitTabs;
+  const setupDialog = typeof context.setupLightDismissDialog === 'function' ? context.setupLightDismissDialog : fallbackLightDismissDialog;
+
+  const data = DEFAULT_CHOKING_DATA;
+  const video = resolveChokingVideo(context.facts, data.video);
+
+  containerEl.innerHTML = `
+    <div class="fa-unit fa-unit--choking">
+      <!-- ① 輕度 vs 重度哽塞辨識 -->
+      <section class="fa-block slide-section" data-slide-id="choking-signs" data-slide-title="哽塞｜輕度與重度辨識（2026 公版）" aria-labelledby="choking-heading-1">
+        <header class="fa-unit-header">
+          <div class="fa-unit-eyebrow">UNIT 02 · 民眾版異物哽塞排除法（成人篇）</div>
+          <h2 id="choking-heading-1" class="fa-unit-title">${esc(data.unitTitle)}</h2>
+          <p class="fa-unit-subtitle">${esc(data.unitSubtitle)}</p>
+          <div class="fa-source-chips">
+            ${data.sources.map((s) => `<span class="fa-chip">教材依據：${esc(s)}</span>`).join('')}
+          </div>
+        </header>
+
+        <div class="fa-callout fa-callout--danger">
+          <strong>2026 公版教材重要流程口訣</strong>
+          <p>發現疑似哽塞（雙手掐脖）先問「你噎到了嗎？」→ 重度哽塞<strong>先撥打 119</strong> → <strong>先背部拍擊 5 次</strong> → <strong>再腹部快速推壓 5 次</strong>，交替重複！</p>
+        </div>
+
+        <div class="fa-grid fa-grid--2 fa-mt-md">
+          <article class="fa-compare-card fa-compare-card--success">
+            <span class="fa-badge fa-badge--success">${esc(data.severity.mild.badge)}</span>
+            <h3 class="fa-panel-title">${esc(data.severity.mild.title)}</h3>
+            <ul class="fa-check-list fa-check-list--success">
+              ${data.severity.mild.signs.map((s) => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+            <div class="fa-action-box fa-action-box--success">
+              <strong>${esc(data.severity.mild.actionTitle)}</strong>
+              <p>${esc(data.severity.mild.action)}</p>
+            </div>
+          </article>
+
+          <article class="fa-compare-card fa-compare-card--danger">
+            <span class="fa-badge fa-badge--danger">${esc(data.severity.severe.badge)}</span>
+            <h3 class="fa-panel-title">${esc(data.severity.severe.title)}</h3>
+            <ul class="fa-check-list">
+              ${data.severity.severe.signs.map((s) => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+            <div class="fa-action-box fa-action-box--danger">
+              <strong>${esc(data.severity.severe.actionTitle)}</strong>
+              <p>${esc(data.severity.severe.action)}</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ② 成人重度異物哽塞（先撥 119 → 先背擊 5 次 → 再腹推 5 次） -->
+      <section class="fa-block slide-section" data-slide-id="choking-adult" data-slide-title="哽塞｜成人重度異物哽塞（5 背擊＋5 腹推）" aria-labelledby="choking-heading-2">
+        <div class="fa-block-header">
+          <span class="fa-kicker">成人篇・2026 新版標準動作</span>
+          <h3 id="choking-heading-2" class="fa-block-title">成人重度異物哽塞：先撥 119 → 先背部拍擊 5 次 → 再腹部快速推壓 5 次</h3>
+        </div>
+
+        <div class="fa-media-split">
+          <div class="fa-media-split-text">
+            ${renderStepList(data.adult.backblowSteps, esc, 1)}
+          </div>
+          <div class="fa-media-split-visual">
+            ${renderSplitFigure(data.slides.backblows, esc, '先背擊 5 次')}
+          </div>
+        </div>
+
+        <div class="fa-media-split fa-mt-md">
+          <div class="fa-media-split-text">
+            ${renderStepList(data.adult.abdominalSteps, esc, 3)}
+          </div>
+          <div class="fa-media-split-visual">
+            ${renderSplitFigure(data.slides.heimlich, esc, '再腹推 5 次')}
+          </div>
+        </div>
+
+        <div class="fa-callout fa-callout--accent fa-mt-md">
+          <strong>講師實務叮嚀：</strong>
+          <p>${esc(data.adult.note)}</p>
+        </div>
+      </section>
+
+      <!-- ③ 成人患者意識喪失處置流程 -->
+      <section class="fa-block slide-section" data-slide-id="choking-unconscious" data-slide-title="哽塞｜成人患者意識喪失處置流程" aria-labelledby="choking-heading-3">
+        <div class="fa-block-header">
+          <span class="fa-kicker">成人篇・緊急轉折處置</span>
+          <h3 id="choking-heading-3" class="fa-block-title">若成人患者於處置中「失去意識、癱軟倒地」怎麼辦？</h3>
+          <p class="fa-block-lead">核心觀念：改以「胸部按壓 30 次」利用胸腔正壓排出異物，並於每次循環目視檢查口腔！</p>
+        </div>
+
+        <ol class="fa-grid fa-grid--2 fa-card-steps">
+          ${data.unconsciousSteps
+            .map(
+              (s) => `
+            <li class="fa-mini-card fa-mini-card--accent">
+              <span class="fa-mini-num">步驟 ${s.num}</span>
+              <h4>${esc(s.title)}</h4>
+              <p>${esc(s.desc)}</p>
+            </li>
+          `
+            )
+            .join('')}
+        </ol>
+      </section>
+
+      <!-- ④ 獨立章節：肥胖者與孕婦異物哽塞 -->
+      <section class="fa-block slide-section" data-slide-id="choking-special" data-slide-title="哽塞｜肥胖者與孕婦異物哽塞" aria-labelledby="choking-heading-4">
+        <div class="fa-block-header">
+          <span class="fa-kicker">特殊族群獨立單元・避免壓迫腹部與胎兒</span>
+          <h3 id="choking-heading-4" class="fa-block-title">肥胖者與孕婦異物哽塞：改壓「胸骨下半部／兩乳頭連線中點」</h3>
+          <p class="fa-block-lead">無法環抱上腹部或面對懷孕婦女時，推壓位置改移至胸骨下半部（兩乳頭連線中點），安全有效排除異物。</p>
+        </div>
+
+        ${renderStepList(data.specialGroup.steps, esc, 1)}
+
+        <div class="fa-callout fa-callout--danger fa-mt-md">
+          <strong>安全保護重點</strong>
+          <p>${esc(data.specialGroup.note)}</p>
+        </div>
+      </section>
+
+      <!-- ⑤ 獨立章節：小兒與嬰兒異物哽塞 -->
+      <section class="fa-block slide-section" data-slide-id="choking-pediatric" data-slide-title="哽塞｜小兒與嬰兒異物哽塞（最新指引）" aria-labelledby="choking-heading-5">
+        <div class="fa-block-header">
+          <span class="fa-kicker">小兒與嬰兒獨立單元・2025/2026 最新指引</span>
+          <h3 id="choking-heading-5" class="fa-block-title">小兒與嬰兒異物哽塞排除法</h3>
+        </div>
+
+        <article class="fa-callout fa-callout--secondary">
+          <strong>${esc(data.pediatric.childSummary.title)}（${esc(data.pediatric.childSummary.badge)}）</strong>
+          <p>${esc(data.pediatric.childSummary.desc)}</p>
+        </article>
+
+        <div class="fa-callout fa-callout--danger fa-mt-sm">
+          <strong>1 歲以下嬰兒關鍵提醒：嚴禁腹部推壓・最新指引已取消雙手指法！</strong>
+          <p>嬰兒重度哽塞採「<strong>5 次背部拍擊 ＋ 5 次胸壓（改以單手掌根或雙拇指按壓兩乳頭連線正下方胸骨）＋ 檢查口腔可見異物</strong>」交替重複。</p>
+        </div>
+
+        <div class="fa-media-split fa-mt-md">
+          <div class="fa-media-split-text">
+            ${renderStepList(data.pediatric.infantSteps, esc, 1)}
+          </div>
+          <div class="fa-media-split-visual">
+            ${renderSplitFigure(data.slides.infant, esc, '嬰兒 5 背擊＋5 胸壓')}
+          </div>
+        </div>
+
+        <div class="fa-callout fa-callout--accent fa-mt-md">
+          <strong>講師實務叮嚀：</strong>
+          <p>${esc(data.pediatric.note)}</p>
+        </div>
+      </section>
+
+      <!-- ⑥ 雙來源教學影片（臺北 e 大／消防局官方影片 EGHG6p_JcCQ ＋ 本機離線影片） -->
+      <section class="fa-block slide-section" data-slide-id="choking-video" data-slide-title="哽塞｜臺北 e 大官方影片與本機離線影片" aria-labelledby="choking-heading-6">
+        <div class="fa-block-header">
+          <span class="fa-kicker">雙來源影音教具（臺北 e 大／臺北市政府消防局 × 本機離線影片）</span>
+          <h3 id="choking-heading-6" class="fa-block-title">異物哽塞排除法示範影片</h3>
+          <p class="fa-block-lead">支援臺北 e 大／消防局官方 YouTube 影片（EGHG6p_JcCQ）與本機離線影片（assets/video/heimlich-local.mp4）雙模式切換。</p>
+        </div>
+
+        <div class="fa-official-links-bar" role="region" aria-label="異物哽塞官方影片快速超連結">
+          <a class="fa-btn fa-btn--primary" href="${esc(video.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
+            ▶ 另開官方 YouTube：臺北 e 大／臺北市消防局異物哽塞教學 ↗
+          </a>
+          <a class="fa-btn fa-btn--secondary" href="${esc(video.nfaChannelUrl || data.video.nfaChannelUrl)}" target="_blank" rel="noopener noreferrer">
+            ▶ 另開官方 YouTube：內政部消防署異物哽塞宣導資源 ↗
+          </a>
+        </div>
+
+        <div class="fa-video-slot fa-mt-md" data-video-slot="choking"></div>
+      </section>
+
+      <dialog class="fa-lightbox" closedby="any" aria-label="異物哽塞教材圖示放大檢視">
+        <div class="fa-lightbox-inner">
+          <div class="fa-lightbox-head">
+            <h4 class="fa-lightbox-title"></h4>
+            <button type="button" class="fa-lightbox-close" aria-label="關閉放大視窗">✕ 關閉</button>
+          </div>
+          <img class="fa-lightbox-img" src="" alt="" />
+          <p class="fa-lightbox-caption"></p>
+        </div>
+      </dialog>
+    </div>
+  `;
+
+  const slotEl = containerEl.querySelector('[data-video-slot="choking"]');
+  if (slotEl) {
+    let mounted = false;
+    if (typeof context.createVideoPlayer === 'function') {
+      try {
+        const playerNode = context.createVideoPlayer({
+          id: video.id,
+          title: video.title,
+          description: video.description,
+          youtubeId: video.youtubeId,
+          youtubeUrl: video.youtubeUrl,
+          youtubeSource: video.sourceLabel,
+          youtubeLabel: video.youtubeLabel,
+          localSrc: video.localSrc,
+          localFallbackSrc: video.localFallbackSrc || '../哈姆立克急救法_v01_1204.mp4',
+          localLabel: video.localLabel,
+          defaultSource: video.defaultTab
+        });
+        if (playerNode instanceof Node) {
+          slotEl.appendChild(playerNode);
+          mounted = true;
+        } else if (typeof playerNode === 'string' && playerNode.trim()) {
+          slotEl.innerHTML = playerNode;
+          initTabs(slotEl);
+          mounted = true;
+        }
+      } catch (err) {
+        console.warn('[chokingModule] createVideoPlayer 發生錯誤，改用內建雙來源播放器：', err);
+      }
+    }
+    if (!mounted) {
+      slotEl.appendChild(renderDualFallbackPlayer(video, esc, initTabs));
+    }
+  }
+
+  bindGalleryLightbox(containerEl, setupDialog, context);
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="民眾急救宣導教學網：依據臺北市政府消防局與內政部消防署公版教材製作，提供心肺復甦術 (CPR + AED)、異物梗塞排除法 (哈姆立克)、止血包紮、110 BPM CPR 節拍器、情境小測驗、急救先鋒 App 與講師課程後台管理。">
+  <title>民眾急救宣導教學網｜心肺復甦術・異物梗塞・止血包紮</title>
+
+  <!-- 設計系統與核心樣式（Pane 2） -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/presentation.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <!-- 教材單元與推廣回饋專屬樣式（Pane 3 & Pane 4） -->
+  <link rel="stylesheet" href="css/modules.css">
+  <link rel="stylesheet" href="css/promo-feedback.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <!-- 螢幕報讀器狀態通知區 -->
+  <div id="a11y-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ====================================================================
+       頂部固定導覽列與教學輔助工具
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#hero-overview">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">民眾急救宣導教學網</span>
+          <span class="brand-subtitle">韌性台灣・黃金時間從一雙手開始</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle-btn"
+        id="btn-mobile-nav"
+        aria-expanded="false"
+        aria-controls="primary-nav-bar"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>導覽選單</span>
+      </button>
+
+      <!-- 教學輔助工具列：字體縮放、節拍器、簡報模式、課程後台 -->
+      <div class="header-tools" role="toolbar" aria-label="教學輔助工具">
+        <div class="font-scale-group" role="group" aria-label="字體大小調整">
+          <button
+            type="button"
+            class="font-scale-btn"
+            id="btn-font-decrease"
+            aria-label="縮小字體"
+            title="縮小字體 (A-)"
+          >A-</button>
+          <span class="font-scale-readout" id="font-scale-readout" aria-hidden="true">100%</span>
+          <button
+            type="button"
+            class="font-scale-btn"
+            id="btn-font-increase"
+            aria-label="放大字體"
+            title="放大字體 (A+)"
+          >A+</button>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          id="btn-open-metronome"
+          aria-haspopup="dialog"
+          aria-controls="metronome-dialog"
+        >
+          <span aria-hidden="true">💓</span>
+          <span>110 BPM 節拍器</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          id="btn-toggle-presentation"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">📽️</span>
+          <span id="presentation-btn-label">課堂簡報模式</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          id="btn-open-admin"
+          aria-haspopup="dialog"
+          aria-controls="admin-backend-dialog"
+        >
+          <span aria-hidden="true">🎛️</span>
+          <span>課程後台</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 語意化主導覽列（嚴格使用 nav + a，不使用 tablist） -->
+    <div class="site-nav-bar" id="primary-nav-bar" data-mobile-open="false">
+      <div class="container">
+        <nav class="site-nav" aria-label="主要單元導覽">
+          <ul class="site-nav-list">
+            <li data-nav-item="hero-overview"><a class="site-nav-link" href="#hero-overview" data-nav-target="hero-overview" aria-current="location">首頁總覽</a></li>
+            <li data-nav-item="section-instructor"><a class="site-nav-link" href="#section-instructor" data-nav-target="section-instructor">講師簡介</a></li>
+            <li data-nav-item="section-cpr"><a class="site-nav-link" href="#section-cpr" data-nav-target="section-cpr">心肺復甦術</a></li>
+            <li data-nav-item="section-choking"><a class="site-nav-link" href="#section-choking" data-nav-target="section-choking">異物梗塞排除法</a></li>
+            <li data-nav-item="section-bleeding"><a class="site-nav-link" href="#section-bleeding" data-nav-target="section-bleeding">止血包紮</a></li>
+            <li data-nav-item="section-quiz"><a class="site-nav-link" href="#section-quiz" data-nav-target="section-quiz">情境小測驗</a></li>
+            <li data-nav-item="section-pioneer-app"><a class="site-nav-link" href="#section-pioneer-app" data-nav-target="section-pioneer-app">急救先鋒App</a></li>
+            <li data-nav-item="section-feedback"><a class="site-nav-link" href="#section-feedback" data-nav-target="section-feedback">課後回饋留言板</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       主內容區：每個核心區塊皆具 .slide-section、data-slide-id 與 data-slide-title
+       ==================================================================== -->
+  <main id="main-content" class="site-main" tabindex="-1">
+
+    <!-- 首頁總覽 Hero -->
+    <section
+      id="hero-overview"
+      class="hero-section slide-section"
+      data-slide-id="hero-overview"
+      data-slide-title="首頁總覽｜急救黃金時間與課程地圖"
+    >
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-badge">上課簡報投影 × 民眾手機複習 雙模式教材</span>
+            <h1 class="hero-title">
+              關鍵時刻伸出雙手，<br>
+              <span class="hero-title-accent">守住生命黃金 4 分鐘</span>
+            </h1>
+            <p class="hero-lead">
+              依據臺北市政府消防局與內政部消防署基本救命術公版教材編製，系統化學習心肺復甦術（CPR + AED）、異物梗塞排除法（哈姆立克）與大出血止血包紮，並提供 110 BPM 互動節拍器與隨堂演練。
+            </p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg hero-btn-light" href="#section-cpr">開始學習三大急救術</a>
+              <button
+                type="button"
+                class="btn btn-lg hero-btn-ghost"
+                data-action="open-metronome"
+              >開啟 110 BPM 節拍器</button>
+              <button
+                type="button"
+                class="btn btn-lg hero-btn-ghost"
+                data-action="toggle-presentation"
+              >切換課堂投影模式</button>
+            </div>
+          </div>
+
+          <aside class="hero-stats-card" aria-label="急救黃金時間關鍵數據">
+            <h2 class="hero-stats-title">為什麼人人都該學會急救？</h2>
+            <ul class="hero-stats-list">
+              <li class="hero-stat-item">
+                <span class="hero-stat-value">4–6 分鐘</span>
+                <span class="hero-stat-label">心跳停止後腦部開始缺氧受損的關鍵黃金時間</span>
+              </li>
+              <li class="hero-stat-item">
+                <span class="hero-stat-value">100–120 次/分</span>
+                <span class="hero-stat-label">高品質 CPR 胸部按壓標準速率（建議 110 BPM）</span>
+              </li>
+              <li class="hero-stat-item">
+                <span class="hero-stat-value">5–6 公分</span>
+                <span class="hero-stat-label">成人胸外按壓深度，確保每次按壓後胸部完全回彈</span>
+              </li>
+              <li class="hero-stat-item">
+                <span class="hero-stat-value">119</span>
+                <span class="hero-stat-label">發現緊急傷病患立即呼救撥打，並聽從派遣員線上指導</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- 課程單元快速直達卡 -->
+        <div class="quick-nav-grid" aria-label="課程單元快捷入口">
+          <a class="quick-nav-card" href="#section-instructor" data-quick-target="section-instructor">
+            <span class="quick-nav-tag">講師介紹</span>
+            <span class="quick-nav-name">授課講師簡介</span>
+            <span class="quick-nav-sub">專業證照、教學經歷與宣導理念</span>
+          </a>
+          <a class="quick-nav-card" href="#section-cpr" data-quick-target="section-cpr">
+            <span class="quick-nav-tag">單元一</span>
+            <span class="quick-nav-name">心肺復甦術 CPR + AED</span>
+            <span class="quick-nav-sub">成人 CPR + AED（叫叫壓電）→ 小兒 CPR</span>
+          </a>
+          <a class="quick-nav-card" href="#section-choking" data-quick-target="section-choking">
+            <span class="quick-nav-tag">單元二</span>
+            <span class="quick-nav-name">異物梗塞排除法</span>
+            <span class="quick-nav-sub">成人異物梗塞 → 肥胖／孕婦 → 小兒異物梗塞</span>
+          </a>
+          <a class="quick-nav-card" href="#section-bleeding" data-quick-target="section-bleeding">
+            <span class="quick-nav-tag">單元三</span>
+            <span class="quick-nav-name">止血與包紮</span>
+            <span class="quick-nav-sub">噴濕斷大出血辨識、直接加壓、止血帶與包紮</span>
+          </a>
+          <a class="quick-nav-card" href="#section-quiz" data-quick-target="section-quiz">
+            <span class="quick-nav-tag">隨堂測驗</span>
+            <span class="quick-nav-name">急救情境小測驗</span>
+            <span class="quick-nav-sub">即時作答回饋與關鍵觀念解析</span>
+          </a>
+          <a class="quick-nav-card" href="#section-pioneer-app" data-quick-target="section-pioneer-app">
+            <span class="quick-nav-tag">全民守護</span>
+            <span class="quick-nav-name">急救先鋒 App</span>
+            <span class="quick-nav-sub">119 即時定位推播，搶救黃金 4 分鐘</span>
+          </a>
+          <a class="quick-nav-card" href="#section-feedback" data-quick-target="section-feedback">
+            <span class="quick-nav-tag">課後交流</span>
+            <span class="quick-nav-name">課後回饋留言板</span>
+            <span class="quick-nav-sub">課堂心得分享、提問與雲端串接</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 講師簡介專區 -->
+    <section
+      id="section-instructor"
+      class="content-section slide-section"
+      data-slide-id="section-instructor"
+      data-slide-title="講師簡介｜授課講師與專業資歷"
+    >
+      <div class="container">
+        <div id="mount-instructor"></div>
+      </div>
+    </section>
+
+    <!-- 互動教具：CPR 110 BPM 節拍器（共用常駐區） -->
+    <section
+      id="section-metronome"
+      class="content-section slide-section"
+      data-slide-id="section-metronome"
+      data-slide-title="互動教具｜CPR 110 BPM 按壓節拍器"
+    >
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">課堂互動教具</span>
+          <h2 class="section-title">CPR 胸部按壓節拍器（100–120 BPM）</h2>
+          <p class="section-desc">
+            搭配精準音訊與心跳按壓視覺圓環，協助學員抓準每分鐘 100 至 120 下（預設 110 BPM）的穩定按壓節奏，並自動計數每 30 下循環與耗時。
+          </p>
+        </div>
+        <div id="mount-metronome"></div>
+      </div>
+    </section>
+
+    <!-- 單元一：心肺復甦術 (CPR + AED) -->
+    <section
+      id="section-cpr"
+      class="content-section slide-section"
+      data-slide-id="section-cpr"
+      data-slide-title="單元一｜心肺復甦術 (CPR + AED)"
+    >
+      <div class="container">
+        <div id="mount-cpr">
+          <div class="module-placeholder">
+            <h3>單元一：心肺復甦術（CPR + AED）</h3>
+            <p>教材內容載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元二：異物梗塞排除法 (哈姆立克) -->
+    <section
+      id="section-choking"
+      class="content-section slide-section"
+      data-slide-id="section-choking"
+      data-slide-title="單元二｜異物梗塞排除法 (哈姆立克)"
+    >
+      <div class="container">
+        <div id="mount-choking">
+          <div class="module-placeholder">
+            <h3>單元二：異物梗塞排除法（哈姆立克）</h3>
+            <p>教材內容載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元三：止血包紮 -->
+    <section
+      id="section-bleeding"
+      class="content-section slide-section"
+      data-slide-id="section-bleeding"
+      data-slide-title="單元三｜止血與包紮"
+    >
+      <div class="container">
+        <div id="mount-bleeding">
+          <div class="module-placeholder">
+            <h3>單元三：止血與包紮</h3>
+            <p>教材內容載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動測驗：情境小測驗 -->
+    <section
+      id="section-quiz"
+      class="content-section slide-section"
+      data-slide-id="section-quiz"
+      data-slide-title="隨堂演練｜急救情境小測驗"
+    >
+      <div class="container">
+        <div id="mount-quiz">
+          <div class="module-placeholder">
+            <h3>隨堂演練：急救情境小測驗</h3>
+            <p>測驗模組載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全民救護：急救先鋒 App -->
+    <section
+      id="section-pioneer-app"
+      class="content-section slide-section"
+      data-slide-id="section-pioneer-app"
+      data-slide-title="全民守護｜急救先鋒 App"
+    >
+      <div class="container">
+        <div id="mount-pioneer-app">
+          <div class="module-placeholder">
+            <h3>全民守護：急救先鋒 App</h3>
+            <p>推廣資訊載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 課後回饋留言板 -->
+    <section
+      id="section-feedback"
+      class="content-section slide-section"
+      data-slide-id="section-feedback"
+      data-slide-title="課後交流｜課後回饋留言板"
+    >
+      <div class="container">
+        <div id="mount-feedback">
+          <div class="module-placeholder">
+            <h3>課後回饋留言板</h3>
+            <p>留言板模組載入中…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       頁尾
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">民眾急救宣導教學網</p>
+        <p class="footer-note">
+          本網站教材整理自臺北市政府消防局基本救命術公版教材、內政部消防署急救宣導資料與止血實務課程，僅供民眾教育訓練與課後複習使用；若遇真實緊急傷病狀況，請立即撥打 119 請求專業救護支援。
+        </p>
+      </div>
+      <div class="footer-actions no-print">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-print-page">
+          <span aria-hidden="true">🖨️</span>
+          <span>列印教材講義</span>
+        </button>
+        <a class="footer-emergency-pill" href="tel:119">
+          <span aria-hidden="true">🚑</span>
+          <span>緊急救護請撥 119</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       共用彈跳視窗（原生 <dialog closedby="any"> + Safari fallback）
+       ==================================================================== -->
+  <dialog
+    id="metronome-dialog"
+    class="app-dialog"
+    closedby="any"
+    aria-labelledby="metronome-dialog-title"
+  >
+    <div class="app-dialog-header">
+      <h2 class="app-dialog-title" id="metronome-dialog-title">快速工具｜CPR 110 BPM 節拍器</h2>
+      <button type="button" class="app-dialog-close" data-dialog-close aria-label="關閉節拍器視窗">×</button>
+    </div>
+    <div class="app-dialog-body">
+      <div id="metronome-dialog-mount"></div>
+    </div>
+  </dialog>
+
+  <dialog
+    id="image-lightbox-dialog"
+    class="app-dialog app-dialog--media"
+    closedby="any"
+    aria-labelledby="image-lightbox-title"
+  >
+    <div class="app-dialog-header">
+      <h2 class="app-dialog-title" id="image-lightbox-title">教材圖解放大檢視</h2>
+      <button type="button" class="app-dialog-close" data-dialog-close aria-label="關閉放大圖片視窗">×</button>
+    </div>
+    <div class="app-dialog-body">
+      <figure class="lightbox-figure">
+        <img id="image-lightbox-img" class="lightbox-image" src="" alt="">
+        <figcaption id="image-lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

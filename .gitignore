@@ -1,0 +1,9 @@
+# 本機離線專用檔案（不推送至 GitHub / Netlify 雲端，避免超過單檔大小限制）
+assets/video/heimlich-local.mp4
+*.mp4
+*.pptx
+.DS_Store
+Thumbs.db
+啟動教學網站.command
+一鍵部署至GitHubPages.command
+.netlify/
