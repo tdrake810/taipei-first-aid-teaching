@@ -11,17 +11,22 @@
  * - 匿名文字雲：3 個急救課常用題目範本、開始／結束收集、即時作答數、SVG 文字雲、「📺 全螢幕投影文字雲」、匯出 UTF-8 BOM CSV
  */
 
-import { LIVE_PUBLIC_BASE_URL } from '../config/liveConfig.js';
+import { LIVE_PUBLIC_BASE_URL, LIVE_TEMPLATE_PRESETS } from '../config/liveConfig.js';
 import { createLiveSession } from './liveSession.js';
+import { createLiveFloatingDocks } from './liveFloatingDocks.js';
 import { renderWordCloud, aggregateWords } from './wordCloud.js';
 import { buildQrSvgMarkup } from '../modules/pioneerAppModule.js';
 import { escapeHtml, setupLightDismissDialog } from '../utils/dom.js';
 
-const CLOUD_QUESTION_PRESETS = [
-  '上完課你最想記住的一個詞？',
-  '遇到有人倒下你最擔心什麼？',
-  '用一個詞形容今天的課',
-];
+const CLOUD_QUESTION_PRESETS =
+  Array.isArray(LIVE_TEMPLATE_PRESETS?.cloudQuestions) &&
+  LIVE_TEMPLATE_PRESETS.cloudQuestions.length > 0
+    ? LIVE_TEMPLATE_PRESETS.cloudQuestions
+    : [
+        '上完課你最想記住的一個詞？',
+        '遇到有人倒下你最擔心什麼？',
+        '用一個詞形容今天的課',
+      ];
 
 /** 確保 css/live.css 已載入一次（Pane 2 不會在 index.html 預載此檔） */
 export function ensureLiveCss() {
@@ -37,9 +42,16 @@ export function ensureLiveCss() {
   document.head.appendChild(link);
 }
 
-/** 組合學員正式掃碼加入網址 */
+/** 組合學員正式掃碼加入網址（若已部署於正式網域自動沿用目前網址，本機測試則使用 LIVE_PUBLIC_BASE_URL） */
 function buildPublicJoinUrl(roomCode) {
-  return `${LIVE_PUBLIC_BASE_URL}?room=${encodeURIComponent(roomCode)}`;
+  const isLocalHost =
+    typeof window === 'undefined' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname) ||
+    window.location.protocol === 'file:';
+  const baseUrl = isLocalHost
+    ? LIVE_PUBLIC_BASE_URL
+    : `${window.location.origin}${window.location.pathname}`;
+  return `${baseUrl}?room=${encodeURIComponent(roomCode)}`;
 }
 
 /** 本機測試分頁連結（於 localhost/127.0.0.1 測試 BroadcastChannel 時使用） */
@@ -105,7 +117,7 @@ function exportWordCloudCsv(roomCode, question, answers) {
 
   const link = document.createElement('a');
   link.href = url;
-  link.download = `急救課文字雲_${roomCode}_${stamp}.csv`;
+  link.download = `${LIVE_TEMPLATE_PRESETS?.exportPrefix || '課堂'}文字雲_${roomCode}_${stamp}.csv`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -278,6 +290,24 @@ export function mountLivePanel(containerEl, deps = {}) {
         <p class="live-feedback-msg" data-live-sync-msg role="status" aria-live="polite"></p>
       </section>
 
+      <!-- 區塊二B：獨立浮動視窗開關（隨時觀看或隱藏，不打斷講課節奏） -->
+      <section class="live-card live-card--docks" aria-labelledby="live-docks-heading">
+        <div class="live-card-head">
+          <h3 id="live-docks-heading" class="live-card-title">2B. 獨立課堂懸浮視窗（可隨時隱藏）</h3>
+        </div>
+        <div class="live-dock-toggle-grid">
+          <button type="button" class="live-btn live-btn--outline" data-live-toggle-qa>
+            🙋 開啟提問側邊欄（待回答 0）
+          </button>
+          <button type="button" class="live-btn live-btn--outline" data-live-toggle-cloud-dock>
+            ☁️ 開啟獨立文字雲（0 則）
+          </button>
+        </div>
+        <p class="live-dock-hint">
+          開啟後即使最小化工具箱或切換畫筆，仍可隨時看學員發問並標記「已回答」，點擊視窗右上角「👁️ 隱藏」可隨時收起。
+        </p>
+      </section>
+
       <!-- 區塊三：匿名文字雲 -->
       <section class="live-card" aria-labelledby="live-cloud-heading">
         <div class="live-card-head">
@@ -408,6 +438,8 @@ export function mountLivePanel(containerEl, deps = {}) {
   const answerCountEl = containerEl.querySelector('[data-live-answer-count]');
   const cloudMsgEl = containerEl.querySelector('[data-live-cloud-msg]');
   const cloudCanvasEl = containerEl.querySelector('[data-live-cloud-canvas]');
+  const toggleQaBtn = containerEl.querySelector('[data-live-toggle-qa]');
+  const toggleCloudDockBtn = containerEl.querySelector('[data-live-toggle-cloud-dock]');
 
   const projQrBoxEl = qrDialog.querySelector('[data-live-proj-qr-box]');
   const projCodeEl = qrDialog.querySelector('[data-live-proj-code]');
@@ -418,10 +450,57 @@ export function mountLivePanel(containerEl, deps = {}) {
   const projCloudCountEl = cloudDialog.querySelector('[data-live-proj-cloud-count]');
   const projCloudCanvasEl = cloudDialog.querySelector('[data-live-proj-cloud-canvas]');
 
-  function refreshSlidePreview() {
+  function openCloudProjection() {
+    if (projCloudQEl) {
+      projCloudQEl.textContent =
+        latestCloud.question || questionInput?.value?.trim() || '課堂匿名文字雲';
+    }
+    if (!cloudDialog.open && typeof cloudDialog.showModal === 'function') {
+      cloudDialog.showModal();
+    }
+    renderAllClouds();
+  }
+
+  let docksCtrl = null;
+
+  function syncDockToggleLabels() {
+    if (!docksCtrl) return;
+    const st = docksCtrl.getState();
+    if (toggleQaBtn) {
+      toggleQaBtn.textContent = st.qaVisible
+        ? `🙈 隱藏提問側邊欄（待回答 ${st.unansweredCount}）`
+        : `🙋 開啟提問側邊欄（待回答 ${st.unansweredCount}）`;
+      toggleQaBtn.classList.toggle('live-btn--secondary', st.qaVisible);
+      toggleQaBtn.classList.toggle('live-btn--outline', !st.qaVisible);
+    }
+    if (toggleCloudDockBtn) {
+      toggleCloudDockBtn.textContent = st.cloudVisible
+        ? `🙈 隱藏獨立文字雲（${latestAnswers.length} 則）`
+        : `☁️ 開啟獨立文字雲（${latestAnswers.length} 則）`;
+      toggleCloudDockBtn.classList.toggle('live-btn--secondary', st.cloudVisible);
+      toggleCloudDockBtn.classList.toggle('live-btn--outline', !st.cloudVisible);
+    }
+  }
+
+  docksCtrl = createLiveFloatingDocks({
+    session,
+    exportPrefix: LIVE_TEMPLATE_PRESETS?.exportPrefix || '課堂',
+    onOpenCloudProj: openCloudProjection,
+    onVisibilityChange: syncDockToggleLabels,
+  });
+
+  let passiveSyncTimer = null;
+  function refreshSlidePreview(syncToRoom = true) {
     currentSlideInfo = resolveCurrentSlide();
     if (slideTitleEl) {
       slideTitleEl.textContent = currentSlideInfo.title || currentSlideInfo.slideId;
+    }
+    if (syncToRoom && session.roomCode) {
+      if (passiveSyncTimer) window.clearTimeout(passiveSyncTimer);
+      passiveSyncTimer = window.setTimeout(() => {
+        passiveSyncTimer = null;
+        session.updateCurrentSlide(currentSlideInfo).catch(() => {});
+      }, 250);
     }
   }
 
@@ -525,11 +604,33 @@ export function mountLivePanel(containerEl, deps = {}) {
 
   const unsubCloud = session.onCloud((cloud) => {
     syncCloudControls(cloud);
+    docksCtrl?.setCloud(cloud, latestAnswers);
+    syncDockToggleLabels();
   });
 
   const unsubAnswers = session.onAnswers((answers) => {
     latestAnswers = Array.isArray(answers) ? answers : [];
     renderAllClouds();
+    docksCtrl?.setCloud(latestCloud, latestAnswers);
+    syncDockToggleLabels();
+  });
+
+  const unsubQuestions = session.onQuestions((qList) => {
+    docksCtrl?.setQuestions(qList);
+    syncDockToggleLabels();
+  });
+
+  const unsubAnswered = session.onAnswered((ansMap) => {
+    docksCtrl?.setAnswered(ansMap);
+    syncDockToggleLabels();
+  });
+
+  toggleQaBtn?.addEventListener('click', () => {
+    docksCtrl?.toggleQa();
+  });
+
+  toggleCloudDockBtn?.addEventListener('click', () => {
+    docksCtrl?.toggleCloud();
   });
 
   /* --------------------------------------------------------------------------
@@ -676,16 +777,7 @@ export function mountLivePanel(containerEl, deps = {}) {
   });
 
   // 全螢幕投影文字雲
-  containerEl.querySelector('[data-live-proj-cloud]')?.addEventListener('click', () => {
-    if (projCloudQEl) {
-      projCloudQEl.textContent =
-        latestCloud.question || questionInput?.value?.trim() || '課堂匿名文字雲';
-    }
-    if (!cloudDialog.open && typeof cloudDialog.showModal === 'function') {
-      cloudDialog.showModal();
-    }
-    renderAllClouds();
-  });
+  containerEl.querySelector('[data-live-proj-cloud]')?.addEventListener('click', openCloudProjection);
 
   // 匯出 CSV
   containerEl.querySelector('[data-live-export-csv]')?.addEventListener('click', () => {
@@ -720,9 +812,13 @@ export function mountLivePanel(containerEl, deps = {}) {
     unsubState();
     unsubCloud();
     unsubAnswers();
+    unsubQuestions();
+    unsubAnswered();
     document.removeEventListener('firstaid:slidechange', onSlideChange);
     window.removeEventListener('scroll', onScroll);
     if (scrollTimer) window.clearTimeout(scrollTimer);
+    if (passiveSyncTimer) window.clearTimeout(passiveSyncTimer);
+    docksCtrl?.dispose();
     session.dispose();
     qrDialog.remove();
     cloudDialog.remove();

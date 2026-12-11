@@ -15,28 +15,21 @@ import {
   initAccessibleTabs as defaultInitTabs,
   setupLightDismissDialog as defaultSetupDialog
 } from '../utils/dom.js';
+import { verifyInstructorPin } from '../modules/instructorModule.js';
 import { mountAnnotationTool } from '../tools/annotation.js';
 import { mountRandomPickerTool } from '../tools/randomPicker.js';
 import { mountClassTimerTool } from '../tools/classTimer.js';
 
-const PIN_STORAGE_KEY = 'firstaid_admin_pin_v1';
 const UNLOCKED_SESSION_KEY = 'firstaid_toolbox_unlocked';
+const ACTOR_SESSION_KEY = 'firstaid_toolbox_actor_v1';
 const POSITION_STORAGE_KEY = 'firstaid_toolbox_pos_v1';
-const DEFAULT_PIN = '1190';
 
-function getConfiguredPin() {
+function getToolboxActorLabel() {
   try {
-    const raw = window.localStorage.getItem(PIN_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (typeof parsed?.pin === 'string' && /^\d{4,8}$/.test(parsed.pin)) {
-        return parsed.pin;
-      }
-    }
+    return window.sessionStorage.getItem(ACTOR_SESSION_KEY) || '';
   } catch {
-    // 忽略儲存區讀取異常
+    return '';
   }
-  return DEFAULT_PIN;
 }
 
 function isUnlockedInSession() {
@@ -47,9 +40,12 @@ function isUnlockedInSession() {
   }
 }
 
-function markUnlockedInSession() {
+function markUnlockedInSession(actorLabel = '') {
   try {
     window.sessionStorage.setItem(UNLOCKED_SESSION_KEY, '1');
+    if (actorLabel) {
+      window.sessionStorage.setItem(ACTOR_SESSION_KEY, actorLabel);
+    }
   } catch {
     // 忽略 sessionStorage 限制
   }
@@ -230,7 +226,7 @@ export function initInstructorToolbox(options = {}) {
     <div class="itb-header" data-role="drag-handle">
       <h2 class="itb-header-title">
         <span class="itb-drag-grip" aria-hidden="true">⋮⋮</span>
-        <span>🧰 講師工具箱</span>
+        <span data-role="tb-title-text">🧰 講師工具箱</span>
       </h2>
       <div class="itb-header-actions">
         <button type="button" class="itb-icon-btn" data-role="btn-minimize" title="最小化為浮動按鈕" aria-label="最小化工具箱">—</button>
@@ -449,6 +445,11 @@ export function initInstructorToolbox(options = {}) {
      -------------------------------------------------------------------------- */
   function showPanel(tabKey) {
     ensureCoreToolsMounted();
+    const titleSpan = panelEl.querySelector('[data-role="tb-title-text"]');
+    const actor = getToolboxActorLabel();
+    if (titleSpan) {
+      titleSpan.textContent = actor && actor !== '主管理員' ? `🧰 工具箱 · ${actor}` : '🧰 講師工具箱';
+    }
     panelEl.hidden = false;
     fabEl.hidden = true;
     applySavedOrDefaultPosition();
@@ -496,10 +497,10 @@ export function initInstructorToolbox(options = {}) {
   pinFormEl.addEventListener('submit', (event) => {
     event.preventDefault();
     const entered = pinInputEl.value.trim();
-    const expected = getConfiguredPin();
+    const auth = verifyInstructorPin(entered);
 
-    if (entered === expected) {
-      markUnlockedInSession();
+    if (auth.valid) {
+      markUnlockedInSession(auth.label);
       pinErrorEl.hidden = true;
       if (pinDialogEl.open) {
         pinDialogEl.close('unlocked');

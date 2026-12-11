@@ -38,6 +38,22 @@
               ".validate": false
             }
           },
+          "current": {
+            ".write": "newData.parent().parent().child('secret/proof').val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.parent().parent().child('secret/proof').val() === newData.parent().parent().child('secret/key').val())",
+            ".validate": "newData.hasChildren(['slideId', 'title', 'at'])",
+            "slideId": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+            },
+            "title": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "cloud": {
             ".write": "newData.parent().parent().child('secret/proof').val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.parent().parent().child('secret/proof').val() === newData.parent().parent().child('secret/key').val())",
             ".validate": "newData.hasChildren(['id', 'question', 'open', 'at'])",
@@ -62,6 +78,29 @@
               "$pushId": {
                 ".write": "!data.exists() && newData.isString() && newData.val().length >= 1 && newData.val().length <= 20 && root.child('rooms/' + $room + '/public/cloud/id').val() === $cloudId && root.child('rooms/' + $room + '/public/cloud/open').val() === true"
               }
+            }
+          },
+          "questions": {
+            "$qId": {
+              ".write": "!data.exists() && newData.hasChildren(['text', 'tag', 'at'])",
+              "text": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+              },
+              "tag": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+              },
+              "at": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "answered": {
+            "$qId": {
+              ".write": "newData.parent().parent().parent().child('secret/proof').val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.parent().parent().parent().child('secret/proof').val() === newData.parent().parent().parent().child('secret/key').val())",
+              ".validate": "newData.isBoolean()"
             }
           },
           "$other": {

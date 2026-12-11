@@ -163,8 +163,11 @@ export function createLiveSession(options = {}) {
   let seq = 0;
 
   let currentState = null;
+  let currentInstructorSlide = null;
   let currentCloud = null;
   let currentAnswers = []; // Array<{ id: string, text: string }>
+  let currentQuestions = []; // Array<{ id: string, text: string, tag: string, at: number }>
+  let currentAnswered = {}; // Record<string, boolean>
   let currentStatus = {
     state: mode === 'cloud' ? 'idle' : 'local',
     mode,
@@ -172,8 +175,11 @@ export function createLiveSession(options = {}) {
   };
 
   const stateListeners = new Set();
+  const currentListeners = new Set();
   const cloudListeners = new Set();
   const answersListeners = new Set();
+  const questionsListeners = new Set();
+  const answeredListeners = new Set();
   const statusListeners = new Set();
 
   // 清理句柄
@@ -214,6 +220,17 @@ export function createLiveSession(options = {}) {
     });
   };
 
+  const emitCurrent = (nextCurrent) => {
+    currentInstructorSlide = nextCurrent;
+    currentListeners.forEach((cb) => {
+      try {
+        cb(nextCurrent);
+      } catch {
+        // 略過監聽例外
+      }
+    });
+  };
+
   const emitCloud = (nextCloud) => {
     currentCloud = nextCloud;
     cloudListeners.forEach((cb) => {
@@ -230,6 +247,28 @@ export function createLiveSession(options = {}) {
     answersListeners.forEach((cb) => {
       try {
         cb(nextAnswers);
+      } catch {
+        // 略過監聽例外
+      }
+    });
+  };
+
+  const emitQuestions = (nextQuestions) => {
+    currentQuestions = nextQuestions;
+    questionsListeners.forEach((cb) => {
+      try {
+        cb(nextQuestions);
+      } catch {
+        // 略過監聽例外
+      }
+    });
+  };
+
+  const emitAnswered = (nextAnswered) => {
+    currentAnswered = nextAnswered;
+    answeredListeners.forEach((cb) => {
+      try {
+        cb(nextAnswered);
       } catch {
         // 略過監聽例外
       }
@@ -303,6 +342,14 @@ export function createLiveSession(options = {}) {
         emitState(snap.state);
       }
     }
+    if (snap.current) {
+      if (
+        snap.current.slideId !== currentInstructorSlide?.slideId ||
+        snap.current.at !== currentInstructorSlide?.at
+      ) {
+        emitCurrent(snap.current);
+      }
+    }
     if (snap.cloud) {
       const cloudChanged =
         snap.cloud.id !== currentCloud?.id ||
@@ -322,6 +369,20 @@ export function createLiveSession(options = {}) {
         emitAnswers(list.slice());
       }
     }
+    if (Array.isArray(snap.questions)) {
+      if (
+        snap.questions.length !== currentQuestions.length ||
+        snap.questions[snap.questions.length - 1]?.id !==
+          currentQuestions[currentQuestions.length - 1]?.id
+      ) {
+        emitQuestions(snap.questions.slice());
+      }
+    }
+    if (snap.answered && typeof snap.answered === 'object') {
+      if (JSON.stringify(snap.answered) !== JSON.stringify(currentAnswered)) {
+        emitAnswered({ ...snap.answered });
+      }
+    }
   };
 
   const attachLocalTransport = (targetRoom) => {
@@ -338,6 +399,8 @@ export function createLiveSession(options = {}) {
           applyLocalSnapshot(msg.snapshot);
         } else if (msg.type === 'state-update' && msg.state) {
           emitState(msg.state);
+        } else if (msg.type === 'current-update' && msg.current) {
+          emitCurrent(msg.current);
         } else if (msg.type === 'cloud-update' && msg.cloud) {
           const prevId = currentCloud?.id;
           emitCloud(msg.cloud);
@@ -358,8 +421,11 @@ export function createLiveSession(options = {}) {
           if (role === 'host') {
             const snap = readLocalSnapshot(targetRoom) || {
               state: currentState,
+              current: currentInstructorSlide,
               cloud: currentCloud,
               answersByCloud: {},
+              questions: currentQuestions,
+              answered: currentAnswered,
             };
             snap.answersByCloud = snap.answersByCloud || {};
             const arr = Array.isArray(snap.answersByCloud[msg.cloudId])
@@ -371,13 +437,37 @@ export function createLiveSession(options = {}) {
               writeLocalSnapshot(targetRoom, snap);
             }
           }
+        } else if (msg.type === 'question-added' && msg.item) {
+          if (!currentQuestions.some((q) => q.id === msg.item.id)) {
+            emitQuestions([...currentQuestions, msg.item]);
+          }
+          if (role === 'host') {
+            const snap = readLocalSnapshot(targetRoom) || {
+              state: currentState,
+              current: currentInstructorSlide,
+              cloud: currentCloud,
+              answersByCloud: {},
+              questions: [],
+              answered: currentAnswered,
+            };
+            snap.questions = Array.isArray(snap.questions) ? snap.questions : [];
+            if (!snap.questions.some((q) => q.id === msg.item.id)) {
+              snap.questions.push(msg.item);
+              writeLocalSnapshot(targetRoom, snap);
+            }
+          }
+        } else if (msg.type === 'answered-update' && msg.questionId) {
+          emitAnswered({ ...currentAnswered, [msg.questionId]: Boolean(msg.answered) });
         } else if (msg.type === 'join-sync-request' && role === 'host') {
           const snap = readLocalSnapshot(targetRoom) || {
             state: currentState,
+            current: currentInstructorSlide,
             cloud: currentCloud,
             answersByCloud: currentCloud?.id
               ? { [currentCloud.id]: currentAnswers }
               : {},
+            questions: currentQuestions,
+            answered: currentAnswered,
           };
           postLocalMessage({
             type: 'room-snapshot',
@@ -504,6 +594,53 @@ export function createLiveSession(options = {}) {
       }
     });
     unsubFirebase.push(typeof unsubCloud === 'function' ? unsubCloud : () => dbMod.off(cloudRef));
+
+    // 訂閱 public/current（講師被動當前頁面，供迷路學員隨時跟上）
+    const currentRef = dbMod.ref(db, `rooms/${targetRoom}/public/current`);
+    const unsubCurrent = dbMod.onValue(currentRef, (snap) => {
+      const val = snap.val();
+      if (val && typeof val === 'object') {
+        emitCurrent(val);
+      }
+    });
+    unsubFirebase.push(typeof unsubCurrent === 'function' ? unsubCurrent : () => dbMod.off(currentRef));
+
+    // 訂閱 public/questions（匿名提問佇列）
+    const questionsRef = dbMod.ref(db, `rooms/${targetRoom}/public/questions`);
+    const unsubQuestions = dbMod.onValue(questionsRef, (snap) => {
+      const val = snap.val();
+      if (!val || typeof val !== 'object') {
+        emitQuestions([]);
+        return;
+      }
+      const list = Object.entries(val)
+        .filter(([, q]) => q && typeof q.text === 'string' && q.text.trim())
+        .map(([id, q]) => ({
+          id,
+          text: String(q.text).trim(),
+          tag: typeof q.tag === 'string' && q.tag.trim() ? q.tag.trim() : '一般提問',
+          at: Number(q.at) || 0,
+        }))
+        .sort((a, b) => a.at - b.at);
+      emitQuestions(list);
+    });
+    unsubFirebase.push(typeof unsubQuestions === 'function' ? unsubQuestions : () => dbMod.off(questionsRef));
+
+    // 訂閱 public/answered（講師已回答標記）
+    const answeredRef = dbMod.ref(db, `rooms/${targetRoom}/public/answered`);
+    const unsubAnswered = dbMod.onValue(answeredRef, (snap) => {
+      const val = snap.val();
+      if (!val || typeof val !== 'object') {
+        emitAnswered({});
+        return;
+      }
+      const map = {};
+      Object.entries(val).forEach(([id, flag]) => {
+        if (flag === true) map[id] = true;
+      });
+      emitAnswered(map);
+    });
+    unsubFirebase.push(typeof unsubAnswered === 'function' ? unsubAnswered : () => dbMod.off(answeredRef));
   };
 
   /* ------------------------------------------------------------------------
@@ -545,6 +682,11 @@ export function createLiveSession(options = {}) {
       seq,
       at: now,
     };
+    const initCurrent = {
+      slideId: initialSlideId,
+      title: initialSlideTitle,
+      at: now,
+    };
     const initCloud = {
       id: 'init',
       question: '',
@@ -578,6 +720,7 @@ export function createLiveSession(options = {}) {
             'secret/key': secretKey,
             'secret/proof': secretKey,
             'public/state': initState,
+            'public/current': initCurrent,
             'public/cloud': initCloud,
           });
         }
@@ -585,8 +728,11 @@ export function createLiveSession(options = {}) {
         attachCloudListeners(roomCode);
         if (!alreadyExists) {
           emitState(initState);
+          emitCurrent(initCurrent);
           emitCloud(initCloud);
           emitAnswers([]);
+          emitQuestions([]);
+          emitAnswered({});
         }
         return { roomCode, secretKey, mode };
       } catch (err) {
@@ -604,13 +750,19 @@ export function createLiveSession(options = {}) {
     } else {
       const snap = {
         state: initState,
+        current: initCurrent,
         cloud: initCloud,
         answersByCloud: {},
+        questions: [],
+        answered: {},
       };
       writeLocalSnapshot(roomCode, snap);
       emitState(initState);
+      emitCurrent(initCurrent);
       emitCloud(initCloud);
       emitAnswers([]);
+      emitQuestions([]);
+      emitAnswered({});
       postLocalMessage({ type: 'room-snapshot', roomCode, snapshot: snap });
     }
 
@@ -677,6 +829,11 @@ export function createLiveSession(options = {}) {
       seq,
       at: Date.now(),
     };
+    const nextCurrent = {
+      slideId: cleanId,
+      title: cleanTitle,
+      at: nextState.at,
+    };
     saveHostRoom({ roomCode, secretKey, seq });
 
     if (mode === 'cloud' && firebaseBundle) {
@@ -684,20 +841,150 @@ export function createLiveSession(options = {}) {
       await dbMod.update(dbMod.ref(db, `rooms/${roomCode}`), {
         'secret/proof': secretKey,
         'public/state': nextState,
+        'public/current': nextCurrent,
       });
     } else {
       const snap = readLocalSnapshot(roomCode) || {
         state: nextState,
+        current: nextCurrent,
         cloud: currentCloud || { id: 'init', question: '', open: false, at: Date.now() },
         answersByCloud: {},
+        questions: currentQuestions,
+        answered: currentAnswered,
       };
       snap.state = nextState;
+      snap.current = nextCurrent;
       writeLocalSnapshot(roomCode, snap);
       postLocalMessage({ type: 'state-update', roomCode, state: nextState });
+      postLocalMessage({ type: 'current-update', roomCode, current: nextCurrent });
     }
 
     emitState(nextState);
+    emitCurrent(nextCurrent);
     return nextState;
+  }
+
+  /**
+   * 講師被動同步「目前所在頁」（不增加 seq、不強制拉動學員；供迷路學員點「跟上老師」使用）
+   * @param {{ slideId: string, title?: string }} slideInfo
+   */
+  async function updateCurrentSlide({ slideId, title = '' }) {
+    if (role !== 'host' || !roomCode) return null;
+    const cleanId = String(slideId || '').trim().slice(0, 80);
+    if (!cleanId) return null;
+    const cleanTitle = String(title || cleanId).trim().slice(0, 120);
+    if (currentInstructorSlide?.slideId === cleanId && currentInstructorSlide?.title === cleanTitle) {
+      return currentInstructorSlide;
+    }
+
+    const nextCurrent = {
+      slideId: cleanId,
+      title: cleanTitle,
+      at: Date.now(),
+    };
+
+    if (mode === 'cloud' && firebaseBundle) {
+      const { db, dbMod } = firebaseBundle;
+      await dbMod.update(dbMod.ref(db, `rooms/${roomCode}`), {
+        'secret/proof': secretKey,
+        'public/current': nextCurrent,
+      });
+    } else {
+      const snap = readLocalSnapshot(roomCode) || {
+        state: currentState,
+        current: nextCurrent,
+        cloud: currentCloud || { id: 'init', question: '', open: false, at: Date.now() },
+        answersByCloud: {},
+        questions: currentQuestions,
+        answered: currentAnswered,
+      };
+      snap.current = nextCurrent;
+      writeLocalSnapshot(roomCode, snap);
+      postLocalMessage({ type: 'current-update', roomCode, current: nextCurrent });
+    }
+
+    emitCurrent(nextCurrent);
+    return nextCurrent;
+  }
+
+  /**
+   * 學員提交一則匿名提問（1–120 字，隨時可送出，不打斷講課節奏）
+   * @param {string} rawText
+   * @param {string} [rawTag]
+   */
+  async function askQuestion(rawText, rawTag = '一般提問') {
+    if (!roomCode) {
+      throw new Error('尚未加入教室');
+    }
+    const text = String(rawText || '').trim();
+    if (text.length < 1 || text.length > 120) {
+      throw new Error('問題內容須介於 1 至 120 字');
+    }
+    const tag = String(rawTag || '一般提問').trim().slice(0, 24) || '一般提問';
+    const payload = { text, tag, at: Date.now() };
+
+    if (mode === 'cloud' && firebaseBundle) {
+      const { db, dbMod } = firebaseBundle;
+      const questionsRef = dbMod.ref(db, `rooms/${roomCode}/public/questions`);
+      const pushed = await dbMod.push(questionsRef, payload);
+      return { id: pushed.key || `q_${Date.now()}`, ...payload };
+    }
+
+    const item = {
+      id: `qloc_${Date.now().toString(36)}_${randomString(ROOM_ALPHABET, 4)}`,
+      ...payload,
+    };
+    const snap = readLocalSnapshot(roomCode) || {
+      state: currentState,
+      current: currentInstructorSlide,
+      cloud: currentCloud,
+      answersByCloud: {},
+      questions: [],
+      answered: currentAnswered,
+    };
+    snap.questions = Array.isArray(snap.questions) ? snap.questions : [];
+    snap.questions.push(item);
+    writeLocalSnapshot(roomCode, snap);
+    postLocalMessage({ type: 'question-added', roomCode, item });
+    emitQuestions(snap.questions.slice());
+    return item;
+  }
+
+  /**
+   * 講師標記或取消標記提問為「已回答」（需透過 secret/proof 驗證）
+   * @param {string} questionId
+   * @param {boolean} answeredFlag
+   */
+  async function setQuestionAnswered(questionId, answeredFlag = true) {
+    if (role !== 'host' || !roomCode) {
+      throw new Error('僅講師端可標記問題狀態');
+    }
+    const cleanId = String(questionId || '').trim();
+    if (!cleanId) return;
+    const flag = Boolean(answeredFlag);
+
+    if (mode === 'cloud' && firebaseBundle) {
+      const { db, dbMod } = firebaseBundle;
+      await dbMod.update(dbMod.ref(db, `rooms/${roomCode}`), {
+        'secret/proof': secretKey,
+        [`public/answered/${cleanId}`]: flag,
+      });
+    } else {
+      const snap = readLocalSnapshot(roomCode) || {
+        state: currentState,
+        current: currentInstructorSlide,
+        cloud: currentCloud,
+        answersByCloud: {},
+        questions: currentQuestions,
+        answered: {},
+      };
+      snap.answered = snap.answered && typeof snap.answered === 'object' ? snap.answered : {};
+      snap.answered[cleanId] = flag;
+      writeLocalSnapshot(roomCode, snap);
+      postLocalMessage({ type: 'answered-update', roomCode, questionId: cleanId, answered: flag });
+    }
+
+    emitAnswered({ ...currentAnswered, [cleanId]: flag });
   }
 
   /**
@@ -845,6 +1132,13 @@ export function createLiveSession(options = {}) {
     return () => stateListeners.delete(cb);
   }
 
+  function onCurrent(cb) {
+    if (typeof cb !== 'function') return () => {};
+    currentListeners.add(cb);
+    if (currentInstructorSlide) cb(currentInstructorSlide);
+    return () => currentListeners.delete(cb);
+  }
+
   function onCloud(cb) {
     if (typeof cb !== 'function') return () => {};
     cloudListeners.add(cb);
@@ -859,6 +1153,20 @@ export function createLiveSession(options = {}) {
     return () => answersListeners.delete(cb);
   }
 
+  function onQuestions(cb) {
+    if (typeof cb !== 'function') return () => {};
+    questionsListeners.add(cb);
+    cb(currentQuestions.slice());
+    return () => questionsListeners.delete(cb);
+  }
+
+  function onAnswered(cb) {
+    if (typeof cb !== 'function') return () => {};
+    answeredListeners.add(cb);
+    cb({ ...currentAnswered });
+    return () => answeredListeners.delete(cb);
+  }
+
   function onConnectionStatus(cb) {
     if (typeof cb !== 'function') return () => {};
     statusListeners.add(cb);
@@ -870,8 +1178,11 @@ export function createLiveSession(options = {}) {
     disposed = true;
     teardownTransport();
     stateListeners.clear();
+    currentListeners.clear();
     cloudListeners.clear();
     answersListeners.clear();
+    questionsListeners.clear();
+    answeredListeners.clear();
     statusListeners.clear();
   }
 
@@ -885,11 +1196,20 @@ export function createLiveSession(options = {}) {
     get state() {
       return currentState;
     },
+    get current() {
+      return currentInstructorSlide;
+    },
     get cloud() {
       return currentCloud;
     },
     get answers() {
       return currentAnswers.slice();
+    },
+    get questions() {
+      return currentQuestions.slice();
+    },
+    get answered() {
+      return { ...currentAnswered };
     },
     get status() {
       return currentStatus;
@@ -897,12 +1217,18 @@ export function createLiveSession(options = {}) {
     createRoom,
     joinRoom,
     publishSlide,
+    updateCurrentSlide,
     openCloud,
     closeCloud,
     submitAnswer,
+    askQuestion,
+    setQuestionAnswered,
     onState,
+    onCurrent,
     onCloud,
     onAnswers,
+    onQuestions,
+    onAnswered,
     onConnectionStatus,
     dispose,
   };
@@ -920,12 +1246,19 @@ function ensureDefaultSession() {
 export const createRoom = (opts) => ensureDefaultSession().createRoom(opts);
 export const joinRoom = (code) => ensureDefaultSession().joinRoom(code);
 export const publishSlide = (slide) => ensureDefaultSession().publishSlide(slide);
+export const updateCurrentSlide = (slide) => ensureDefaultSession().updateCurrentSlide(slide);
 export const openCloud = (q) => ensureDefaultSession().openCloud(q);
 export const closeCloud = () => ensureDefaultSession().closeCloud();
 export const submitAnswer = (text, cid) => ensureDefaultSession().submitAnswer(text, cid);
+export const askQuestion = (text, tag) => ensureDefaultSession().askQuestion(text, tag);
+export const setQuestionAnswered = (id, flag) =>
+  ensureDefaultSession().setQuestionAnswered(id, flag);
 export const onState = (cb) => ensureDefaultSession().onState(cb);
+export const onCurrent = (cb) => ensureDefaultSession().onCurrent(cb);
 export const onCloud = (cb) => ensureDefaultSession().onCloud(cb);
 export const onAnswers = (cb) => ensureDefaultSession().onAnswers(cb);
+export const onQuestions = (cb) => ensureDefaultSession().onQuestions(cb);
+export const onAnswered = (cb) => ensureDefaultSession().onAnswered(cb);
 export const onConnectionStatus = (cb) => ensureDefaultSession().onConnectionStatus(cb);
 export function dispose() {
   if (defaultSession) {

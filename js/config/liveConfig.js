@@ -32,6 +32,20 @@ export const LIVE_HOST_STORAGE_KEY = 'firstaid_live_host_v1';
 /** 學員每題作答次數上限儲存鍵 */
 export const LIVE_STUDENT_QUOTA_KEY = 'firstaid_live_student_quota_v1';
 
+/** 學員匿名提問次數儲存鍵 */
+export const LIVE_STUDENT_QA_QUOTA_KEY = 'firstaid_live_student_qa_quota_v1';
+
+/** 課堂互動預設題目與提問分類（套用至其他教材時可集中於此修改） */
+export const LIVE_TEMPLATE_PRESETS = {
+  exportPrefix: '急救課',
+  cloudQuestions: [
+    '上完課你最想記住的一個詞？',
+    '遇到有人倒下你最擔心什麼？',
+    '用一個詞形容今天的課',
+  ],
+  questionTags: ['一般提問', 'CPR + AED', '異物哽塞', '止血包紮'],
+};
+
 /**
  * 檢查是否已啟用並填妥 Firebase Realtime Database 雲端設定
  * @param {typeof LIVE_CONFIG} [cfg]

@@ -4,8 +4,14 @@
  */
 
 import { escapeHtml as defaultEscapeHtml } from '../utils/dom.js';
+import {
+  BUILTIN_TEAM_INSTRUCTORS,
+  INSTRUCTOR_ROSTER_STORAGE_KEY,
+} from '../config/instructorsConfig.js';
 
 export const INSTRUCTOR_STORAGE_KEY = 'firstaid_instructor_profile_v1';
+const ADMIN_PIN_STORAGE_KEY = 'firstaid_admin_pin_v1';
+const FALLBACK_ADMIN_PIN = '1190';
 
 export const DEFAULT_INSTRUCTOR_PROFILE = Object.freeze({
   name: '曾科翰（請於後台自訂）',
@@ -24,6 +30,7 @@ export const DEFAULT_INSTRUCTOR_PROFILE = Object.freeze({
 
 // 若網址帶入 ?course=... 分享的講師資料，優先用於本場次顯示（不覆蓋本機草稿）
 let sessionOverrideProfile = null;
+let sessionOverrideTeam = null;
 
 /**
  * 驗證頭像圖片網址或本機預覽 DataURL（僅允許安全協定與影像類型）
@@ -135,8 +142,10 @@ export function saveInstructorProfile(profile, options = {}) {
  */
 export function resetInstructorProfile() {
   sessionOverrideProfile = null;
+  sessionOverrideTeam = null;
   try {
     window.localStorage.removeItem(INSTRUCTOR_STORAGE_KEY);
+    window.localStorage.removeItem(INSTRUCTOR_ROSTER_STORAGE_KEY);
   } catch {
     // 忽略清除異常
   }
@@ -154,6 +163,7 @@ export function resetInstructorProfile() {
  */
 export function clearInstructorSessionOverride() {
   sessionOverrideProfile = null;
+  sessionOverrideTeam = null;
   const current = loadInstructorProfile();
   window.dispatchEvent(
     new CustomEvent('firstaid:instructor-updated', {
@@ -161,6 +171,235 @@ export function clearInstructorSessionOverride() {
     })
   );
   return current;
+}
+
+/* --------------------------------------------------------------------------
+ * 多講師團隊與專屬 PIN 碼名冊管理（Phase 9）
+ * -------------------------------------------------------------------------- */
+
+function sanitizePin(rawPin) {
+  if (typeof rawPin !== 'string' && typeof rawPin !== 'number') return '';
+  const cleaned = String(rawPin).trim();
+  return /^\d{4,8}$/.test(cleaned) ? cleaned : '';
+}
+
+function normalizeRosterItem(raw, fallbackId = null) {
+  const base = normalizeInstructorProfile(raw);
+  const rawId = typeof raw?.id === 'string' && raw.id.trim()
+    ? raw.id.trim().replace(/[^a-zA-Z0-9_-]/g, '')
+    : '';
+  return {
+    id: rawId || fallbackId || `inst_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    ...base,
+    pin: sanitizePin(raw?.pin),
+    visibleOnPage: raw?.visibleOnPage !== false
+  };
+}
+
+/**
+ * 讀取多講師團隊名冊（自動銜接既有單一講師設定與 BUILTIN_TEAM_INSTRUCTORS）
+ */
+export function loadInstructorRoster() {
+  let stored = null;
+  try {
+    const raw = window.localStorage.getItem(INSTRUCTOR_ROSTER_STORAGE_KEY);
+    if (raw) stored = JSON.parse(raw);
+  } catch {
+    stored = null;
+  }
+
+  const activeProfile = loadInstructorProfile();
+  const items = [];
+  const seenIds = new Set();
+
+  if (Array.isArray(stored?.items) && stored.items.length > 0) {
+    stored.items.forEach((item, idx) => {
+      const norm = normalizeRosterItem(item, `inst_${idx + 1}`);
+      if (!seenIds.has(norm.id)) {
+        seenIds.add(norm.id);
+        items.push(norm);
+      }
+    });
+  } else {
+    items.push(normalizeRosterItem(activeProfile, 'lead-default'));
+    seenIds.add('lead-default');
+  }
+
+  // 合併 BUILTIN_TEAM_INSTRUCTORS（供寫死於網站設定檔之公開協同講師自動加入）
+  if (Array.isArray(BUILTIN_TEAM_INSTRUCTORS)) {
+    BUILTIN_TEAM_INSTRUCTORS.forEach((builtin, idx) => {
+      const norm = normalizeRosterItem(builtin, `builtin_${idx + 1}`);
+      if (!seenIds.has(norm.id)) {
+        seenIds.add(norm.id);
+        items.push(norm);
+      }
+    });
+  }
+
+  const activeId = items.some((i) => i.id === stored?.activeId) ? stored.activeId : items[0].id;
+  return {
+    activeId,
+    showTeamOnPage: stored?.showTeamOnPage !== false,
+    items
+  };
+}
+
+export function saveInstructorRoster(roster, { syncActiveProfile = true, dispatch = true } = {}) {
+  const safeItems = Array.isArray(roster?.items) && roster.items.length > 0
+    ? roster.items.map((item, idx) => normalizeRosterItem(item, `inst_${idx + 1}`))
+    : [normalizeRosterItem(DEFAULT_INSTRUCTOR_PROFILE, 'lead-default')];
+
+  const activeId = safeItems.some((i) => i.id === roster?.activeId) ? roster.activeId : safeItems[0].id;
+  const normalized = {
+    activeId,
+    showTeamOnPage: roster?.showTeamOnPage !== false,
+    items: safeItems
+  };
+
+  try {
+    window.localStorage.setItem(INSTRUCTOR_ROSTER_STORAGE_KEY, JSON.stringify(normalized));
+  } catch {
+    // 忽略儲存限制（例如過大圖片）
+  }
+
+  const activeItem = safeItems.find((i) => i.id === activeId) || safeItems[0];
+  if (syncActiveProfile && activeItem) {
+    saveInstructorProfile(activeItem, { persist: true });
+  } else if (dispatch) {
+    window.dispatchEvent(
+      new CustomEvent('firstaid:instructor-updated', {
+        detail: { profile: loadInstructorProfile(), roster: normalized }
+      })
+    );
+  }
+  return normalized;
+}
+
+export function upsertRosterInstructor(entry, { makeActive = false } = {}) {
+  const roster = loadInstructorRoster();
+  const nextItem = normalizeRosterItem(entry);
+  const idx = roster.items.findIndex((i) => i.id === nextItem.id);
+  if (idx >= 0) {
+    // 保留既有 PIN（若表單留空且明確傳 keepExistingPin）
+    roster.items[idx] = nextItem;
+  } else {
+    roster.items.push(nextItem);
+  }
+  if (makeActive) {
+    roster.activeId = nextItem.id;
+  }
+  return saveInstructorRoster(roster, {
+    syncActiveProfile: makeActive || roster.activeId === nextItem.id,
+    dispatch: true
+  });
+}
+
+export function removeRosterInstructor(id) {
+  const roster = loadInstructorRoster();
+  if (roster.items.length <= 1) {
+    return roster;
+  }
+  const nextItems = roster.items.filter((i) => i.id !== id);
+  const nextActiveId = roster.activeId === id ? nextItems[0].id : roster.activeId;
+  return saveInstructorRoster(
+    { ...roster, activeId: nextActiveId, items: nextItems },
+    { syncActiveProfile: roster.activeId === id, dispatch: true }
+  );
+}
+
+export function switchActiveInstructor(id) {
+  const roster = loadInstructorRoster();
+  if (!roster.items.some((i) => i.id === id)) return roster;
+  return saveInstructorRoster({ ...roster, activeId: id }, { syncActiveProfile: true, dispatch: true });
+}
+
+export function setShowTeamOnPage(flag) {
+  const roster = loadInstructorRoster();
+  return saveInstructorRoster(
+    { ...roster, showTeamOnPage: Boolean(flag) },
+    { syncActiveProfile: false, dispatch: true }
+  );
+}
+
+export function setTeamSessionOverride(teamList) {
+  sessionOverrideTeam = Array.isArray(teamList)
+    ? teamList.map((item, idx) => normalizeRosterItem({ ...item, pin: '' }, `shared_${idx + 1}`))
+    : null;
+  window.dispatchEvent(
+    new CustomEvent('firstaid:instructor-updated', {
+      detail: { profile: loadInstructorProfile(), isSessionOverride: true }
+    })
+  );
+}
+
+/**
+ * 取得應顯示於網頁專區的「其他協同講師」名單（不含 PIN 碼）
+ */
+export function getVisibleCoInstructors() {
+  if (Array.isArray(sessionOverrideTeam)) {
+    return sessionOverrideTeam.filter((i) => i.visibleOnPage !== false);
+  }
+  const roster = loadInstructorRoster();
+  if (!roster.showTeamOnPage) return [];
+  return roster.items
+    .filter((i) => i.id !== roster.activeId && i.visibleOnPage !== false)
+    .map(({ pin: _pin, ...publicInfo }) => publicInfo);
+}
+
+/**
+ * 統一驗證講師 PIN 碼（主管理員 PIN ＋ 名冊內任一講師個人專屬 PIN）
+ * @param {string} enteredPin
+ * @returns {{ valid: boolean, role: 'admin' | 'instructor' | null, label: string, instructorId: string | null }}
+ */
+export function verifyInstructorPin(enteredPin) {
+  const cleaned = String(enteredPin || '').trim();
+  if (!cleaned) {
+    return { valid: false, role: null, label: '', instructorId: null };
+  }
+
+  let primaryPin = FALLBACK_ADMIN_PIN;
+  try {
+    const raw = window.localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (/^\d{4,8}$/.test(String(parsed?.pin || ''))) {
+        primaryPin = String(parsed.pin);
+      }
+    }
+  } catch {
+    // 沿用預設密碼 1190
+  }
+
+  if (cleaned === primaryPin) {
+    return { valid: true, role: 'admin', label: '主管理員', instructorId: null };
+  }
+
+  const roster = loadInstructorRoster();
+  const matched = roster.items.find((item) => item.pin && item.pin === cleaned);
+  if (matched) {
+    return {
+      valid: true,
+      role: 'instructor',
+      label: matched.name,
+      instructorId: matched.id
+    };
+  }
+
+  return { valid: false, role: null, label: '', instructorId: null };
+}
+
+/**
+ * 匯出無 PIN 的公開講師團隊 JSON（可直接貼入 instructorsConfig.js）
+ */
+export function exportPublicTeamJson() {
+  const roster = loadInstructorRoster();
+  const sanitized = roster.items
+    .filter((i) => i.id !== roster.activeId)
+    .map(({ pin: _pin, avatarUrl, ...rest }) => ({
+      ...rest,
+      avatarUrl: avatarUrl && !avatarUrl.startsWith('data:') ? avatarUrl : ''
+    }));
+  return JSON.stringify(sanitized, null, 2);
 }
 
 /**
@@ -189,6 +428,46 @@ export function mountInstructorModule(containerEl, context = {}) {
     const credItemsHtml = profile.credentials
       .map((item) => `<li>${esc(item)}</li>`)
       .join('');
+
+    const coInstructors = getVisibleCoInstructors();
+    const teamHtml = coInstructors.length > 0
+      ? `
+        <div class="instructor-team-section" aria-label="協同教學團隊講師">
+          <div class="instructor-team-head">
+            <h3 class="instructor-team-title">👥 協同教學團隊與其他講師介紹</h3>
+            <span class="badge badge-secondary">共 ${coInstructors.length} 位協同講師</span>
+          </div>
+          <div class="instructor-team-grid">
+            ${coInstructors
+              .map((co) => {
+                const coChar = Array.from(co.name)[0] || '講';
+                const coAvatar = co.avatarUrl
+                  ? `<img class="instructor-team-avatar-img" src="${esc(co.avatarUrl)}" alt="${esc(co.name)} 頭像">`
+                  : `<span class="instructor-team-avatar-char" aria-hidden="true">${esc(coChar)}</span>`;
+                const coCreds = (co.credentials || [])
+                  .slice(0, 3)
+                  .map((c) => `<li>${esc(c)}</li>`)
+                  .join('');
+                return `
+                  <article class="instructor-team-card">
+                    <div class="instructor-team-card-top">
+                      <div class="instructor-team-avatar">${coAvatar}</div>
+                      <div>
+                        <h4 class="instructor-team-name">${esc(co.name)}</h4>
+                        <p class="instructor-team-unit">${esc(co.unit)}</p>
+                        <p class="instructor-team-role">${esc(co.role)}</p>
+                      </div>
+                    </div>
+                    ${co.quote ? `<blockquote class="instructor-team-quote">${esc(co.quote)}</blockquote>` : ''}
+                    ${coCreds ? `<ul class="instructor-team-creds">${coCreds}</ul>` : ''}
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
 
     containerEl.innerHTML = `
       <div class="section-header">
@@ -250,6 +529,7 @@ export function mountInstructorModule(containerEl, context = {}) {
           </div>
         </div>
       </article>
+      ${teamHtml}
     `;
 
     // 若頭像圖片網址失效，優雅退回單字徽章

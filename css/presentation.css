@@ -729,6 +729,41 @@ body.presentation-mode .instructor-quote {
   margin-bottom: 0.6rem;
 }
 
+body.presentation-mode .instructor-team-section {
+  margin-top: 0.55rem;
+}
+
+body.presentation-mode .instructor-team-head {
+  margin-bottom: 0.35rem;
+}
+
+body.presentation-mode .instructor-team-title {
+  font-size: 1rem;
+}
+
+body.presentation-mode .instructor-team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+body.presentation-mode .instructor-team-card {
+  flex: 1 1 220px;
+  padding: 0.45rem 0.7rem;
+  gap: 0.25rem;
+}
+
+body.presentation-mode .instructor-team-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 1.05rem;
+}
+
+body.presentation-mode .instructor-team-quote,
+body.presentation-mode .instructor-team-creds {
+  display: none;
+}
+
 body.presentation-mode .metronome {
   padding: 0.8rem 1.1rem;
 }

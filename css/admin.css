@@ -378,3 +378,102 @@
 .admin-toast[hidden] {
   display: none;
 }
+
+/* 多位講師團隊與 PIN 名冊管理 */
+.admin-roster-box {
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+}
+
+.admin-roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.admin-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin-roster-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: 10px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.admin-roster-row.is-editing {
+  border-color: var(--color-secondary);
+  background: #f2f5fa;
+}
+
+.admin-roster-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+}
+
+.admin-roster-unit {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.admin-roster-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.admin-badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-secondary-dark);
+}
+
+.admin-badge--primary {
+  background: #fdecec;
+  border-color: #eba4a4;
+  color: #991b1b;
+}
+
+.admin-badge--pin {
+  background: #eef2f8;
+  border-color: #b5c9e3;
+  color: #1b3c73;
+}
+
+.admin-roster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.admin-roster-editing-bar {
+  margin-bottom: var(--space-3);
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: #eef2f8;
+  border-left: 4px solid var(--color-secondary);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--color-secondary-dark);
+}

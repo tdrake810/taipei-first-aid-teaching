@@ -17,10 +17,19 @@ import {
 import {
   DEFAULT_INSTRUCTOR_PROFILE,
   clearInstructorSessionOverride,
+  exportPublicTeamJson,
+  getVisibleCoInstructors,
   loadInstructorProfile,
+  loadInstructorRoster,
+  removeRosterInstructor,
   resetInstructorProfile,
   sanitizeAvatarSrc,
-  saveInstructorProfile
+  saveInstructorProfile,
+  setShowTeamOnPage,
+  setTeamSessionOverride,
+  switchActiveInstructor,
+  upsertRosterInstructor,
+  verifyInstructorPin
 } from '../modules/instructorModule.js';
 
 const HIDDEN_STORAGE_KEY = 'firstaid_admin_hidden_ids_v1';
@@ -251,7 +260,8 @@ export function parseCourseUrlParam() {
       hiddenIds: Array.isArray(payload.h)
         ? payload.h.map((id) => String(id).trim()).filter(Boolean)
         : [],
-      profile: payload.p && typeof payload.p === 'object' ? expandCompactProfile(payload.p) : null
+      profile: payload.p && typeof payload.p === 'object' ? expandCompactProfile(payload.p) : null,
+      team: Array.isArray(payload.t) ? payload.t.map((item) => expandCompactProfile(item)).filter(Boolean) : null
     };
   } catch {
     return null;
@@ -373,6 +383,9 @@ export function initAdminBackend(options = {}) {
       isSessionOverride: true
     });
   }
+  if (urlPayload?.team) {
+    setTeamSessionOverride(urlPayload.team);
+  }
 
   let pinConfig = loadPinConfig();
   let isPinUnlocked = !pinConfig.enabled || window.sessionStorage.getItem(PIN_UNLOCKED_SESSION_KEY) === '1';
@@ -462,13 +475,38 @@ export function initAdminBackend(options = {}) {
           <div class="admin-tree-list" data-role="unit-tree"></div>
         </div>
 
-        <!-- 分頁 2：講師簡介即時編輯 -->
+        <!-- 分頁 2：講師簡介與多位講師團隊編輯 -->
         <div role="tabpanel" id="admin-panel-instructor" aria-labelledby="admin-tab-instructor" hidden="until-found">
           <p class="admin-section-intro">
-            修改下方資料後將即時存入本機瀏覽器並同步更新頁面「授課講師簡介」專區；若需給他校或學員端觀看，請至「🔗 場次分享連結」複製專屬網址。
+            支援管理多位講師簡介與各自專屬的 4–8 位數講師 PIN 碼（任一講師以專屬 PIN 即可解鎖工具箱與後台）；點擊「設為主講」可即時切換本場次主講卡。
           </p>
 
+          <!-- 多講師團隊名冊 -->
+          <section class="admin-roster-box" aria-label="多位講師團隊與 PIN 名冊">
+            <div class="admin-roster-head">
+              <div>
+                <h3 style="margin: 0; font-size: 1rem;">👥 講師團隊名冊與專屬 PIN</h3>
+                <label class="admin-share-check" style="margin-top: 0.35rem;">
+                  <input type="checkbox" class="admin-toggle-checkbox" data-role="team-visible-toggle">
+                  <span>於網頁「授課講師簡介」專區同時展示其他協同講師卡片</span>
+                </label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                <button type="button" class="btn btn-primary btn-sm" data-role="add-instructor-btn">
+                  ＋ 新增其他講師
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-role="export-team-btn" title="複製不含 PIN 的公開講師設定 JSON">
+                  📤 複製公開團隊 JSON
+                </button>
+              </div>
+            </div>
+            <div class="admin-roster-list" data-role="roster-list"></div>
+          </section>
+
           <form data-role="instructor-form" novalidate>
+            <div class="admin-roster-editing-bar" data-role="editing-badge">
+              正在編輯主講講師資料（即時自動儲存）
+            </div>
             <div class="admin-form-grid">
               <div class="admin-field">
                 <label for="admin-inst-name">講師姓名</label>
@@ -483,6 +521,27 @@ export function initAdminBackend(options = {}) {
               <div class="admin-field admin-field--full">
                 <label for="admin-inst-role">職稱／授課身分</label>
                 <input id="admin-inst-role" name="role" type="text" placeholder="例如：高級救護技術員／基本救命術指導講師">
+              </div>
+
+              <div class="admin-field">
+                <label for="admin-inst-pin">此講師專屬 PIN 碼（選填，4–8 位數字）</label>
+                <input
+                  id="admin-inst-pin"
+                  name="pin"
+                  type="password"
+                  inputmode="numeric"
+                  pattern="[0-9]{4,8}"
+                  maxlength="8"
+                  autocomplete="new-password"
+                  placeholder="留空不設定；設定後可憑此碼解鎖工具箱與後台"
+                >
+              </div>
+
+              <div class="admin-field" style="justify-content: flex-end;">
+                <label class="admin-share-check" style="min-height: 44px;">
+                  <input type="checkbox" name="visibleOnPage" class="admin-toggle-checkbox" checked>
+                  <span>於網頁團隊列公開顯示此講師</span>
+                </label>
               </div>
 
               <div class="admin-field admin-field--full">
@@ -663,6 +722,11 @@ export function initAdminBackend(options = {}) {
   const unitTreeEl = dialogEl.querySelector('[data-role="unit-tree"]');
   const showAllBtn = dialogEl.querySelector('[data-role="show-all-btn"]');
   const refreshTreeBtn = dialogEl.querySelector('[data-role="refresh-tree-btn"]');
+  const rosterListEl = dialogEl.querySelector('[data-role="roster-list"]');
+  const teamVisibleToggle = dialogEl.querySelector('[data-role="team-visible-toggle"]');
+  const addInstructorBtn = dialogEl.querySelector('[data-role="add-instructor-btn"]');
+  const exportTeamBtn = dialogEl.querySelector('[data-role="export-team-btn"]');
+  const editingBadgeEl = dialogEl.querySelector('[data-role="editing-badge"]');
   const instructorForm = dialogEl.querySelector('[data-role="instructor-form"]');
   const avatarPreviewEl = dialogEl.querySelector('[data-role="avatar-preview"]');
   const avatarFileInput = dialogEl.querySelector('[data-role="avatar-file"]');
@@ -995,8 +1059,10 @@ export function initAdminBackend(options = {}) {
   }
 
   /* --------------------------------------------------------------------------
-     講師簡介表單同步與即時預覽
+     多位講師團隊與專屬 PIN 碼名冊管理 ＋ 表單同步預覽
      -------------------------------------------------------------------------- */
+  let editingInstructorId = null;
+
   function updateAvatarPreview(avatarUrl, name) {
     const safeUrl = sanitizeAvatarSrc(avatarUrl);
     if (safeUrl) {
@@ -1007,20 +1073,95 @@ export function initAdminBackend(options = {}) {
     }
   }
 
-  function populateInstructorForm(profile) {
-    const data = profile || loadInstructorProfile();
-    instructorForm.elements.name.value = data.name;
-    instructorForm.elements.unit.value = data.unit;
-    instructorForm.elements.role.value = data.role;
-    instructorForm.elements.avatarUrl.value = data.avatarUrl;
-    instructorForm.elements.quote.value = data.quote;
-    instructorForm.elements.credentials.value = data.credentials.join('\n');
-    instructorForm.elements.contact.value = data.contact;
-    updateAvatarPreview(data.avatarUrl, data.name);
+  function renderRosterList() {
+    const roster = loadInstructorRoster();
+    if (!editingInstructorId || (editingInstructorId !== '__NEW__' && !roster.items.some((i) => i.id === editingInstructorId))) {
+      editingInstructorId = roster.activeId;
+    }
+    if (teamVisibleToggle) {
+      teamVisibleToggle.checked = roster.showTeamOnPage !== false;
+    }
+    if (!rosterListEl) return;
+    rosterListEl.innerHTML = roster.items
+      .map((item) => {
+        const isActive = item.id === roster.activeId;
+        const isEditing = item.id === editingInstructorId;
+        return `
+          <div class="admin-roster-row${isEditing ? ' is-editing' : ''}" data-inst-id="${esc(item.id)}">
+            <div class="admin-roster-info">
+              <strong>${esc(item.name)}</strong>
+              <span class="admin-roster-unit">${esc(item.unit)}</span>
+              <div class="admin-roster-badges">
+                ${isActive ? '<span class="admin-badge admin-badge--primary">★ 目前主講</span>' : ''}
+                ${item.pin ? '<span class="admin-badge admin-badge--pin">🔐 已設專屬 PIN</span>' : ''}
+                ${item.visibleOnPage !== false ? '<span class="admin-badge">網頁顯示</span>' : '<span class="admin-badge">僅存後台</span>'}
+              </div>
+            </div>
+            <div class="admin-roster-actions">
+              ${isActive ? '' : `<button type="button" class="btn btn-primary btn-sm" data-roster-action="activate" data-id="${esc(item.id)}">設為主講</button>`}
+              <button type="button" class="btn btn-outline btn-sm" data-roster-action="edit" data-id="${esc(item.id)}">編輯</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-roster-action="delete" data-id="${esc(item.id)}" ${roster.items.length <= 1 ? 'disabled' : ''}>刪除</button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function populateInstructorForm(profile, targetId = null) {
+    const roster = loadInstructorRoster();
+    const resolvedId = targetId || editingInstructorId || roster.activeId;
+    editingInstructorId = resolvedId;
+
+    const matched = resolvedId === '__NEW__'
+      ? null
+      : roster.items.find((i) => i.id === resolvedId) || roster.items[0];
+    const data = resolvedId === '__NEW__'
+      ? {
+          name: '',
+          unit: profile?.unit || DEFAULT_INSTRUCTOR_PROFILE.unit,
+          role: '急救宣導協同講師',
+          avatarUrl: '',
+          quote: '',
+          credentials: ['基本救命術（BLS）指導講師'],
+          contact: '',
+          pin: '',
+          visibleOnPage: true
+        }
+      : matched || profile || loadInstructorProfile();
+
+    instructorForm.elements.name.value = data.name || '';
+    instructorForm.elements.unit.value = data.unit || '';
+    instructorForm.elements.role.value = data.role || '';
+    instructorForm.elements.avatarUrl.value = data.avatarUrl || '';
+    instructorForm.elements.quote.value = data.quote || '';
+    instructorForm.elements.credentials.value = Array.isArray(data.credentials) ? data.credentials.join('\n') : '';
+    instructorForm.elements.contact.value = data.contact || '';
+    if (instructorForm.elements.pin) {
+      instructorForm.elements.pin.value = data.pin || '';
+    }
+    if (instructorForm.elements.visibleOnPage) {
+      instructorForm.elements.visibleOnPage.checked = data.visibleOnPage !== false;
+    }
+
+    if (editingBadgeEl) {
+      if (resolvedId === '__NEW__') {
+        editingBadgeEl.textContent = '✨ 正在新增其他講師（填寫後請按下方「💾 儲存並更新講師簡介」）';
+      } else if (matched && matched.id === roster.activeId) {
+        editingBadgeEl.textContent = `★ 正在編輯主講講師：${matched.name}（即時自動儲存）`;
+      } else if (matched) {
+        editingBadgeEl.textContent = `✏️ 正在編輯協同講師：${matched.name}`;
+      }
+    }
+
+    updateAvatarPreview(data.avatarUrl, data.name || '講');
+    renderRosterList();
   }
 
   function collectInstructorForm() {
+    const rawPin = instructorForm.elements.pin ? instructorForm.elements.pin.value.trim() : '';
     return {
+      ...(editingInstructorId && editingInstructorId !== '__NEW__' ? { id: editingInstructorId } : {}),
       name: instructorForm.elements.name.value.trim(),
       unit: instructorForm.elements.unit.value.trim(),
       role: instructorForm.elements.role.value.trim(),
@@ -1030,11 +1171,13 @@ export function initAdminBackend(options = {}) {
         .split(/\r?\n/)
         .map((s) => s.trim())
         .filter(Boolean),
-      contact: instructorForm.elements.contact.value.trim()
+      contact: instructorForm.elements.contact.value.trim(),
+      pin: /^\d{4,8}$/.test(rawPin) ? rawPin : '',
+      visibleOnPage: instructorForm.elements.visibleOnPage ? instructorForm.elements.visibleOnPage.checked : true
     };
   }
 
-  // P1-1：講師表單 300ms debounce 自動儲存，切分頁或關閉視窗亦立即沖刷寫入
+  // P1-1：編輯既有講師時 300ms debounce 自動儲存（新增中需等按儲存鈕，避免誤存空白草稿）
   let instructorAutosaveTimer = null;
   let instructorDirty = false;
 
@@ -1044,14 +1187,94 @@ export function initAdminBackend(options = {}) {
       instructorAutosaveTimer = null;
     }
     if (!instructorDirty && !withToast) return;
+    if (editingInstructorId === '__NEW__' && !withToast) return;
+
+    const collected = collectInstructorForm();
+    const rawPinInput = instructorForm.elements.pin ? instructorForm.elements.pin.value.trim() : '';
+    if (withToast && rawPinInput && !/^\d{4,8}$/.test(rawPinInput)) {
+      showToast('⚠️ 講師專屬 PIN 需為 4 至 8 位純數字（或留空不設定）。');
+      instructorForm.elements.pin?.focus();
+      return;
+    }
+    if (editingInstructorId === '__NEW__' && !collected.name) {
+      if (withToast) {
+        showToast('⚠️ 請至少輸入新增講師的姓名。');
+        instructorForm.elements.name?.focus();
+      }
+      return;
+    }
+
     instructorDirty = false;
-    const saved = saveInstructorProfile(collectInstructorForm(), { persist: true });
-    updateAvatarPreview(saved.avatarUrl, saved.name);
+    const isCreatingNew = editingInstructorId === '__NEW__';
+    const nextRoster = upsertRosterInstructor(collected);
+    if (isCreatingNew) {
+      const latest = nextRoster.items[nextRoster.items.length - 1];
+      editingInstructorId = latest?.id || nextRoster.activeId;
+      populateInstructorForm(latest, editingInstructorId);
+    } else {
+      renderRosterList();
+    }
+    updateAvatarPreview(collected.avatarUrl, collected.name);
     updateShareUrl();
     if (withToast) {
-      showToast('✅ 講師簡介已儲存並即時更新至頁面！');
+      showToast(isCreatingNew ? `✅ 已新增講師「${collected.name}」至團隊名冊！` : '✅ 講師簡介與 PIN 設定已儲存！');
     }
   }
+
+  rosterListEl?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('[data-roster-action]') : null;
+    if (!btn) return;
+    const action = btn.getAttribute('data-roster-action');
+    const id = btn.getAttribute('data-id');
+    if (!id) return;
+
+    if (action === 'activate') {
+      const updated = switchActiveInstructor(id);
+      editingInstructorId = id;
+      const activeItem = updated.items.find((i) => i.id === id);
+      populateInstructorForm(activeItem, id);
+      updateShareUrl();
+      showToast(`★ 已切換本場次主講講師為「${activeItem?.name || ''}」！`);
+    } else if (action === 'edit') {
+      flushInstructorAutosave(false);
+      editingInstructorId = id;
+      const roster = loadInstructorRoster();
+      const found = roster.items.find((i) => i.id === id);
+      populateInstructorForm(found, id);
+    } else if (action === 'delete') {
+      const updated = removeRosterInstructor(id);
+      if (editingInstructorId === id) {
+        editingInstructorId = updated.activeId;
+      }
+      const nextItem = updated.items.find((i) => i.id === editingInstructorId) || updated.items[0];
+      populateInstructorForm(nextItem, nextItem?.id || null);
+      updateShareUrl();
+      showToast('已從本機講師團隊名冊移除該講師。');
+    }
+  });
+
+  teamVisibleToggle?.addEventListener('change', () => {
+    setShowTeamOnPage(teamVisibleToggle.checked);
+    updateShareUrl();
+    showToast(teamVisibleToggle.checked ? '已開啟於網頁顯示其他協同講師。' : '已隱藏網頁其他協同講師列（僅顯示主講）。');
+  });
+
+  addInstructorBtn?.addEventListener('click', () => {
+    flushInstructorAutosave(false);
+    editingInstructorId = '__NEW__';
+    populateInstructorForm(null, '__NEW__');
+    instructorForm.elements.name?.focus();
+  });
+
+  exportTeamBtn?.addEventListener('click', async () => {
+    const jsonStr = exportPublicTeamJson();
+    try {
+      await navigator.clipboard.writeText(jsonStr);
+      showToast('📤 已複製公開講師團隊 JSON（不含 PIN，可貼入 instructorsConfig.js）。');
+    } catch {
+      showToast('⚠️ 無法自動複製，請確認瀏覽器剪貼簿權限。');
+    }
+  });
 
   instructorForm.addEventListener('input', () => {
     instructorDirty = true;
@@ -1086,8 +1309,8 @@ export function initAdminBackend(options = {}) {
       const dataUrl = await resizeImageFileToDataUrl(file);
       instructorForm.elements.avatarUrl.value = dataUrl;
       updateAvatarPreview(dataUrl, instructorForm.elements.name.value);
-      saveInstructorProfile(collectInstructorForm(), { persist: true });
-      updateShareUrl();
+      instructorDirty = true;
+      flushInstructorAutosave(false);
       showToast('📷 已套用本機頭像圖片預覽！');
     } catch {
       showToast('⚠️ 無法讀取該圖片檔案，請改選 JPG / PNG 圖片。');
@@ -1099,13 +1322,14 @@ export function initAdminBackend(options = {}) {
   clearAvatarBtn.addEventListener('click', () => {
     instructorForm.elements.avatarUrl.value = '';
     updateAvatarPreview('', instructorForm.elements.name.value);
-    saveInstructorProfile(collectInstructorForm(), { persist: true });
-    updateShareUrl();
+    instructorDirty = true;
+    flushInstructorAutosave(false);
     showToast('已清除頭像，恢復預設單字徽章。');
   });
 
   resetInstructorBtn.addEventListener('click', () => {
     const def = resetInstructorProfile();
+    editingInstructorId = null;
     populateInstructorForm(def);
     updateShareUrl();
     showToast('↺ 已恢復講師簡介預設範本。');
@@ -1127,13 +1351,17 @@ export function initAdminBackend(options = {}) {
       payload.h = Array.from(hiddenIds);
     }
 
-    // P1-6：採用 diff 精簡短鍵編碼，將網址與 QR Code 密度大幅壓縮
+    // P1-6：採用 diff 精簡短鍵編碼，將網址與 QR Code 密度大幅壓縮（絕不將 PIN 寫入分享網址）
     if (incProfile) {
       const profile = loadInstructorProfile();
       const { diff, omittedLocalAvatar: omitted } = buildCompactProfileDiff(profile);
       omittedLocalAvatar = omitted;
       if (Object.keys(diff).length > 0) {
         payload.p = diff;
+      }
+      const visibleCo = getVisibleCoInstructors();
+      if (visibleCo.length > 0) {
+        payload.t = visibleCo.map((co) => buildCompactProfileDiff(co).diff).filter((d) => Object.keys(d).length > 0);
       }
     }
 
@@ -1182,12 +1410,13 @@ export function initAdminBackend(options = {}) {
 
   pinUnlockForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (pinVerifyInput.value.trim() === pinConfig.pin) {
+    const auth = verifyInstructorPin(pinVerifyInput.value.trim());
+    if (auth.valid) {
       isPinUnlocked = true;
       window.sessionStorage.setItem(PIN_UNLOCKED_SESSION_KEY, '1');
       pinErrorEl.hidden = true;
       syncPinUi();
-      showToast('🔓 講師 PIN 驗證成功。');
+      showToast(`🔓 歡迎「${auth.label}」PIN 驗證成功！`);
     } else {
       pinErrorEl.hidden = false;
       pinVerifyInput.focus();
@@ -1242,6 +1471,7 @@ export function initAdminBackend(options = {}) {
     if (urlBannerEl) urlBannerEl.hidden = true;
 
     const defProfile = resetInstructorProfile();
+    editingInstructorId = null;
     populateInstructorForm(defProfile);
 
     pinConfig = { enabled: false, pin: DEFAULT_PIN };
