@@ -464,5 +464,27 @@
   </dialog>
 
   <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var mainEl = document.getElementById('main-content');
+        if (mainEl) {
+          var notice = document.createElement('div');
+          notice.setAttribute('role', 'alert');
+          notice.style.cssText = 'max-width:960px;margin:1.25rem auto;padding:1.25rem 1.5rem;border-radius:14px;background:#FFFDF9;border:2.5px solid #C81E1E;color:#102542;box-shadow:0 8px 24px rgba(16,37,66,0.12);line-height:1.7;';
+          notice.innerHTML = '<h2 style="margin:0 0 0.45rem;color:#C81E1E;font-size:1.25rem;">⚠️ 請改用本機啟動器或線上網址開啟（瀏覽器封鎖了直接開啟資料夾檔案）</h2>'
+            + '<p style="margin:0 0 0.65rem;">您目前是以 <code>file://</code> 方式直接雙擊開啟 <code>index.html</code>，現代瀏覽器基於安全政策（CORS）會阻擋模組化教材載入。</p>'
+            + '<ul style="margin:0;padding-left:1.3rem;">'
+            + '<li><strong>離線／電腦教室使用：</strong>請回到資料夾雙擊 <strong><code>啟動教學網站.command</code></strong>（會自動開啟本機伺服器並打開網頁）。</li>'
+            + '<li><strong>有網路時直接使用：</strong><a href="https://tdrake810.github.io/taipei-first-aid-teaching/" style="color:#1B3C73;font-weight:800;">https://tdrake810.github.io/taipei-first-aid-teaching/</a></li>'
+            + '</ul>';
+          mainEl.insertBefore(notice, mainEl.firstChild);
+        }
+        document.querySelectorAll('.module-loading p').forEach(function (p) {
+          p.innerHTML = '目前以 <code>file://</code> 開啟而被瀏覽器封鎖；請改雙擊資料夾內的 <strong>啟動教學網站.command</strong> 或開啟線上網址。';
+        });
+      });
+    }
+  </script>
 </body>
 </html>
