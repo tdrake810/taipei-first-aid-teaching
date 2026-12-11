@@ -514,8 +514,45 @@ export function initPresentationMode() {
 
     scheduleFitActiveSlide();
 
+    const activeSlideId = activeSlide?.getAttribute('data-slide-id') || null;
     const activeTitle = getSlideTitle(slides[currentSlideIndex], currentSlideIndex);
+
+    // 契約 §2：每次換頁派發 firstaid:slidechange 事件（供畫筆自動清除與即時同步使用）
+    document.dispatchEvent(
+      new CustomEvent('firstaid:slidechange', {
+        detail: {
+          index: currentSlideIndex,
+          slideId: activeSlideId,
+          title: activeTitle
+        }
+      })
+    );
+
     announce(`簡報第 ${humanNum} 頁，共 ${total} 頁：${activeTitle}`);
+  }
+
+  function getCurrentIndex() {
+    return currentSlideIndex;
+  }
+
+  function getCurrentSlideId() {
+    const slides = getSlides();
+    if (slides.length === 0) return null;
+    const idx = isPresentationActive
+      ? Math.min(slides.length - 1, Math.max(0, currentSlideIndex))
+      : detectCurrentSlideFromScroll();
+    return slides[idx]?.getAttribute('data-slide-id') || null;
+  }
+
+  function goToSlideId(slideId) {
+    if (!slideId || typeof slideId !== 'string') return false;
+    const slides = getSlides();
+    const targetIdx = slides.findIndex(
+      (slide) => slide.getAttribute('data-slide-id') === slideId
+    );
+    if (targetIdx < 0) return false;
+    goToSlide(targetIdx);
+    return true;
   }
 
   function goToSlide(index) {
@@ -734,6 +771,14 @@ export function initPresentationMode() {
         document.getElementById('btn-open-metronome')?.click();
         break;
       case 'Escape':
+        // 若講師工具箱、抽籤大字投影或畫筆繪圖中開啟，先交給工具箱收合，不直接結束簡報
+        if (
+          document.querySelector('#random-picker-spotlight:not([hidden])') ||
+          document.querySelector('#instructor-toolbox-panel:not([hidden])') ||
+          document.body.classList.contains('is-annotating')
+        ) {
+          return;
+        }
         event.preventDefault();
         exit();
         break;
@@ -761,9 +806,12 @@ export function initPresentationMode() {
     exit,
     toggle,
     goToSlide,
+    goToSlideId,
     nextSlide,
     prevSlide,
     refresh,
+    getCurrentIndex,
+    getCurrentSlideId,
     setFontScale: (scale) => applyFontScale(scale, true),
     isActive: () => isPresentationActive
   };

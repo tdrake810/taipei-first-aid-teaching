@@ -1,0 +1,77 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".validate": "$room.matches(/^[A-HJ-NP-Z2-9]{6}$/)",
+        "secret": {
+          ".read": false,
+          "key": {
+            ".write": "!data.exists() && newData.isString() && newData.val().length >= 16 && newData.val().length <= 64"
+          },
+          "proof": {
+            ".write": "newData.isString() && (newData.val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.val() === newData.parent().child('key').val()))"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "public": {
+          ".read": true,
+          "state": {
+            ".write": "newData.parent().parent().child('secret/proof').val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.parent().parent().child('secret/proof').val() === newData.parent().parent().child('secret/key').val())",
+            ".validate": "newData.hasChildren(['slideId', 'title', 'seq', 'at'])",
+            "slideId": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+            },
+            "title": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "seq": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "cloud": {
+            ".write": "newData.parent().parent().child('secret/proof').val() === root.child('rooms/' + $room + '/secret/key').val() || (!root.child('rooms/' + $room + '/secret/key').exists() && newData.parent().parent().child('secret/proof').val() === newData.parent().parent().child('secret/key').val())",
+            ".validate": "newData.hasChildren(['id', 'question', 'open', 'at'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "question": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "open": {
+              ".validate": "newData.isBoolean()"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "answers": {
+            "$cloudId": {
+              "$pushId": {
+                ".write": "!data.exists() && newData.isString() && newData.val().length >= 1 && newData.val().length <= 20 && root.child('rooms/' + $room + '/public/cloud/id').val() === $cloudId && root.child('rooms/' + $room + '/public/cloud/open').val() === true"
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

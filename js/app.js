@@ -16,6 +16,7 @@ import { mountMetronome } from './components/metronome.js';
 import { createVideoPlayer } from './components/videoPlayer.js';
 import { initPresentationMode } from './components/presentationMode.js';
 import { initAdminBackend } from './components/adminBackend.js';
+import { initInstructorToolbox } from './components/instructorToolbox.js';
 import { mountInstructorModule } from './modules/instructorModule.js';
 
 /**
@@ -282,6 +283,18 @@ async function bootstrap() {
     console.warn('[FirstAid] 課程後台初始化失敗：', error);
   }
 
+  // 初始化講師工具箱（畫筆／不重複抽籤／倒數計時／即時互動，PIN 保護）
+  try {
+    initInstructorToolbox({
+      presentation: presentationController,
+      setupLightDismissDialog,
+      initAccessibleTabs,
+      escapeHtml
+    });
+  } catch (error) {
+    console.warn('[FirstAid] 講師工具箱初始化失敗：', error);
+  }
+
   // 掛載授課講師簡介專區
   try {
     const instructorEl = document.getElementById('mount-instructor');
@@ -374,6 +387,9 @@ async function bootstrap() {
       const startSlide = Number(urlParams.get('slide') || 0);
       presentationController.enter(Number.isFinite(startSlide) ? Math.max(0, startSlide) : 0);
     }
+
+    // 契約 §4：動態載入學員端即時跟隨與匿名文字雲模組（未帶 ?room= 時零效能負擔）
+    import('./live/liveStudent.js').then((m) => m.initLiveStudent({ presentation: presentationController })).catch(() => {});
   } catch (error) {
     console.warn('[FirstAid] 模組後台遮蔽與簡報同步失敗：', error);
   }

@@ -38,7 +38,7 @@ const DEFAULT_CHOKING_DATA = {
       actionTitle: '第一句話與第一步',
       action:
         '立即詢問患者「你噎到了嗎？」若患者點頭或無法出聲，立刻先撥打 119，並安撫告知「我現在要幫你排除異物，請別擔心」，隨即開始 5 次背擊＋5 次腹推！',
-      shortAction: '問「噎到了嗎？」→ 先撥 119 → 5 背擊＋5 腹推！'
+      shortAction: '問「噎到了嗎？」→ 撥 119 → 5 背擊＋5 腹推！'
     }
   },
   slides: {
@@ -541,13 +541,27 @@ export function mountChokingModule(containerEl, context = {}) {
           <h3 class="fa-block-title">輕度 vs 重度異物哽塞辨識</h3>
         </div>
 
-        <div class="fa-callout fa-callout--danger">
+        <div class="fa-callout fa-callout--danger pres-hide">
           <strong>2026 公版口訣</strong>
-          <p class="pres-hide">發現雙手掐脖先問「你噎到了嗎？」→ 重度哽塞<strong>先撥打 119</strong> → <strong>先背部拍擊 5 次</strong> → <strong>再腹部快速推壓 5 次</strong>，交替重複！</p>
-          <p class="pres-only">先問「噎到了嗎？」→ <strong>撥 119</strong> → <strong>5 背擊</strong> → <strong>5 腹推</strong>交替！</p>
+          <p>發現雙手掐脖先問「你噎到了嗎？」→ 重度哽塞<strong>先撥打 119</strong> → <strong>先背部拍擊 5 次</strong> → <strong>再腹部快速推壓 5 次</strong>，交替重複！</p>
         </div>
 
-        <div class="fa-grid fa-grid--2 fa-mt-md">
+        <div class="fa-choking-flow-strip pres-only" role="note" aria-label="2026 公版重度哽塞處置口訣流程">
+          <div class="fa-choking-flow-row">
+            <span class="fa-flow-pill">① 問「噎到了嗎？」</span>
+            <span class="fa-flow-arrow" aria-hidden="true">→</span>
+            <span class="fa-flow-pill">② 撥 119</span>
+            <span class="fa-flow-arrow" aria-hidden="true">→</span>
+            <span class="fa-flow-pill fa-flow-pill--accent">③ 5 次背擊</span>
+            <span class="fa-flow-arrow" aria-hidden="true">→</span>
+            <span class="fa-flow-pill fa-flow-pill--accent">④ 5 次腹推</span>
+          </div>
+          <div class="fa-choking-flow-note">
+            🔄 ③ 5 次背擊 ⇄ ④ 5 次腹推 交替直到排出或失去意識
+          </div>
+        </div>
+
+        <div class="fa-grid fa-grid--2 fa-mt-md fa-choking-compare-grid">
           <article class="fa-compare-card fa-compare-card--success">
             <span class="fa-badge fa-badge--success">${esc(data.severity.mild.badge)}</span>
             <h4 class="fa-panel-title">${esc(data.severity.mild.title)}</h4>

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/presentation.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/instructor-tools.css">
   <!-- 教材單元與推廣回饋專屬樣式（Pane 3 & Pane 4） -->
   <link rel="stylesheet" href="css/modules.css">
   <link rel="stylesheet" href="css/promo-feedback.css">
@@ -100,6 +101,16 @@
         <button
           type="button"
           class="btn btn-outline btn-sm header-tool--instructor"
+          id="btn-open-toolbox"
+          title="開啟講師上課工具箱 (快捷鍵 T)"
+        >
+          <span aria-hidden="true">🧰</span>
+          <span>講師工具</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline btn-sm header-tool--instructor"
           id="btn-open-admin"
           aria-haspopup="dialog"
           aria-controls="admin-backend-dialog"
@@ -145,6 +156,10 @@
                 <span>課程後台</span>
               </button>
             </div>
+            <button type="button" class="btn btn-outline" data-action="open-toolbox">
+              <span aria-hidden="true">🧰</span>
+              <span>講師工具箱（畫筆／抽籤／計時／互動）</span>
+            </button>
           </div>
         </div>
       </div>

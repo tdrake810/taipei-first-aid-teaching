@@ -1,0 +1,777 @@
+/* ==========================================================================
+   instructor-tools.css — Phase 8 講師工具箱（畫筆／抽籤／計時／即時互動）
+   設計規範：Color Hunt 暖象牙白 #F6F3EC / 紙白 #FFFDF9 / 深海藍墨 #102542 / 救援紅 #C81E1E
+   全工具介面採明亮紙白底配深色高對比文字，掛於 body 直屬不受簡報縮放影響
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 全螢幕畫筆疊層（掛 body 直屬、position: fixed、高 z-index）
+   -------------------------------------------------------------------------- */
+.itb-annotation-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.itb-annotation-stage.is-drawing {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.itb-annotation-stage.is-eraser {
+  cursor: cell;
+}
+
+.itb-annotation-stage.is-laser {
+  cursor: none;
+}
+
+.itb-annotation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 繪圖中頂部浮動狀態條（提醒講師目前攔截點擊，點一下即恢復操作畫面） */
+.itb-drawing-pill {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 945;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 9999px;
+  background: #FFFDF9;
+  color: #102542;
+  border: 2px solid #C81E1E;
+  box-shadow: 0 8px 24px rgb(16 37 66 / 0.22);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.itb-drawing-pill[hidden] {
+  display: none;
+}
+
+.itb-drawing-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #C81E1E;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. 可拖曳浮動講師工具箱視窗（紙白 #FFFDF9 底、深藍墨 #102542 字）
+   -------------------------------------------------------------------------- */
+.itb-panel {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 950;
+  width: min(94vw, 410px);
+  max-height: min(84dvh, 690px);
+  display: flex;
+  flex-direction: column;
+  background: #FFFDF9;
+  color: #102542;
+  border: 2px solid #1B3C73;
+  border-top: 5px solid #C81E1E;
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgb(16 37 66 / 0.26);
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.itb-panel[hidden] {
+  display: none;
+}
+
+.itb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: #F6F3EC;
+  border-bottom: 1.5px solid #D9D3C7;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.itb-header:active {
+  cursor: grabbing;
+}
+
+.itb-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #102542;
+}
+
+.itb-drag-grip {
+  color: #64748B;
+  font-size: 0.85rem;
+  letter-spacing: -0.05em;
+}
+
+.itb-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.itb-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  border: 1.5px solid #B6AFA2;
+  background: #FFFDF9;
+  color: #102542;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.itb-icon-btn:hover {
+  background: #EBF1F8;
+  border-color: #1B3C73;
+  color: #1B3C73;
+}
+
+/* 四分頁標籤列 */
+.itb-tablist {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 !important;
+  background: #F6F3EC;
+  border-bottom: 2px solid #D9D3C7 !important;
+  padding: 0 !important;
+}
+
+.itb-tablist [role="tab"] {
+  min-height: 44px;
+  padding: 0.45rem 0.25rem;
+  margin-bottom: -2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.itb-tablist [role="tab"]:hover {
+  background: #EFECE3;
+  color: #102542;
+}
+
+.itb-tablist [role="tab"][aria-selected="true"] {
+  background: #FFFDF9;
+  color: #C81E1E;
+  border-bottom-color: #C81E1E;
+  font-weight: 900;
+}
+
+.itb-body {
+  padding: 0.9rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FFFDF9;
+  color: #102542;
+}
+
+/* 最小化圓形浮動鈕（FAB） */
+.itb-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  z-index: 950;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2.5px solid #1B3C73;
+  background: #FFFDF9;
+  color: #102542;
+  box-shadow: 0 10px 26px rgb(16 37 66 / 0.26);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.55rem;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.itb-fab[hidden] {
+  display: none;
+}
+
+.itb-fab:hover {
+  transform: scale(1.06);
+  border-color: #C81E1E;
+}
+
+.itb-fab-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #C81E1E;
+  border: 2px solid #FFFDF9;
+}
+
+.itb-fab-badge[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. 工具分頁共用元件（紙白＋暖象牙白高對比）
+   -------------------------------------------------------------------------- */
+.itb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.itb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.itb-section-box {
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: #F6F3EC;
+  border: 1px solid #D9D3C7;
+  color: #102542;
+}
+
+.itb-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1B3C73;
+  margin-bottom: 0.35rem;
+}
+
+.itb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.38rem 0.78rem;
+  border-radius: 10px;
+  border: 1.5px solid #B6AFA2;
+  background: #FFFDF9;
+  color: #102542;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.itb-btn:hover:not(:disabled) {
+  background: #EBF1F8;
+  border-color: #1B3C73;
+  color: #102542;
+}
+
+.itb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.itb-btn--primary {
+  background: #C81E1E;
+  color: #FFFFFF;
+  border-color: #991B1B;
+}
+
+.itb-btn--primary:hover:not(:disabled) {
+  background: #991B1B;
+  color: #FFFFFF;
+  border-color: #991B1B;
+}
+
+.itb-btn--active {
+  background: #1B3C73;
+  color: #FFFFFF;
+  border-color: #102542;
+}
+
+.itb-btn--active:hover:not(:disabled) {
+  background: #102542;
+  color: #FFFFFF;
+}
+
+.itb-btn--full {
+  width: 100%;
+}
+
+.itb-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #102542;
+  cursor: pointer;
+}
+
+.itb-check-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1B3C73;
+  cursor: pointer;
+}
+
+.itb-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   4. ① 畫筆面板專屬樣式
+   -------------------------------------------------------------------------- */
+.itb-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.itb-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #D9D3C7;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.itb-swatch:hover {
+  transform: scale(1.08);
+}
+
+.itb-swatch[aria-pressed="true"] {
+  border-color: #102542;
+  box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 5px #1B3C73;
+  transform: scale(1.1);
+}
+
+.itb-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.itb-size-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. ② 不重複抽籤器樣式與大字投影覆蓋層
+   -------------------------------------------------------------------------- */
+.itb-picker-display {
+  padding: 0.9rem 0.75rem;
+  border-radius: 14px;
+  background: #FFFDF9;
+  border: 2px solid #1B3C73;
+  text-align: center;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.itb-picker-display.is-rolling {
+  border-color: #D97706;
+  background: #FEF3C7;
+}
+
+.itb-picker-display.is-winner {
+  border-color: #C81E1E;
+  background: #FDF2F2;
+}
+
+.itb-picker-winner-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #475569;
+}
+
+.itb-picker-winner-name {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #102542;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.itb-picker-display.is-winner .itb-picker-winner-name {
+  color: #C81E1E;
+}
+
+.itb-picker-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1B3C73;
+}
+
+.itb-picker-done-banner {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: #FEF3C7;
+  border: 1.5px solid #D97706;
+  color: #102542;
+  font-size: 0.83rem;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.itb-picker-done-banner[hidden] {
+  display: none;
+}
+
+.itb-drawn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 112px;
+  overflow-y: auto;
+}
+
+.itb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: #FFFDF9;
+  border: 1px solid #C2D4EA;
+  color: #102542;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.itb-chip-restore {
+  border: 0;
+  background: transparent;
+  color: #C81E1E;
+  font-weight: 900;
+  padding: 0 0.15rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.itb-import-details {
+  border-radius: 12px;
+  background: #F6F3EC;
+  border: 1px solid #D9D3C7;
+  padding: 0.55rem 0.75rem;
+}
+
+.itb-import-details summary {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1B3C73;
+  cursor: pointer;
+}
+
+.itb-import-body {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.itb-input-compact {
+  min-height: 40px !important;
+  padding: 0.4rem 0.65rem !important;
+  font-size: 0.88rem !important;
+}
+
+.itb-textarea-compact {
+  min-height: 76px !important;
+  padding: 0.45rem 0.65rem !important;
+  font-size: 0.86rem !important;
+}
+
+/* 抽籤全螢幕大字投影覆蓋層（掛 body 直屬） */
+.itb-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  background: rgb(246 243 236 / 0.96);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.itb-spotlight[hidden] {
+  display: none;
+}
+
+.itb-spotlight-card {
+  width: min(92vw, 860px);
+  padding: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 24px;
+  background: #FFFDF9;
+  color: #102542;
+  border: 3px solid #1B3C73;
+  border-top: 10px solid #C81E1E;
+  box-shadow: 0 24px 60px rgb(16 37 66 / 0.22);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.itb-spotlight-eyebrow {
+  display: inline-flex;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  background: #FEF3C7;
+  border: 1.5px solid #D97706;
+  color: #92400E;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.itb-spotlight-name {
+  margin: 0;
+  font-size: clamp(3.2rem, 8.5vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #C81E1E;
+  word-break: break-word;
+}
+
+.itb-spotlight-meta {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   6. ③ 課堂倒數計時器與大字浮動 HUD
+   -------------------------------------------------------------------------- */
+.itb-timer-readout {
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: #FFFDF9;
+  border: 2px solid #1B3C73;
+  text-align: center;
+}
+
+.itb-timer-readout.is-warning {
+  border-color: #D97706;
+  background: #FEF3C7;
+}
+
+.itb-timer-readout.is-done {
+  border-color: #C81E1E;
+  background: #FDF2F2;
+  animation: itbTimerPulse 0.7s ease-in-out 4;
+}
+
+.itb-timer-digits {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #102542;
+}
+
+.itb-timer-readout.is-done .itb-timer-digits {
+  color: #C81E1E;
+}
+
+.itb-timer-caption {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #475569;
+  margin-top: 0.25rem;
+}
+
+/* 獨立大字浮動計時 HUD（掛 body 直屬，不受簡報縮放影響） */
+.itb-timer-hud {
+  position: fixed;
+  top: 66px;
+  left: 20px;
+  z-index: 940;
+  min-width: 240px;
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px;
+  background: #FFFDF9;
+  color: #102542;
+  border: 2.5px solid #1B3C73;
+  border-left: 7px solid #C81E1E;
+  box-shadow: 0 14px 36px rgb(16 37 66 / 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.itb-timer-hud[hidden] {
+  display: none;
+}
+
+.itb-timer-hud.is-done {
+  border-color: #C81E1E;
+  background: #FDF2F2;
+  animation: itbTimerPulse 0.65s ease-in-out 6;
+}
+
+.itb-timer-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1B3C73;
+}
+
+.itb-timer-hud-digits {
+  font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #102542;
+  text-align: center;
+}
+
+.itb-timer-hud.is-done .itb-timer-hud-digits {
+  color: #C81E1E;
+}
+
+.itb-timer-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #EFECE3;
+  overflow: hidden;
+}
+
+.itb-timer-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #1B3C73 0%, #C81E1E 100%);
+  transition: width 200ms linear;
+}
+
+@keyframes itbTimerPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(200 30 30 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgb(200 30 30 / 0.35);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. 手機寬度自動改為底部抽屜（<= 640px）
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .itb-panel {
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100%;
+    max-height: 76dvh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .itb-header {
+    cursor: default;
+  }
+
+  .itb-drag-grip {
+    display: none;
+  }
+
+  .itb-fab {
+    right: 14px;
+    bottom: 18px;
+    width: 52px;
+    height: 52px;
+    font-size: 1.35rem;
+  }
+
+  .itb-timer-hud {
+    top: auto;
+    left: 12px;
+    bottom: 80px;
+    min-width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .itb-timer-readout.is-done,
+  .itb-timer-hud.is-done {
+    animation: none;
+  }
+}
+
+@media print {
+  .itb-annotation-stage,
+  .itb-drawing-pill,
+  .itb-panel,
+  .itb-fab,
+  .itb-spotlight,
+  .itb-timer-hud {
+    display: none !important;
+  }
+}

@@ -190,11 +190,17 @@
   color: var(--color-text, #102542);
 }
 
-.fa-callout strong {
+.fa-callout > strong {
   display: block;
   font-size: 1.05rem;
   margin-bottom: 0.35rem;
   color: var(--color-secondary-dark, #102542);
+}
+
+.fa-callout p strong {
+  display: inline;
+  font-weight: 800;
+  color: inherit;
 }
 
 .fa-callout p {
@@ -2108,6 +2114,140 @@ body.presentation-mode .fa-prep-chip {
   body.presentation-mode .slide-section.is-active-slide .fa-split-figure .fa-figure-trigger img {
     max-height: 52dvh !important;
   }
+}
+
+/* 專屬第 16 頁（choking-signs）橫向流程膠囊列與兩張對比卡垂直均衡排版（Phase 8） */
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide {
+  justify-content: flex-start;
+  gap: 0.9rem;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-flow-strip {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.62rem 1rem;
+  max-height: 108px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%);
+  border: 2px solid #f0aaaa;
+  border-left: 6px solid #c81e1e;
+  box-shadow: 0 4px 14px rgba(200, 30, 30, 0.08);
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-flow-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 0.8vw, 0.7rem);
+  width: 100%;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-flow-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.32rem clamp(0.65rem, 1.15vw, 1.05rem);
+  border-radius: 999px;
+  font-size: clamp(1.12rem, 1.48vw, 1.38rem);
+  font-weight: 900;
+  line-height: 1.2;
+  background: #ffffff;
+  color: #102542;
+  border: 2px solid #1b3c73;
+  box-shadow: 0 2px 6px rgba(16, 37, 66, 0.08);
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-flow-pill--accent {
+  background: #c81e1e;
+  color: #ffffff;
+  border-color: #991b1b;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-flow-arrow {
+  flex: 0 0 auto;
+  font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+  font-weight: 900;
+  color: #c81e1e;
+  line-height: 1;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-flow-note {
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 800;
+  color: #991b1b;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 0;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-compare-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.2vh, 1.55rem) clamp(1.25rem, 2.2vw, 1.75rem);
+  gap: clamp(0.55rem, 1.3vh, 0.95rem);
+  border-width: 2.5px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(16, 37, 66, 0.08);
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-badge {
+  align-self: flex-start;
+  font-size: 0.96rem;
+  padding: 0.3rem 0.85rem;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-panel-title {
+  font-size: clamp(1.42rem, 1.95vw, 1.68rem) !important;
+  line-height: 1.25;
+  margin: 0;
+  color: #102542;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-check-list {
+  margin: auto 0;
+  gap: clamp(0.5rem, 1.4vh, 1rem);
+  padding-left: 1.45rem;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-check-list li {
+  font-size: clamp(1.16rem, 1.52vw, 1.36rem) !important;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #102542;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-action-box {
+  margin-top: 0;
+  padding: clamp(0.75rem, 1.6vh, 1.15rem) 1.2rem;
+  border-radius: 12px;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-action-box strong {
+  display: block;
+  font-size: clamp(1.04rem, 1.32vw, 1.22rem);
+  margin-bottom: 0.25rem;
+}
+
+body.presentation-mode .slide-section[data-slide-id="choking-signs"].is-active-slide .fa-choking-compare-grid .fa-action-box p {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.38vw, 1.26rem) !important;
+  font-weight: 800;
+  line-height: 1.42;
 }
 
 /* 專屬全幅影片簡報頁（.slide-section--video）：播放器佔滿 75%+ 畫面高度 */
